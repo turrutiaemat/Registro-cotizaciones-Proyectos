@@ -17,6 +17,7 @@
     <!-- Firebase SDK (App + Firestore en tiempo real) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -41,6 +42,10 @@
     </script>
 </head>
 <body class="bg-emat-bg text-[#1E1F1D] font-sans antialiased min-h-screen flex flex-col">
+<style>[hidden]{display:none!important} #secure-gate{position:fixed;inset:0;z-index:10000;background:#f7f6f2;display:grid;place-items:center;padding:24px;font-family:Inter,Arial,sans-serif} #secure-gate section{max-width:440px;width:100%;background:white;border:1px solid #ddd;padding:28px;border-radius:12px;box-shadow:0 8px 30px #0001} #secure-gate button{display:block;width:100%;padding:12px;margin-top:12px;border:1px solid #ccc;border-radius:6px;font-weight:600;cursor:pointer} #secure-app{min-height:100vh}</style>
+<div id="secure-gate" role="status"><section><div style="font-weight:800;font-size:24px;color:#2C2D2B">EMAT <span style="color:#b88700">· v2.1</span></div><h2 style="font-size:18px;font-weight:600;margin:12px 0">Gestión Comercial de Proyectos</h2><p id="secure-message">Iniciando conexión segura…</p><button id="secure-login" hidden onclick="signInGoogle()" style="background:#F5B800">Iniciar sesión con Google</button><button id="secure-retry" hidden onclick="retryCloud()">Reintentar conexión</button><button id="secure-logout" hidden onclick="signOutGoogle()">Cerrar sesión</button></section></div>
+<div id="secure-app" hidden inert>
+
 
     <!-- Contenedor de notificaciones Toast (reemplazo seguro de alert) -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -52,14 +57,18 @@
                 <span class="text-emat-gold font-extrabold text-xl tracking-wider">EMAT</span>
                 <span class="text-white font-semibold text-base sm:text-lg">Registro Cotizaciones Proyectos</span>
                 <span class="text-xs text-neutral-300 sm:ml-1">Área de Proyectos · margen mínimo 20%</span>
+                <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#3A3B38] text-sky-300 border border-[#4B4C48]">
+                    v2.1 · Google Auth
+                </span>
                 <button type="button" onclick="openCloudConfigModal()" id="cloud-status-pill"
                     class="ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#3A3B38] text-amber-300 border border-[#4B4C48] hover:border-emat-gold cursor-pointer"
-                    title="Configurar conexión a base de datos compartida Firebase">
+                    title="Consultar conexión a Firebase">
                     <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span id="cloud-status-label">Modo Local (Conectar Nube)</span>
+                    <span id="cloud-status-label">Esperando conexión</span>
                 </button>
             </div>
 
+            <div class="flex items-center gap-2 text-xs"><span id="session-email"></span><button onclick="signOutGoogle()" class="border border-neutral-500 rounded px-2 py-1">Cerrar sesión</button></div>
             <!-- Navegación de 5 pestañas -->
             <nav class="flex flex-wrap items-center gap-1.5" aria-label="Módulos comerciales">
                 <button type="button" onclick="switchTab('cotizaciones')" id="tab-btn-cotizaciones"
@@ -94,7 +103,7 @@
         <!-- ===================================================================== -->
         <section id="view-cotizaciones" class="tab-view space-y-5">
             <!-- 5 Tarjetas KPI -->
-            <div class="bg-white border border-emat-border rounded-[10px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-emat-border shadow-2xs">
+            <div class="bg-white border border-emat-border rounded-[10px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-emat-border shadow-2xs">
                 <div class="p-4 sm:p-5">
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">COTIZACIONES</p>
                     <p id="cot-kpi-total" class="text-2xl sm:text-3xl font-bold text-[#1E1F1D] mt-1">0</p>
@@ -109,11 +118,6 @@
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">GANADAS</p>
                     <p id="cot-kpi-ganadas" class="text-2xl sm:text-3xl font-bold text-[#1E1F1D] mt-1">0</p>
                     <p id="cot-kpi-ganadas-sub" class="text-xs text-emat-muted mt-1">—</p>
-                </div>
-                <div class="p-4 sm:p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">CONVERSIÓN</p>
-                    <p id="cot-kpi-conversion" class="text-2xl sm:text-3xl font-bold text-[#1E1F1D] mt-1">—</p>
-                    <p id="cot-kpi-conversion-sub" class="text-xs text-emat-muted mt-1">sin cierres aún</p>
                 </div>
                 <div class="p-4 sm:p-5">
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">MARGEN BAJO 20% SIN APROBAR</p>
@@ -188,6 +192,10 @@
             </div>
 
             <!-- Contenedor Jerárquico Desplegable: Ejecutivo -> Cliente -> Cotizaciones -->
+            <div class="flex flex-wrap items-end gap-3 bg-white border border-emat-border rounded-lg p-3">
+                <div><label for="cot-grouping" class="block text-xs font-semibold text-emat-muted">AGRUPAR POR</label>
+                <select id="cot-grouping" onchange="changeGrouping('cot')" class="border border-emat-border rounded-md px-3 py-2 text-sm">
+<option value="ejecutivo,proyecto,cliente">Ejecutivo → Proyecto → Cliente</option><option value="ejecutivo,cliente,proyecto">Ejecutivo → Cliente → Proyecto</option><option value="proyecto,ejecutivo,cliente">Proyecto → Ejecutivo → Cliente</option><option value="proyecto,cliente,ejecutivo">Proyecto → Cliente → Ejecutivo</option><option value="cliente,ejecutivo,proyecto">Cliente → Ejecutivo → Proyecto</option><option value="cliente,proyecto,ejecutivo">Cliente → Proyecto → Ejecutivo</option><option value="none">Sin agrupación</option></select></div><div><label for="cot-sort" class="block text-xs font-semibold text-emat-muted">ORDEN DE REGISTROS</label><select id="cot-sort" onchange="changeGrouping('cot')" class="border border-emat-border rounded-md px-3 py-2 text-sm"><option value="numberAsc">Número ascendente</option><option value="numberDesc">Número descendente</option><option value="dateDesc">Fecha más reciente</option><option value="dateAsc">Fecha más antigua</option></select></div><span class="text-xs text-emat-muted">Preferencia guardada en este navegador.</span></div>
             <div id="cot-accordion-container" class="bg-white border border-emat-border rounded-[10px] overflow-hidden shadow-2xs">
                 <!-- Renderizado dinámico -->
             </div>
@@ -198,7 +206,7 @@
         <!-- ===================================================================== -->
         <section id="view-pedidos" class="tab-view hidden space-y-5">
             <!-- 5 Tarjetas KPI de Pedidos -->
-            <div class="bg-white border border-emat-border rounded-[10px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-emat-border shadow-2xs">
+            <div class="bg-white border border-emat-border rounded-[10px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-emat-border shadow-2xs">
                 <div class="p-4 sm:p-5">
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">PEDIDOS REGISTRADOS</p>
                     <p id="ped-kpi-total" class="text-2xl sm:text-3xl font-bold text-[#1E1F1D] mt-1">0</p>
@@ -223,6 +231,12 @@
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">VINCULADOS A COTIZACIÓN</p>
                     <p id="ped-kpi-linked" class="text-2xl sm:text-3xl font-bold text-[#1E1F1D] mt-1">0</p>
                     <p id="ped-kpi-linked-sub" class="text-xs text-emat-muted mt-1">asociación automática / manual</p>
+                </div>
+                <div class="p-4 sm:p-5">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">CONVERSIÓN A PEDIDO</p>
+                    <p id="ped-kpi-conversion" class="text-2xl font-bold mt-1">—</p>
+                    <p id="ped-kpi-conversion-sub" class="text-xs text-emat-muted mt-1"></p>
+                    <p id="ped-kpi-ratio" class="text-xs text-emat-muted mt-1"></p>
                 </div>
             </div>
 
@@ -291,6 +305,10 @@
             </div>
 
             <!-- Contenedor Jerárquico Desplegable: Ejecutivo -> Cliente -> Pedidos -->
+            <div class="flex flex-wrap items-end gap-3 bg-white border border-emat-border rounded-lg p-3">
+                <div><label for="ped-grouping" class="block text-xs font-semibold text-emat-muted">AGRUPAR POR</label>
+                <select id="ped-grouping" onchange="changeGrouping('ped')" class="border border-emat-border rounded-md px-3 py-2 text-sm">
+<option value="ejecutivo,proyecto,cliente">Ejecutivo → Proyecto → Cliente</option><option value="ejecutivo,cliente,proyecto">Ejecutivo → Cliente → Proyecto</option><option value="proyecto,ejecutivo,cliente">Proyecto → Ejecutivo → Cliente</option><option value="proyecto,cliente,ejecutivo">Proyecto → Cliente → Ejecutivo</option><option value="cliente,ejecutivo,proyecto">Cliente → Ejecutivo → Proyecto</option><option value="cliente,proyecto,ejecutivo">Cliente → Proyecto → Ejecutivo</option><option value="none">Sin agrupación</option></select></div><div><label for="ped-sort" class="block text-xs font-semibold text-emat-muted">ORDEN DE REGISTROS</label><select id="ped-sort" onchange="changeGrouping('ped')" class="border border-emat-border rounded-md px-3 py-2 text-sm"><option value="numberAsc">Número ascendente</option><option value="numberDesc">Número descendente</option><option value="dateDesc">Fecha más reciente</option><option value="dateAsc">Fecha más antigua</option></select></div><span class="text-xs text-emat-muted">Preferencia guardada en este navegador.</span></div>
             <div id="ped-accordion-container" class="bg-white border border-emat-border rounded-[10px] overflow-hidden shadow-2xs">
                 <!-- Renderizado dinámico -->
             </div>
@@ -302,7 +320,7 @@
         <section id="view-proyeccion" class="tab-view hidden space-y-5">
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h2 id="proj-heading" class="text-xl sm:text-2xl font-bold text-[#1E1F1D]">Proyección de cierre</h2>
-                <p class="text-xs sm:text-sm text-emat-muted">Cotizaciones abiertas con cierre estimado en el mes, ponderadas por su probabilidad, más lo ya ganado en el mes.</p>
+                <p class="text-xs sm:text-sm text-emat-muted">Margen bruto de pedidos emitidos en el mes más margen esperado de cotizaciones abiertas, ponderado por probabilidad.</p>
             </div>
 
             <!-- Controles Mes / Ejecutivo / Moneda -->
@@ -341,22 +359,22 @@
             <!-- 4 Tarjetas KPI Proyección -->
             <div class="bg-white border border-emat-border rounded-[10px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-emat-border shadow-2xs">
                 <div class="p-4 sm:p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">YA GANADO EN EL MES</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">MARGEN REAL DEL MES</p>
                     <p id="proj-kpi-won" class="text-2xl sm:text-3xl font-bold text-[#1E1F1D] mt-1">$ 0</p>
-                    <p id="proj-kpi-won-sub" class="text-xs text-emat-muted mt-1">0 cotizaciones</p>
+                    <p id="proj-kpi-won-sub" class="text-xs text-emat-muted mt-1">0 pedidos</p>
                 </div>
                 <div class="p-4 sm:p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">PROYECCIÓN PONDERADA</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">MARGEN ESPERADO PONDERADO</p>
                     <p id="proj-kpi-weighted" class="text-2xl sm:text-3xl font-bold text-[#1E1F1D] mt-1">$ 0</p>
                     <p id="proj-kpi-weighted-sub" class="text-xs text-emat-muted mt-1">0 abiertas con cierre en el mes</p>
                 </div>
                 <div class="p-4 sm:p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">ALTA PROBABILIDAD (≥70%)</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">MARGEN ALTA PROB. (≥70%)</p>
                     <p id="proj-kpi-highprob" class="text-2xl sm:text-3xl font-bold text-[#1E1F1D] mt-1">$ 0</p>
                     <p id="proj-kpi-highprob-sub" class="text-xs text-emat-muted mt-1">0 cotizaciones</p>
                 </div>
                 <div class="p-4 sm:p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">GANADO + PONDERADO</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-emat-muted">MARGEN REAL + ESPERADO</p>
                     <p id="proj-kpi-total" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">$ 0</p>
                     <p class="text-xs text-emat-muted mt-1">estimación de cierre del mes</p>
                 </div>
@@ -372,9 +390,9 @@
                                 <tr class="border-b border-emat-border text-[11px] font-semibold uppercase tracking-wider text-emat-muted">
                                     <th class="py-2.5 pr-3">EJECUTIVO</th>
                                     <th class="py-2.5 px-2 text-right">ABIERTAS</th>
-                                    <th class="py-2.5 px-2 text-right">PIPELINE</th>
-                                    <th class="py-2.5 px-2 text-right">PONDERADO</th>
-                                    <th class="py-2.5 pl-2 text-right">GANADO</th>
+                                    <th class="py-2.5 px-2 text-right">MARGEN PIPELINE</th>
+                                    <th class="py-2.5 px-2 text-right">MARGEN PONDERADO</th>
+                                    <th class="py-2.5 pl-2 text-right">MARGEN REAL</th>
                                 </tr>
                             </thead>
                             <tbody id="proj-exec-tbody" class="divide-y divide-emat-border"></tbody>
@@ -389,10 +407,10 @@
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b border-emat-border text-[11px] font-semibold uppercase tracking-wider text-emat-muted">
-                                    <th class="py-2.5 pr-2">N°</th>
+                                    <th class="py-2.5 pr-2">N° DOCUMENTO</th>
                                     <th class="py-2.5 px-2">EJECUTIVO</th>
                                     <th class="py-2.5 px-2">CLIENTE</th>
-                                    <th class="py-2.5 px-2 text-right">MONTO</th>
+                                    <th class="py-2.5 px-2 text-right">MARGEN BRUTO</th>
                                     <th class="py-2.5 pl-2 text-right">ACCIÓN</th>
                                 </tr>
                             </thead>
@@ -404,19 +422,19 @@
 
             <!-- Trazabilidad de cotizaciones incluidas en el mes -->
             <div class="bg-white border border-emat-border rounded-[10px] p-5 shadow-2xs">
-                <h3 class="text-base font-bold text-[#1E1F1D] mb-1">Detalle de cotizaciones consideradas en el mes</h3>
-                <p class="text-xs text-emat-muted mb-4">Desglose directo desde la base de cotizaciones para el período seleccionado.</p>
+                <h3 class="text-base font-bold text-[#1E1F1D] mb-1">Detalle de pedidos y cotizaciones considerados en el mes</h3>
+                <p class="text-xs text-emat-muted mb-4">Pedidos por fecha de emisión y cotizaciones por cierre estimado. Todos los importes corresponden a margen bruto.</p>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
                             <tr class="border-b border-emat-border text-[11px] font-semibold uppercase tracking-wider text-emat-muted">
-                                <th class="py-2.5 pr-2">N°</th>
+                                <th class="py-2.5 pr-2">N° DOCUMENTO</th>
                                 <th class="py-2.5 px-2">EJECUTIVO</th>
                                 <th class="py-2.5 px-2">CLIENTE / PROYECTO</th>
                                 <th class="py-2.5 px-2">ESTADO</th>
                                 <th class="py-2.5 px-2 text-right">PROB.</th>
-                                <th class="py-2.5 px-2 text-right">MONTO</th>
-                                <th class="py-2.5 pl-2 text-right">APORTE PROY.</th>
+                                <th class="py-2.5 px-2 text-right">MARGEN BRUTO</th>
+                                <th class="py-2.5 pl-2 text-right">APORTE AL MARGEN</th>
                             </tr>
                         </thead>
                         <tbody id="proj-detail-tbody" class="divide-y divide-emat-border"></tbody>
@@ -517,9 +535,9 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-emat-muted">
-                <p>Toma las cotizaciones y pedidos emitidos entre lunes y viernes de la semana elegida, calcula tasas de éxito de conversión y suma cuentas recurrentes y proyección. Corte automático todos los <strong>viernes a las 12:00 PM</strong>.</p>
+                <p>Toma las cotizaciones y pedidos emitidos entre lunes y viernes de la semana elegida, calcula tasas de éxito de conversión y suma cuentas recurrentes y proyección. Genera el corte manualmente los viernes a las 12:00 PM; automatización en servidor pendiente.</p>
                 <span id="rep-scheduler-status" class="font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-[6px]">
-                    Programador activo · Viernes 12:00 PM (Lun–Vie)
+                    Corte manual · Viernes 12:00 PM (Lun–Vie)
                 </span>
             </div>
 
@@ -1213,57 +1231,7 @@
     <!-- ========================================================================= -->
     <!-- MODAL 4: CONEXIÓN BASE DE DATOS COMPARTIDA EN LA NUBE (FIREBASE)          -->
     <!-- ========================================================================= -->
-    <div id="cloud-config-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white border border-emat-border rounded-[12px] max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
-            <div class="px-5 py-4 bg-emat-dark text-white border-b-2 border-emat-gold flex items-center justify-between">
-                <div>
-                    <h3 class="text-base font-bold">Base de datos compartida en tiempo real (Firebase)</h3>
-                    <p class="text-xs text-neutral-300">Conecta el proyecto de Firebase de EMAT para sincronizar cotizaciones y pedidos entre todo el equipo.</p>
-                </div>
-                <button type="button" onclick="closeCloudConfigModal()" class="text-neutral-300 hover:text-white p-1 rounded-[6px] cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-5 space-y-4 text-xs">
-                <div class="p-3 rounded-[8px] bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
-                    <p class="font-bold">¿Cómo obtener estos datos (toma 2 minutos)?</p>
-                    <ol class="list-decimal ml-4 space-y-0.5">
-                        <li>Entra a <strong>console.firebase.google.com</strong> y crea un proyecto (ej. <code>emat-comercial</code>).</li>
-                        <li>En el menú izquierdo ve a <strong>Compilación → Firestore Database → Crear base de datos</strong> (modo prueba o reglas autenticadas).</li>
-                        <li>Ve a <strong>Configuración del proyecto (⚙️) → Tus apps → Web (&lt;/&gt;)</strong> y copia el bloque <code>firebaseConfig</code>.</li>
-                        <li>Pégalo abajo (o pega el objeto completo) y presiona <strong>Conectar y Sincronizar</strong>.</li>
-                    </ol>
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">
-                        Pega aquí tu objeto <code>firebaseConfig</code> (JSON o código JS copiado desde Firebase)
-                    </label>
-                    <textarea id="cloud-config-paste" rows="7"
-                        placeholder='{\n  "apiKey": "AIzaSy...",\n  "authDomain": "emat-comercial.firebaseapp.com",\n  "projectId": "emat-comercial",\n  "storageBucket": "emat-comercial.appspot.com",\n  "messagingSenderId": "123456789",\n  "appId": "1:123456789:web:abcdef"\n}'
-                        class="w-full p-3 font-mono text-xs bg-[#FAF9F6] border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark"></textarea>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emat-border">
-                    <button type="button" onclick="disconnectCloudSync()"
-                        class="px-3 py-2 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-[6px] cursor-pointer">
-                        Desconectar nube
-                    </button>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="uploadLocalDataToCloud()"
-                            class="px-3.5 py-2 text-xs font-semibold bg-white border border-emat-border hover:bg-neutral-50 rounded-[6px] text-[#1E1F1D] cursor-pointer">
-                            Subir datos locales a la nube
-                        </button>
-                        <button type="button" onclick="saveAndConnectFirebaseConfig()"
-                            class="px-4 py-2 text-xs font-semibold bg-emat-gold hover:bg-emat-goldHover text-[#1E1F1D] rounded-[6px] cursor-pointer">
-                            Conectar y Sincronizar
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
-
     <script>
         // Configuración de PDF.js
         if (typeof pdfjsLib !== 'undefined') {
@@ -1276,29 +1244,18 @@
         // sin que nadie tenga que configurarlo manualmente:
         // =====================================================================
         const EMBEDDED_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyD...",
-  authDomain: "registro-cotizaciones-pro.firebaseapp.com",
-  projectId: "registro-cotizaciones-pro",
-  storageBucket: "registro-cotizaciones-pro.firebasestorage.app",
-  messagingSenderId: "123456789012",
-  appId: "1:123456789012:web:abcdef123456"
-};
-        /* Ejemplo cuando tengas tus credenciales:
-        const EMBEDDED_FIREBASE_CONFIG = {
-            apiKey: "TU_API_KEY",
-            authDomain: "tu-proyecto.firebaseapp.com",
-            projectId: "tu-proyecto",
-            storageBucket: "tu-proyecto.appspot.com",
-            messagingSenderId: "000000000000",
-            appId: "1:000000000000:web:000000000000"
+            apiKey: "AIzaSyDDxvWaeuBWIwVm4IidpWfYWrGPmeInUoQ",
+            authDomain: "registro-cotizaciones-pro.firebaseapp.com",
+            projectId: "registro-cotizaciones-pro",
+            storageBucket: "registro-cotizaciones-pro.firebasestorage.app",
+            messagingSenderId: "235306826733",
+            appId: "1:235306826733:web:7f46da32219853cf2845e4"
         };
-        */
-
-        let firestoreDb = null;
-        let firestoreUnsubscribe = null;
-        let isApplyingRemoteSnapshot = false;
-        const CLOUD_CONFIG_STORAGE_KEY = 'emat_firebase_config_v1';
+        const ALLOWED_EMAILS = ['i.labbe@ematchile.com','m.araneda@ematchile.com','m.chelen@ematchile.com','t.urrutia@ematchile.com'];
         const CLOUD_DOC_PATH = { collection: 'emat_comercial', doc: 'estado_global' };
+        let firestoreDb = null, firestoreUnsubscribe = null, currentUser = null;
+        let ready = false, saving = false, baseline = null, viewBaseline = null, sessionEpoch = 0;
+        let authBusy = false;
 
         // Constantes corporativas EMAT
         const EXECUTIVES = ['Ignacio Labbe', 'Matías Araneda', 'Tomás Urrutia', 'Marion Chelen'];
@@ -1379,11 +1336,8 @@
         // INICIALIZACIÓN Y PERSISTENCIA
         // =====================================================================
         document.addEventListener('DOMContentLoaded', () => {
-            loadState();
             initDateControls();
             setupFileDropzones();
-            renderAll();
-            startFridayScheduler();
             initFirebaseCloudSync();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
@@ -1398,241 +1352,167 @@
             return EXECUTIVES.includes(raw) ? raw : 'Ignacio Labbe';
         }
 
-        function loadState() {
-            try {
-                const rawQuotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUOTES) || '[]');
-                quotes = Array.isArray(rawQuotes) ? rawQuotes.map(q => ({
-                    ...q,
-                    ejecutivo: normalizeExecutiveName(q.ejecutivo)
-                })) : [];
-
-                const rawOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
-                orders = Array.isArray(rawOrders) ? rawOrders.map(o => ({
-                    ...o,
-                    ejecutivo: normalizeExecutiveName(o.ejecutivo)
-                })) : [];
-
-                recurrentMeta = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECURRENT_META) || '{}') || {};
-                fridaySnapshots = JSON.parse(localStorage.getItem(STORAGE_KEYS.FRIDAY_REPORTS) || '{}') || {};
-                signalOverrides = JSON.parse(localStorage.getItem(STORAGE_KEYS.SIGNAL_OVERRIDES) || '{}') || {};
-                const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.SIGNAL_CONFIG) || 'null');
-                signalConfig = savedCfg ? { ...DEFAULT_SIGNAL_CONFIG, ...savedCfg } : { ...DEFAULT_SIGNAL_CONFIG };
-                const savedManualRem = JSON.parse(localStorage.getItem(STORAGE_KEYS.MANUAL_REMINDERS) || '[]');
-                manualFridayReminders = Array.isArray(savedManualRem) ? savedManualRem : [];
-                const savedEmails = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXEC_EMAILS) || 'null');
-                executiveEmails = savedEmails ? { ...DEFAULT_EXEC_EMAILS, ...savedEmails } : { ...DEFAULT_EXEC_EMAILS };
-
-                // Expandir clientes existentes por defecto para buena visibilidad
-                quotes.forEach(q => expandedCotClients.add(`${q.ejecutivo}||${q.cliente}`));
-                orders.forEach(o => expandedPedClients.add(`${o.ejecutivo}||${o.cliente}`));
-            } catch (e) {
-                console.error('Error cargando estado local:', e);
-                quotes = [];
-                orders = [];
-                recurrentMeta = {};
-                fridaySnapshots = {};
-                signalOverrides = {};
-                signalConfig = { ...DEFAULT_SIGNAL_CONFIG };
-                manualFridayReminders = [];
-                executiveEmails = { ...DEFAULT_EXEC_EMAILS };
-            }
+        // No se usa el caché comercial local ni se inicializa Firestore desde el navegador.
+        const STATE_FIELDS = ['quotes','orders','recurrentMeta','fridaySnapshots','signalOverrides','signalConfig','manualFridayReminders','executiveEmails'];
+        function stateData() { return {quotes,orders,recurrentMeta,fridaySnapshots,signalOverrides,signalConfig,manualFridayReminders,executiveEmails}; }
+        function cloneData(value) { return JSON.parse(JSON.stringify(value)); }
+        function canonical(value) {
+            if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
+            if (value && typeof value === 'object') return '{' + Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',') + '}';
+            return JSON.stringify(value);
         }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.QUOTES, JSON.stringify(quotes));
-                localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
-                localStorage.setItem(STORAGE_KEYS.RECURRENT_META, JSON.stringify(recurrentMeta));
-                localStorage.setItem(STORAGE_KEYS.FRIDAY_REPORTS, JSON.stringify(fridaySnapshots));
-                localStorage.setItem(STORAGE_KEYS.SIGNAL_OVERRIDES, JSON.stringify(signalOverrides));
-                localStorage.setItem(STORAGE_KEYS.SIGNAL_CONFIG, JSON.stringify(signalConfig));
-                localStorage.setItem(STORAGE_KEYS.MANUAL_REMINDERS, JSON.stringify(manualFridayReminders));
-                localStorage.setItem(STORAGE_KEYS.EXEC_EMAILS, JSON.stringify(executiveEmails));
-            } catch (e) {
-                console.error('Error guardando en localStorage:', e);
-            }
-
-            if (firestoreDb && !isApplyingRemoteSnapshot) {
-                pushStateToFirestore();
-            }
+        function docRef() { return firestoreDb.collection(CLOUD_DOC_PATH.collection).doc(CLOUD_DOC_PATH.doc); }
+        function authorized(user) { return !!user && user.emailVerified && ALLOWED_EMAILS.includes(user.email); }
+        function gate(message, mode='busy') {
+            const el = document.getElementById('secure-gate');
+            document.getElementById('secure-message').textContent = message;
+            document.getElementById('secure-login').hidden = mode !== 'login';
+            document.getElementById('secure-retry').hidden = mode !== 'retry';
+            document.getElementById('secure-logout').hidden = !currentUser || saving;
+            el.hidden = false;
+            document.getElementById('secure-app').inert = true;
+            // Con datos de sesión no autorizada nunca se muestra la interfaz.
+            if (!currentUser || !authorized(currentUser)) document.getElementById('secure-app').hidden = true;
         }
-
-        // =====================================================================
-        // MOTOR DE SINCRONIZACIÓN EN TIEMPO REAL CON FIREBASE FIRESTORE
-        // =====================================================================
+        function unlock() {
+            if (!ready || saving || !authorized(currentUser)) return;
+            document.getElementById('secure-app').hidden = false;
+            document.getElementById('secure-app').inert = false;
+            document.getElementById('secure-gate').hidden = true;
+        }
         function updateCloudStatusPill(state, labelText) {
-            const dot = document.getElementById('cloud-status-dot');
-            const label = document.getElementById('cloud-status-label');
-            const pill = document.getElementById('cloud-status-pill');
-            if (!dot || !label || !pill) return;
-
-            label.textContent = labelText;
-            if (state === 'connected') {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-                pill.className = 'ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700 hover:border-emat-gold cursor-pointer';
-            } else if (state === 'error') {
-                dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-                pill.className = 'ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-700 hover:border-emat-gold cursor-pointer';
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                pill.className = 'ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#3A3B38] text-amber-300 border border-[#4B4C48] hover:border-emat-gold cursor-pointer';
-            }
+            document.getElementById('cloud-status-label').textContent = labelText;
+            document.getElementById('cloud-status-dot').className = 'w-2 h-2 rounded-full '+(state==='connected'?'bg-emerald-400':state==='error'?'bg-rose-500':'bg-amber-400');
         }
-
-        function getActiveFirebaseConfig() {
-            if (EMBEDDED_FIREBASE_CONFIG && EMBEDDED_FIREBASE_CONFIG.projectId) {
-                return EMBEDDED_FIREBASE_CONFIG;
-            }
-            try {
-                const raw = localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY);
-                return raw ? JSON.parse(raw) : null;
-            } catch (_) {
-                return null;
-            }
+        function closeEditing() {
+            ['quote-modal','order-modal','sap-items-modal'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+            document.getElementById('rep-signal-config-panel')?.classList.add('hidden');
         }
-
-        function initFirebaseCloudSync() {
-            const cfg = getActiveFirebaseConfig();
-            if (!cfg || !cfg.projectId || typeof firebase === 'undefined') {
-                updateCloudStatusPill('local', 'Modo Local (Conectar Nube)');
-                return;
-            }
-
-            try {
-                if (!firebase.apps.length) {
-                    firebase.initializeApp(cfg);
-                }
-                firestoreDb = firebase.firestore();
-                updateCloudStatusPill('connected', `Nube Conectada · ${cfg.projectId}`);
-
-                if (firestoreUnsubscribe) firestoreUnsubscribe();
-
-                const docRef = firestoreDb.collection(CLOUD_DOC_PATH.collection).doc(CLOUD_DOC_PATH.doc);
-                firestoreUnsubscribe = docRef.onSnapshot(snapshot => {
-                    if (!snapshot.exists) {
-                        // Si la nube está vacía y hay datos locales, inicializar la nube
-                        if (quotes.length > 0 || orders.length > 0) {
-                            pushStateToFirestore();
-                        }
-                        return;
-                    }
-
-                    const data = snapshot.data() || {};
-                    isApplyingRemoteSnapshot = true;
-                    try {
-                        if (Array.isArray(data.quotes)) {
-                            quotes = data.quotes.map(q => ({ ...q, ejecutivo: normalizeExecutiveName(q.ejecutivo) }));
-                        }
-                        if (Array.isArray(data.orders)) {
-                            orders = data.orders.map(o => ({ ...o, ejecutivo: normalizeExecutiveName(o.ejecutivo) }));
-                        }
-                        if (data.recurrentMeta) recurrentMeta = data.recurrentMeta;
-                        if (data.fridaySnapshots) fridaySnapshots = data.fridaySnapshots;
-                        if (data.signalOverrides) signalOverrides = data.signalOverrides;
-                        if (data.signalConfig) signalConfig = { ...DEFAULT_SIGNAL_CONFIG, ...data.signalConfig };
-                        if (Array.isArray(data.manualFridayReminders)) manualFridayReminders = data.manualFridayReminders;
-                        if (data.executiveEmails) executiveEmails = { ...DEFAULT_EXEC_EMAILS, ...data.executiveEmails };
-
-                        quotes.forEach(q => expandedCotClients.add(`${q.ejecutivo}||${q.cliente}`));
-                        orders.forEach(o => expandedPedClients.add(`${o.ejecutivo}||${o.cliente}`));
-
-                        saveState();
-                        renderAll();
-                    } finally {
-                        isApplyingRemoteSnapshot = false;
-                    }
-                }, err => {
-                    console.error('Error escuchando Firestore:', err);
-                    updateCloudStatusPill('error', 'Error de permisos Nube');
-                    showToast('Error de sincronización con Firebase. Revisa las reglas de Firestore.', 'error');
-                });
-            } catch (err) {
-                console.error('Error iniciando Firebase:', err);
-                updateCloudStatusPill('error', 'Configuración Nube Inválida');
-            }
+        function applyServer(data) {
+            if (!data || !Array.isArray(data.quotes) || !Array.isArray(data.orders)) throw Error('Documento inexistente o estructura no reconocida. No se creará ni sobrescribirá.');
+            // Conservar todos los datos históricos sin normalizar ni persistir cambios al leer.
+            baseline = cloneData(data);
+            quotes = cloneData(data.quotes); orders = cloneData(data.orders);
+            recurrentMeta = cloneData(data.recurrentMeta || {});
+            fridaySnapshots = cloneData(data.fridaySnapshots || {});
+            signalOverrides = cloneData(data.signalOverrides || {});
+            signalConfig = {...DEFAULT_SIGNAL_CONFIG, ...cloneData(data.signalConfig || {})};
+            manualFridayReminders = cloneData(data.manualFridayReminders || []);
+            executiveEmails = {...DEFAULT_EXEC_EMAILS, ...cloneData(data.executiveEmails || {})};
+            viewBaseline = cloneData(stateData());
+            renderAll();
         }
-
-        async function pushStateToFirestore() {
-            if (!firestoreDb) return;
-            try {
-                const docRef = firestoreDb.collection(CLOUD_DOC_PATH.collection).doc(CLOUD_DOC_PATH.doc);
-                await docRef.set({
-                    quotes,
-                    orders,
-                    recurrentMeta,
-                    fridaySnapshots,
-                    signalOverrides,
-                    signalConfig,
-                    manualFridayReminders,
-                    executiveEmails,
-                    updatedAt: new Date().toISOString()
-                }, { merge: true });
-            } catch (err) {
-                console.error('Error guardando en Firestore:', err);
-                showToast('No se pudo guardar en la nube. Verifica tu conexión o reglas de Firebase.', 'error');
-            }
+        function failClosed(error) {
+            ready = false;
+            updateCloudStatusPill('error','Sin sincronización');
+            gate('No se puede confirmar el estado de Firestore. No realices cambios. '+(error?.message || ''), 'retry');
         }
-
-        function openCloudConfigModal() {
-            const cfg = getActiveFirebaseConfig();
-            const pasteEl = document.getElementById('cloud-config-paste');
-            if (cfg) {
-                pasteEl.value = JSON.stringify(cfg, null, 2);
-            }
-            document.getElementById('cloud-config-modal').classList.remove('hidden');
-        }
-
-        function closeCloudConfigModal() {
-            document.getElementById('cloud-config-modal').classList.add('hidden');
-        }
-
-        function parseFirebaseConfigInput(rawText) {
-            const text = String(rawText || '').trim();
-            if (!text) return null;
-            try {
-                return JSON.parse(text);
-            } catch (_) {
-                // Extraer pares clave: "valor" si pegaron código JS directo de Firebase
-                const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
-                const extracted = {};
-                keys.forEach(k => {
-                    const m = text.match(new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`));
-                    if (m && m[1]) extracted[k] = m[1].trim();
-                });
-                return extracted.projectId ? extracted : null;
-            }
-        }
-
-        function saveAndConnectFirebaseConfig() {
-            const raw = document.getElementById('cloud-config-paste').value;
-            const parsed = parseFirebaseConfigInput(raw);
-            if (!parsed || !parsed.apiKey || !parsed.projectId) {
-                showToast('Pega un objeto firebaseConfig válido que incluya apiKey y projectId.', 'error');
-                return;
-            }
-            localStorage.setItem(CLOUD_CONFIG_STORAGE_KEY, JSON.stringify(parsed));
-            closeCloudConfigModal();
-            initFirebaseCloudSync();
-            showToast(`Conectado a Firebase (${parsed.projectId}) en tiempo real.`, 'success');
-        }
-
-        async function uploadLocalDataToCloud() {
-            if (!firestoreDb) {
-                showToast('Conecta primero tu proyecto de Firebase.', 'warning');
-                return;
-            }
-            await pushStateToFirestore();
-            showToast('Datos locales sincronizados hacia la nube.', 'success');
-        }
-
-        function disconnectCloudSync() {
+        async function connectAuthorized(epoch) {
+            ready = false;
+            gate('Comprobando datos directamente en Firestore…');
             if (firestoreUnsubscribe) firestoreUnsubscribe();
             firestoreUnsubscribe = null;
-            firestoreDb = null;
-            localStorage.removeItem(CLOUD_CONFIG_STORAGE_KEY);
-            updateCloudStatusPill('local', 'Modo Local (Conectar Nube)');
-            closeCloudConfigModal();
-            showToast('Conexión a la nube desconectada.', 'info');
+            try {
+                const snap = await docRef().get({source:'server'});
+                if(epoch !== sessionEpoch || !authorized(currentUser)) return;
+                if(!snap.exists) throw Error('No existe estado_global. Contacta al administrador.');
+                applyServer(snap.data());
+                ready = true;
+                updateCloudStatusPill('connected','Nube sincronizada');
+                unlock();
+                firestoreUnsubscribe = docRef().onSnapshot({includeMetadataChanges:true}, snap=>{
+                    if(epoch !== sessionEpoch || saving) return;
+                    if(snap.metadata.fromCache || snap.metadata.hasPendingWrites) { failClosed(Error('Sin confirmación del servidor.')); return; }
+                    try {
+                        if(!snap.exists) throw Error('Documento no disponible.');
+                        const changed = canonical(snap.data()) !== canonical(baseline);
+                        if(changed) {
+                            ready = false;
+                            closeEditing();
+                            applyServer(snap.data());
+                            showToast('Datos actualizados por otro usuario. Si editabas un formulario, vuelve a abrirlo.', 'warning');
+                        }
+                        ready = true; updateCloudStatusPill('connected','Nube sincronizada'); unlock();
+                    } catch(e) { failClosed(e); }
+                }, e=>{if(epoch===sessionEpoch) failClosed(e);});
+            } catch(e) { if(epoch===sessionEpoch) failClosed(e); }
+        }
+        function initFirebaseCloudSync() {
+            try {
+                firebase.initializeApp(EMBEDDED_FIREBASE_CONFIG);
+                firestoreDb = firebase.firestore();
+                firebase.auth().onAuthStateChanged(async user=>{
+                    const epoch = ++sessionEpoch;
+                    ready=false; saving=false; baseline=null; viewBaseline=null;
+                    if(firestoreUnsubscribe) firestoreUnsubscribe();
+                    firestoreUnsubscribe=null; currentUser=user;
+                    document.getElementById('secure-app').hidden=true;
+                    closeEditing();
+                    if(!authorized(user)) {
+                        quotes=[]; orders=[]; recurrentMeta={}; fridaySnapshots={}; signalOverrides={}; manualFridayReminders=[];
+                        gate(user ? 'Esta cuenta no está autorizada. Cierra sesión y utiliza tu cuenta corporativa.' : 'Acceso exclusivo para los cuatro ejecutivos autorizados.', user?'busy':'login');
+                        return;
+                    }
+                    document.getElementById('session-email').textContent=user.email;
+                    for(const kind of ['cot','ped']) {
+                        groupView[kind].initialized=false; groupView[kind].open.clear();
+                        document.getElementById(kind+'-grouping').selectedIndex=0;
+                        document.getElementById(kind+'-sort').selectedIndex=0;
+                    }
+                    await connectAuthorized(epoch);
+                }, failClosed);
+            } catch(e) { failClosed(e); }
+        }
+        async function signInGoogle() {
+            if(authBusy) return;
+            authBusy=true;
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.setCustomParameters({prompt:'select_account',hd:'ematchile.com'});
+                await firebase.auth().signInWithPopup(provider);
+            } catch(e) { gate('No se pudo iniciar sesión: '+e.message,'login'); }
+            finally { authBusy=false; }
+        }
+        async function signOutGoogle() {
+            if(saving) return;
+            ready=false; gate('Cerrando sesión…');
+            try { await firebase.auth().signOut(); location.reload(); }
+            catch(e) { failClosed(e); }
+        }
+        function retryCloud() { if(saving) return; if(authorized(currentUser)) connectAuthorized(sessionEpoch); else location.reload(); }
+        function openCloudConfigModal() { showToast('Proyecto fijo: '+EMBEDDED_FIREBASE_CONFIG.projectId+'. No se permite cambiar la conexión.','info'); }
+        function saveState() {
+            if (!ready || saving || !authorized(currentUser) || !baseline || !viewBaseline) {
+                failClosed(Error('Edición bloqueada; vuelve a cargar los datos.')); return;
+            }
+            const next = cloneData(stateData());
+            const patch = {};
+            for(const key of STATE_FIELDS) if(canonical(next[key])!==canonical(viewBaseline[key])) patch[key]=next[key];
+            if(!Object.keys(patch).length) return;
+            const expected = canonical(baseline), epoch = sessionEpoch;
+            saving=true; ready=false;
+            gate('Guardando cambios en Firestore…');
+            updateCloudStatusPill('local','Guardando…');
+            (async()=>{
+                try {
+                    await firestoreDb.runTransaction(async tx=>{
+                        if(epoch!==sessionEpoch || !authorized(currentUser)) throw Error('Sesión finalizada.');
+                        const remote=await tx.get(docRef());
+                        if(!remote.exists || canonical(remote.data())!==expected) throw Error('Otro usuario modificó los datos. Cambio no guardado; revisa los registros y vuelve a editar.');
+                        tx.update(docRef(), {...patch, updatedAt: new Date().toISOString()});
+                    });
+                    if(epoch!==sessionEpoch) return;
+                    saving=false;
+                    await connectAuthorized(epoch);
+                    if(ready) showToast('Cambios confirmados en Firestore.','success');
+                } catch(e) {
+                    if(epoch!==sessionEpoch) return;
+                    saving=false; closeEditing();
+                    // No reintentar una escritura obsoleta ni fusionar automáticamente.
+                    await connectAuthorized(epoch);
+                    showToast('No se confirmó el guardado: '+e.message+' Comprueba el registro antes de volver a ingresarlo.','error');
+                }
+            })();
         }
 
         function initDateControls() {
@@ -2904,13 +2784,14 @@
 
             if (id) {
                 const idx = quotes.findIndex(q => q.id === id);
-                if (idx !== -1) quotes[idx] = record;
-                showToast(`Cotización N° ${numero} actualizada.`, 'success');
+                if (idx !== -1) quotes[idx] = {...quotes[idx], ...record};
+                
             } else {
                 quotes.unshift(record);
-                showToast(`Cotización N° ${numero} registrada.`, 'success');
+                
             }
 
+            const path = []; groupingPrefs('cot').fields.forEach(f => { path.push([f,groupName(record,f)]); groupView.cot.open.add(groupKey(path)); });
             expandedCotExecs.add(ejecutivo);
             expandedCotClients.add(`${ejecutivo}||${cliente}`);
 
@@ -2920,10 +2801,11 @@
         }
 
         function deleteQuote(id) {
+            if(!ready || !confirm("¿Eliminar esta cotización? Esta acción modifica los datos compartidos.")) return;
             quotes = quotes.filter(q => q.id !== id);
             saveState();
             renderAll();
-            showToast('Cotización eliminada.', 'info');
+            
         }
 
         function toggleCotExecAccordion(exec) {
@@ -2938,16 +2820,65 @@
             renderCotizaciones();
         }
 
-        function toggleAllCotAccordions(expand) {
-            if (expand) {
-                EXECUTIVES.forEach(ex => expandedCotExecs.add(ex));
-                quotes.forEach(q => expandedCotClients.add(`${q.ejecutivo}||${q.cliente}`));
-            } else {
-                expandedCotExecs.clear();
-                expandedCotClients.clear();
+        const groupView = {cot: {open: new Set(), initialized: false}, ped: {open: new Set(), initialized: false}};
+        const groupLabels = {ejecutivo:'Ejecutivo', proyecto:'Proyecto', cliente:'Cliente'};
+        function groupingPrefs(kind) {
+            const group = document.getElementById(kind+'-grouping');
+            const sort = document.getElementById(kind+'-sort');
+            if (!groupView[kind].initialized) {
+                try { const p = JSON.parse(localStorage.getItem('emat_view_'+(currentUser?.uid || 'sin-sesion')+'_'+kind+'_v2') || '{}');
+                    if ([...group.options].some(o => o.value === p.group)) group.value = p.group;
+                    if ([...sort.options].some(o => o.value === p.sort)) sort.value = p.sort;
+                } catch(e) {}
+                groupView[kind].initialized = true;
             }
-            renderCotizaciones();
+            return {fields: group.value === 'none' ? [] : group.value.split(','), sort: sort.value};
         }
+        function changeGrouping(kind) {
+            try { localStorage.setItem('emat_view_'+(currentUser?.uid || 'sin-sesion')+'_'+kind+'_v2', JSON.stringify({group:document.getElementById(kind+'-grouping').value,sort:document.getElementById(kind+'-sort').value})); } catch(e) {}
+            groupView[kind].open.clear();
+            (kind === 'cot' ? renderCotizaciones : renderPedidos)();
+        }
+        function groupName(r, field) { return String(r[field] || '').trim() || 'Sin '+groupLabels[field].toLowerCase(); }
+        function groupKey(path) { return JSON.stringify(path); }
+        function toggleRecordGroup(kind, encoded) {
+            const key = decodeURIComponent(encoded); const open = groupView[kind].open;
+            if(open.has(key)) open.delete(key); else open.add(key);
+            (kind === 'cot' ? renderCotizaciones : renderPedidos)();
+        }
+        function setAllRecordGroups(kind, expand) {
+            const {fields} = groupingPrefs(kind); const open = groupView[kind].open; open.clear();
+            if(expand) (kind === 'cot' ? quotes : orders).forEach(r => {
+                const path=[]; fields.forEach(f => {path.push([f,groupName(r,f)]);open.add(groupKey(path));});
+            });
+            (kind === 'cot' ? renderCotizaciones : renderPedidos)();
+        }
+        function createFromRecordGroup(kind, encoded) {
+            const fields = Object.fromEntries(JSON.parse(decodeURIComponent(encoded)));
+            const val = f => fields[f] === 'Sin '+groupLabels[f].toLowerCase() ? '' : (fields[f] || '');
+            if(kind === 'cot') openQuoteModal(null,val('ejecutivo'),val('cliente'));
+            else openOrderModal(null,val('ejecutivo'),val('cliente'));
+            document.getElementById((kind==='cot'?'qf':'pf')+'-proyecto').value=val('proyecto');
+        }
+        function renderGroupedRecords(kind, records, searching, table) {
+            const {fields,sort} = groupingPrefs(kind); const open = groupView[kind].open;
+            const ordered = [...records].sort((a,b) => sort.startsWith('date') ? (String(a.fecha||'').localeCompare(String(b.fecha||'')) * (sort==='dateDesc'?-1:1)) : String(a.numero||'').localeCompare(String(b.numero||''),'es',{numeric:true}) * (sort==='numberDesc'?-1:1));
+            function walk(items, depth, path) {
+                if(depth === fields.length) return table(items);
+                const f=fields[depth], groups=new Map();
+                items.forEach(r => {const n=groupName(r,f);if(!groups.has(n))groups.set(n,[]);groups.get(n).push(r);});
+                return [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es',{numeric:true})).map(([name,rs])=>{
+                    const next=[...path,[f,name]], key=groupKey(next), active=open.has(key)||searching;
+                    const encoded=encodeURIComponent(key).replace(/'/g,'%27');
+                    const totals=new Map(); rs.forEach(r=>{const c=r.moneda||'CLP';totals.set(c,(totals.get(c)||0)+(Number(r.monto)||0));});
+                    const sum=[...totals].map(([c,n])=>formatMoney(n,c)).join(' · ');
+                    return `<div class="border-t border-emat-border"><div class="flex items-center bg-[#FCFBF9]"><button type="button" aria-expanded="${active}" onclick="toggleRecordGroup('${kind}','${encoded}')" class="w-full flex flex-wrap items-center justify-between gap-2 text-left px-4 py-3 ${depth===0?'bg-[#F2F0EA]':'bg-[#FCFBF9]'} hover:bg-[#EAE7DF]"><span class="font-semibold text-sm">${active?'▼':'▶'} <span class="text-xs text-emat-muted">${groupLabels[f]}:</span> ${escapeHtml(name)} <span class="text-xs text-emat-muted">(${rs.length})</span></span><span class="text-xs font-bold">${escapeHtml(sum)}</span></button><button type="button" onclick="createFromRecordGroup('${kind}','${encoded}')" class="shrink-0 mx-2 px-2 py-1 text-xs font-semibold border rounded bg-white">+ ${kind==='cot'?'Cotización':'Pedido'}</button></div>${active?`<div class="${depth<fields.length-1?'ml-3 border-l border-emat-border':''}">${walk(rs,depth+1,next)}</div>`:''}</div>`;
+                }).join('');
+            }
+            return walk(ordered,0,[]);
+        }
+
+        function toggleAllCotAccordions(expand) { setAllRecordGroups('cot', expand); }
 
         function renderCotizaciones() {
             // KPIs globales de cotizaciones
@@ -2965,15 +2896,6 @@
             document.getElementById('cot-kpi-abiertas-sub').textContent = abiertas.length ? formatMoney(sumAbiertas) : '—';
             document.getElementById('cot-kpi-ganadas').textContent = ganadas.length;
             document.getElementById('cot-kpi-ganadas-sub').textContent = ganadas.length ? formatMoney(sumGanadas) : '—';
-
-            if (cerradas.length > 0) {
-                const conv = Math.round((ganadas.length / cerradas.length) * 100);
-                document.getElementById('cot-kpi-conversion').textContent = `${conv}%`;
-                document.getElementById('cot-kpi-conversion-sub').textContent = `${ganadas.length} de ${cerradas.length} cerradas`;
-            } else {
-                document.getElementById('cot-kpi-conversion').textContent = '—';
-                document.getElementById('cot-kpi-conversion-sub').textContent = 'sin cierres aún';
-            }
 
             document.getElementById('cot-kpi-lowmargin').textContent = lowMarginUnapproved.length;
             document.getElementById('cot-kpi-lowmargin-sub').textContent = lowMarginUnapproved.length > 0
@@ -3017,31 +2939,8 @@
                 return;
             }
 
-            const execsToShow = execFilter === 'ALL' ? EXECUTIVES : [execFilter];
-
-            container.innerHTML = execsToShow.map(exec => {
-                const execQuotes = filtered.filter(q => q.ejecutivo === exec);
-                if (execQuotes.length === 0 && execFilter === 'ALL') return '';
-
-                const isExecOpen = expandedCotExecs.has(exec) || Boolean(searchTerm);
-                const execTotalMonto = execQuotes.reduce((s, q) => s + (Number(q.monto) || 0), 0);
-                const execAbiertasCount = execQuotes.filter(q => q.estado === 'Abierta').length;
-                const execGanadasCount = execQuotes.filter(q => q.estado === 'Ganada').length;
-
-                // Agrupar por cliente
-                const clientMap = new Map();
-                execQuotes.forEach(q => {
-                    const cName = q.cliente || 'Sin cliente';
-                    if (!clientMap.has(cName)) clientMap.set(cName, []);
-                    clientMap.get(cName).push(q);
-                });
-
-                const clientsHtml = Array.from(clientMap.entries()).map(([clientName, clientQuotes]) => {
-                    const clientKey = `${exec}||${clientName}`;
-                    const isClientOpen = expandedCotClients.has(clientKey) || Boolean(searchTerm);
-                    const clientMonto = clientQuotes.reduce((s, q) => s + (Number(q.monto) || 0), 0);
-
-                    const rowsHtml = clientQuotes.map(q => {
+            container.innerHTML = renderGroupedRecords('cot', filtered, Boolean(searchTerm), records => {
+                    const rowsHtml = records.map(q => {
                         const statusPill = q.estado === 'Ganada'
                             ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
                             : q.estado === 'Perdida'
@@ -3053,7 +2952,7 @@
                         return `
                             <tr class="hover:bg-[#FAF9F6] border-t border-emat-border text-xs">
                                 <td class="py-2.5 px-3 font-bold text-[#1E1F1D] whitespace-nowrap">${escapeHtml(q.numero)}</td>
-                                <td class="py-2.5 px-3 text-emat-muted whitespace-nowrap">${formatDateDisplay(q.fecha)}</td>
+                                <td class="py-2.5 px-3 text-emat-muted whitespace-nowrap">${formatDateDisplay(q.fecha)}</td><td class="py-2.5 px-3">${escapeHtml(q.ejecutivo || "—")}</td><td class="py-2.5 px-3">${escapeHtml(q.cliente || "—")}</td>
                                 <td class="py-2.5 px-3 text-[#1E1F1D] max-w-[240px] truncate" title="${escapeHtml(q.proyecto || '—')}">
                                     ${escapeHtml(q.proyecto || '—')}
                                 </td>
@@ -3078,31 +2977,12 @@
                             </tr>
                         `;
                     }).join('');
-
-                    return `
-                        <div class="border-t border-emat-border bg-white">
-                            <div onclick="toggleCotClientAccordion('${escapeHtml(clientKey).replace(/'/g, "\\'")}')"
-                                class="px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[#FCFBF9] hover:bg-[#F5F3EE] cursor-pointer">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs font-bold text-emat-muted w-4">${isClientOpen ? '▼' : '▶'}</span>
-                                    <span class="text-sm font-semibold text-[#1E1F1D]">${escapeHtml(clientName)}</span>
-                                    <span class="text-xs text-emat-muted">(${clientQuotes.length} cotización${clientQuotes.length === 1 ? '' : 'es'})</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <span class="text-xs font-bold text-[#1E1F1D]">${formatMoney(clientMonto)}</span>
-                                    <button type="button" onclick="event.stopPropagation(); openQuoteModal(null, '${escapeHtml(exec).replace(/'/g, "\\'")}', '${escapeHtml(clientName).replace(/'/g, "\\'")}')"
-                                        class="px-2.5 py-1 text-[11px] font-semibold bg-white border border-emat-border hover:border-emat-gold rounded-[5px] text-[#1E1F1D] cursor-pointer">
-                                        + Cotización
-                                    </button>
-                                </div>
-                            </div>
-                            ${isClientOpen ? `
-                                <div class="overflow-x-auto">
+                return `<div class="overflow-x-auto">
                                     <table class="w-full text-left border-collapse">
                                         <thead>
                                             <tr class="bg-[#F7F6F2] text-[10px] font-semibold uppercase tracking-wider text-emat-muted border-t border-emat-border">
                                                 <th class="py-2 px-3">N°</th>
-                                                <th class="py-2 px-3">FECHA</th>
+                                                <th class="py-2 px-3">FECHA</th><th class="py-2 px-3">EJECUTIVO</th><th class="py-2 px-3">CLIENTE</th>
                                                 <th class="py-2 px-3">PROYECTO / ALCANCE</th>
                                                 <th class="py-2 px-3">LÍNEA</th>
                                                 <th class="py-2 px-3 text-right">MONTO VENTA</th>
@@ -3115,38 +2995,8 @@
                                         </thead>
                                         <tbody>${rowsHtml}</tbody>
                                     </table>
-                                </div>
-                            ` : ''}
-                        </div>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="border-b last:border-b-0 border-emat-border">
-                        <div onclick="toggleCotExecAccordion('${escapeHtml(exec).replace(/'/g, "\\'")}')"
-                            class="px-4 py-3.5 bg-[#F2F0EA] hover:bg-[#EAE7DF] flex flex-wrap items-center justify-between gap-3 cursor-pointer">
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-xs font-bold text-[#1E1F1D] w-4">${isExecOpen ? '▼' : '▶'}</span>
-                                <span class="font-bold text-sm sm:text-base text-[#1E1F1D]">${escapeHtml(exec)}</span>
-                                <span class="text-xs px-2 py-0.5 rounded-full bg-white border border-emat-border text-emat-muted font-medium">
-                                    ${clientMap.size} cliente${clientMap.size === 1 ? '' : 's'} · ${execQuotes.length} cotiz.
-                                </span>
-                                <span class="hidden sm:inline text-xs text-emat-muted">
-                                    (${execAbiertasCount} abiertas · ${execGanadasCount} ganadas)
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-sm font-bold text-[#1E1F1D]">${formatMoney(execTotalMonto)}</span>
-                                <button type="button" onclick="event.stopPropagation(); openQuoteModal(null, '${escapeHtml(exec).replace(/'/g, "\\'")}')"
-                                    class="px-3 py-1 text-xs font-semibold bg-emat-gold hover:bg-emat-goldHover text-[#1E1F1D] rounded-[5px] cursor-pointer">
-                                    + Cotizar
-                                </button>
-                            </div>
-                        </div>
-                        ${isExecOpen ? `<div>${clientsHtml}</div>` : ''}
-                    </div>
-                `;
-            }).join('');
+                                </div>`;
+            });
         }
 
         function exportQuotesCsv() {
@@ -3366,11 +3216,11 @@
 
             if (id) {
                 const idx = orders.findIndex(o => o.id === id);
-                if (idx !== -1) orders[idx] = record;
-                showToast(`Pedido N° ${numero} actualizado.`, 'success');
+                if (idx !== -1) orders[idx] = {...orders[idx], ...record};
+                
             } else {
                 orders.unshift(record);
-                showToast(`Pedido N° ${numero} registrado como ingreso real.`, 'success');
+                
             }
 
             // Si está vinculado a una cotización, marcar esa cotización como "Ganada"
@@ -3383,6 +3233,7 @@
                 }
             }
 
+            const path = []; groupingPrefs('ped').fields.forEach(f => { path.push([f,groupName(record,f)]); groupView.ped.open.add(groupKey(path)); });
             expandedPedExecs.add(ejecutivo);
             expandedPedClients.add(`${ejecutivo}||${cliente}`);
 
@@ -3392,10 +3243,11 @@
         }
 
         function deleteOrder(id) {
+            if(!ready || !confirm("¿Eliminar este pedido? Esta acción modifica los datos compartidos.")) return;
             orders = orders.filter(o => o.id !== id);
             saveState();
             renderAll();
-            showToast('Pedido eliminado.', 'info');
+            
         }
 
         function togglePedExecAccordion(exec) {
@@ -3410,23 +3262,21 @@
             renderPedidos();
         }
 
-        function toggleAllPedAccordions(expand) {
-            if (expand) {
-                EXECUTIVES.forEach(ex => expandedPedExecs.add(ex));
-                orders.forEach(o => expandedPedClients.add(`${o.ejecutivo}||${o.cliente}`));
-            } else {
-                expandedPedExecs.clear();
-                expandedPedClients.clear();
-            }
-            renderPedidos();
-        }
+        function toggleAllPedAccordions(expand) { setAllRecordGroups('ped', expand); }
 
         function renderPedidos() {
             const total = orders.length;
             const totalIngresos = orders.reduce((s, o) => s + (Number(o.monto) || 0), 0);
             const totalMargenMonto = orders.reduce((s, o) => s + (Number(o.margenMonto) || 0), 0);
             const avgMarginPct = totalIngresos > 0 ? (totalMargenMonto / totalIngresos) * 100 : 0;
-            const linkedCount = orders.filter(o => Boolean(o.cotizacionRef)).length;
+            const validRefs = new Set(quotes.map(q => String(q.numero ?? '').trim()).filter(Boolean));
+            const linkedOrders = orders.filter(o => validRefs.has(String(o.cotizacionRef ?? '').trim()));
+            const linkedCount = linkedOrders.length;
+            const converted = new Set(linkedOrders.map(o => String(o.cotizacionRef).trim())).size;
+            const quoteCount = quotes.length;
+            document.getElementById('ped-kpi-conversion').textContent = quoteCount ? `${(100 * converted / quoteCount).toFixed(1)}%` : '—';
+            document.getElementById('ped-kpi-conversion-sub').textContent = `${converted} de ${quoteCount} cotizaciones con pedido`;
+            document.getElementById('ped-kpi-ratio').textContent = quoteCount ? `Pedidos / cotizaciones: ${total}/${quoteCount} (${(100 * total / quoteCount).toFixed(1)}%)` : `Pedidos: ${total} · sin cotizaciones`;
 
             document.getElementById('ped-kpi-total').textContent = total;
             document.getElementById('ped-kpi-ingresos').textContent = formatMoney(totalIngresos);
@@ -3472,33 +3322,13 @@
                 return;
             }
 
-            const execsToShow = execFilter === 'ALL' ? EXECUTIVES : [execFilter];
-
-            container.innerHTML = execsToShow.map(exec => {
-                const execOrders = filtered.filter(o => o.ejecutivo === exec);
-                if (execOrders.length === 0 && execFilter === 'ALL') return '';
-
-                const isExecOpen = expandedPedExecs.has(exec) || Boolean(searchTerm);
-                const execIngresos = execOrders.reduce((s, o) => s + (Number(o.monto) || 0), 0);
-
-                const clientMap = new Map();
-                execOrders.forEach(o => {
-                    const cName = o.cliente || 'Sin cliente';
-                    if (!clientMap.has(cName)) clientMap.set(cName, []);
-                    clientMap.get(cName).push(o);
-                });
-
-                const clientsHtml = Array.from(clientMap.entries()).map(([clientName, clientOrders]) => {
-                    const clientKey = `${exec}||${clientName}`;
-                    const isClientOpen = expandedPedClients.has(clientKey) || Boolean(searchTerm);
-                    const clientMonto = clientOrders.reduce((s, o) => s + (Number(o.monto) || 0), 0);
-
-                    const rowsHtml = clientOrders.map(o => {
+            container.innerHTML = renderGroupedRecords('ped', filtered, Boolean(searchTerm), records => {
+                    const rowsHtml = records.map(o => {
                         const hasSapItems = Array.isArray(o.sapItems) && o.sapItems.length > 0;
                         return `
                             <tr class="hover:bg-[#FAF9F6] border-t border-emat-border text-xs">
                                 <td class="py-2.5 px-3 font-bold text-[#1E1F1D] whitespace-nowrap">${escapeHtml(o.numero)}</td>
-                                <td class="py-2.5 px-3 text-emat-muted whitespace-nowrap">${formatDateDisplay(o.fecha)}</td>
+                                <td class="py-2.5 px-3 text-emat-muted whitespace-nowrap">${formatDateDisplay(o.fecha)}</td><td class="py-2.5 px-3">${escapeHtml(o.ejecutivo || "—")}</td><td class="py-2.5 px-3">${escapeHtml(o.cliente || "—")}</td>
                                 <td class="py-2.5 px-3 whitespace-nowrap">
                                     ${o.cotizacionRef
                                         ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold text-[11px]">Cotiz. N° ${escapeHtml(o.cotizacionRef)}</span>`
@@ -3523,31 +3353,12 @@
                             </tr>
                         `;
                     }).join('');
-
-                    return `
-                        <div class="border-t border-emat-border bg-white">
-                            <div onclick="togglePedClientAccordion('${escapeHtml(clientKey).replace(/'/g, "\\'")}')"
-                                class="px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[#FCFBF9] hover:bg-[#F5F3EE] cursor-pointer">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs font-bold text-emat-muted w-4">${isClientOpen ? '▼' : '▶'}</span>
-                                    <span class="text-sm font-semibold text-[#1E1F1D]">${escapeHtml(clientName)}</span>
-                                    <span class="text-xs text-emat-muted">(${clientOrders.length} pedido${clientOrders.length === 1 ? '' : 's'})</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <span class="text-xs font-bold text-emerald-700">${formatMoney(clientMonto)}</span>
-                                    <button type="button" onclick="event.stopPropagation(); openOrderModal(null, '${escapeHtml(exec).replace(/'/g, "\\'")}', '${escapeHtml(clientName).replace(/'/g, "\\'")}')"
-                                        class="px-2.5 py-1 text-[11px] font-semibold bg-white border border-emat-border hover:border-emat-gold rounded-[5px] text-[#1E1F1D] cursor-pointer">
-                                        + Pedido
-                                    </button>
-                                </div>
-                            </div>
-                            ${isClientOpen ? `
-                                <div class="overflow-x-auto">
+                return `<div class="overflow-x-auto">
                                     <table class="w-full text-left border-collapse">
                                         <thead>
                                             <tr class="bg-[#F7F6F2] text-[10px] font-semibold uppercase tracking-wider text-emat-muted border-t border-emat-border">
                                                 <th class="py-2 px-3">N° PEDIDO</th>
-                                                <th class="py-2 px-3">FECHA</th>
+                                                <th class="py-2 px-3">FECHA</th><th class="py-2 px-3">EJECUTIVO</th><th class="py-2 px-3">CLIENTE</th>
                                                 <th class="py-2 px-3">COTIZ. ORIGEN</th>
                                                 <th class="py-2 px-3">OC</th>
                                                 <th class="py-2 px-3">PROYECTO / ALCANCE</th>
@@ -3560,35 +3371,8 @@
                                         </thead>
                                         <tbody>${rowsHtml}</tbody>
                                     </table>
-                                </div>
-                            ` : ''}
-                        </div>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="border-b last:border-b-0 border-emat-border">
-                        <div onclick="togglePedExecAccordion('${escapeHtml(exec).replace(/'/g, "\\'")}')"
-                            class="px-4 py-3.5 bg-[#F2F0EA] hover:bg-[#EAE7DF] flex flex-wrap items-center justify-between gap-3 cursor-pointer">
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-xs font-bold text-[#1E1F1D] w-4">${isExecOpen ? '▼' : '▶'}</span>
-                                <span class="font-bold text-sm sm:text-base text-[#1E1F1D]">${escapeHtml(exec)}</span>
-                                <span class="text-xs px-2 py-0.5 rounded-full bg-white border border-emat-border text-emat-muted font-medium">
-                                    ${clientMap.size} cliente${clientMap.size === 1 ? '' : 's'} · ${execOrders.length} pedido${execOrders.length === 1 ? '' : 's'}
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-sm font-bold text-emerald-700">${formatMoney(execIngresos)}</span>
-                                <button type="button" onclick="event.stopPropagation(); openOrderModal(null, '${escapeHtml(exec).replace(/'/g, "\\'")}')"
-                                    class="px-3 py-1 text-xs font-semibold bg-emat-gold hover:bg-emat-goldHover text-[#1E1F1D] rounded-[5px] cursor-pointer">
-                                    + Pedido
-                                </button>
-                            </div>
-                        </div>
-                        ${isExecOpen ? `<div>${clientsHtml}</div>` : ''}
-                    </div>
-                `;
-            }).join('');
+                                </div>`;
+            });
         }
 
         function exportOrdersCsv() {
@@ -3657,27 +3441,25 @@
 
             const scopeQuotes = quotes.filter(q => execFilter === 'ALL' || q.ejecutivo === execFilter);
 
-            // Ganadas en el mes (por cierre estimado o fecha de emisión)
-            const wonInMonth = scopeQuotes.filter(q => {
-                if (q.estado !== 'Ganada') return false;
-                const refDate = q.cierreEstimado || q.fecha || '';
-                return refDate.startsWith(monthVal);
-            });
+            // Pedidos reales por fecha de emisión del pedido, no por cierre estimado de cotización.
+            const wonInMonth = orders.filter(o => (execFilter === 'ALL' || o.ejecutivo === execFilter) && (o.fecha || '').startsWith(monthVal));
+            const linkedRefs = new Set(orders.map(o => String(o.cotizacionRef ?? '').trim()).filter(Boolean));
+            const marginValue = r => r.margenMonto != null && r.margenMonto !== '' && Number.isFinite(Number(r.margenMonto)) ? Number(r.margenMonto) : (Number(r.monto)||0)*(Number(r.margen)||0)/100;
 
             // Abiertas con cierre estimado en el mes
             const openInMonth = scopeQuotes.filter(q => {
-                if (q.estado !== 'Abierta') return false;
+                if (q.estado !== 'Abierta' || linkedRefs.has(String(q.numero ?? '').trim())) return false;
                 return (q.cierreEstimado || '').startsWith(monthVal);
             });
 
             const highProbOpen = openInMonth.filter(q => (Number(q.probabilidad) || 0) >= 70);
 
-            const wonSum = wonInMonth.reduce((s, q) => s + convertCurrency(q.monto, q.moneda, currency, fxRate), 0);
-            const weightedSum = openInMonth.reduce((s, q) => s + convertCurrency(q.monto, q.moneda, currency, fxRate) * ((Number(q.probabilidad) || 0) / 100), 0);
-            const highProbSum = highProbOpen.reduce((s, q) => s + convertCurrency(q.monto, q.moneda, currency, fxRate), 0);
+            const wonSum = wonInMonth.reduce((s, q) => s + convertCurrency(marginValue(q), q.moneda, currency, fxRate), 0);
+            const weightedSum = openInMonth.reduce((s, q) => s + convertCurrency(marginValue(q), q.moneda, currency, fxRate) * ((Number(q.probabilidad) || 0) / 100), 0);
+            const highProbSum = highProbOpen.reduce((s, q) => s + convertCurrency(marginValue(q), q.moneda, currency, fxRate), 0);
 
             document.getElementById('proj-kpi-won').textContent = formatMoney(wonSum, currency);
-            document.getElementById('proj-kpi-won-sub').textContent = `${wonInMonth.length} cotización(es)`;
+            document.getElementById('proj-kpi-won-sub').textContent = `${wonInMonth.length} pedido(s) · margen real`;
             document.getElementById('proj-kpi-weighted').textContent = formatMoney(weightedSum, currency);
             document.getElementById('proj-kpi-weighted-sub').textContent = `${openInMonth.length} abiertas con cierre en el mes`;
             document.getElementById('proj-kpi-highprob').textContent = formatMoney(highProbSum, currency);
@@ -3686,12 +3468,12 @@
 
             // Tabla por ejecutivo
             let totAbiertas = 0, totPipeline = 0, totPond = 0, totGanado = 0;
-            const execRows = EXECUTIVES.map(exec => {
+            const execRows = [...new Set([...EXECUTIVES, ...wonInMonth.map(o=>o.ejecutivo), ...openInMonth.map(q=>q.ejecutivo)])].filter(exec => execFilter === 'ALL' || exec === execFilter).map(exec => {
                 const exOpen = openInMonth.filter(q => q.ejecutivo === exec);
                 const exWon = wonInMonth.filter(q => q.ejecutivo === exec);
-                const pipeline = exOpen.reduce((s, q) => s + convertCurrency(q.monto, q.moneda, currency, fxRate), 0);
-                const pond = exOpen.reduce((s, q) => s + convertCurrency(q.monto, q.moneda, currency, fxRate) * ((Number(q.probabilidad) || 0) / 100), 0);
-                const ganado = exWon.reduce((s, q) => s + convertCurrency(q.monto, q.moneda, currency, fxRate), 0);
+                const pipeline = exOpen.reduce((s, q) => s + convertCurrency(marginValue(q), q.moneda, currency, fxRate), 0);
+                const pond = exOpen.reduce((s, q) => s + convertCurrency(marginValue(q), q.moneda, currency, fxRate) * ((Number(q.probabilidad) || 0) / 100), 0);
+                const ganado = exWon.reduce((s, q) => s + convertCurrency(marginValue(q), q.moneda, currency, fxRate), 0);
 
                 totAbiertas += exOpen.length;
                 totPipeline += pipeline;
@@ -3720,7 +3502,7 @@
             `;
 
             // Sin fecha de cierre estimada
-            const noDateQuotes = scopeQuotes.filter(q => q.estado === 'Abierta' && !q.cierreEstimado);
+            const noDateQuotes = scopeQuotes.filter(q => q.estado === 'Abierta' && !linkedRefs.has(String(q.numero ?? '').trim()) && !q.cierreEstimado);
             const noDateTbody = document.getElementById('proj-nodate-tbody');
             if (noDateQuotes.length === 0) {
                 noDateTbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-emat-muted">Todas las abiertas tienen fecha estimada.</td></tr>`;
@@ -3730,7 +3512,7 @@
                         <td class="py-2 pr-2 font-bold">${escapeHtml(q.numero)}</td>
                         <td class="py-2 px-2">${escapeHtml(q.ejecutivo)}</td>
                         <td class="py-2 px-2 truncate max-w-[160px]">${escapeHtml(q.cliente)}</td>
-                        <td class="py-2 px-2 text-right font-medium">${formatMoney(convertCurrency(q.monto, q.moneda, currency, fxRate), currency)}</td>
+                        <td class="py-2 px-2 text-right font-medium">${formatMoney(convertCurrency(marginValue(q), q.moneda, currency, fxRate), currency)}</td>
                         <td class="py-2 pl-2 text-right">
                             <button type="button" onclick="openQuoteModal('${q.id}')" class="text-xs font-semibold text-amber-700 underline cursor-pointer">Poner fecha</button>
                         </td>
@@ -3739,21 +3521,21 @@
             }
 
             // Detalle de cotizaciones incluidas en el mes
-            const includedQuotes = [...wonInMonth, ...openInMonth];
+            const includedQuotes = [...wonInMonth.map(o=>({...o, estado:"Pedido real"})), ...openInMonth];
             const detailTbody = document.getElementById('proj-detail-tbody');
             if (includedQuotes.length === 0) {
-                detailTbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-emat-muted">No hay cotizaciones ganadas ni abiertas con cierre estimado en ${monthLabel}.</td></tr>`;
+                detailTbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-emat-muted">No hay pedidos reales ni cotizaciones abiertas con cierre estimado en ${monthLabel}.</td></tr>`;
             } else {
                 detailTbody.innerHTML = includedQuotes.map(q => {
-                    const montoConv = convertCurrency(q.monto, q.moneda, currency, fxRate);
-                    const aporte = q.estado === 'Ganada' ? montoConv : montoConv * ((Number(q.probabilidad) || 0) / 100);
+                    const montoConv = convertCurrency(marginValue(q), q.moneda, currency, fxRate);
+                    const aporte = q.estado === 'Pedido real' ? montoConv : montoConv * ((Number(q.probabilidad) || 0) / 100);
                     return `
                         <tr>
                             <td class="py-2 pr-2 font-bold">${escapeHtml(q.numero)}</td>
                             <td class="py-2 px-2">${escapeHtml(q.ejecutivo)}</td>
                             <td class="py-2 px-2">${escapeHtml(q.cliente)} ${q.proyecto ? `· <span class="text-emat-muted">${escapeHtml(q.proyecto)}</span>` : ''}</td>
-                            <td class="py-2 px-2 font-semibold ${q.estado === 'Ganada' ? 'text-emerald-700' : 'text-amber-700'}">${escapeHtml(q.estado)}</td>
-                            <td class="py-2 px-2 text-right">${q.estado === 'Ganada' ? '100%' : `${q.probabilidad || 0}%`}</td>
+                            <td class="py-2 px-2 font-semibold ${q.estado === 'Pedido real' ? 'text-emerald-700' : 'text-amber-700'}">${escapeHtml(q.estado)}</td>
+                            <td class="py-2 px-2 text-right">${q.estado === 'Pedido real' ? '100%' : `${q.probabilidad || 0}%`}</td>
                             <td class="py-2 px-2 text-right">${formatMoney(montoConv, currency)}</td>
                             <td class="py-2 pl-2 text-right font-bold">${formatMoney(aporte, currency)}</td>
                         </tr>
@@ -3946,7 +3728,7 @@
             saveState();
             updateSnapshotBadge();
             if (notify) {
-                showToast(`Corte del informe semanal (${formatDateDisplay(from)} al ${formatDateDisplay(to)}) generado.`, 'success');
+                
             }
         }
 
@@ -4139,7 +3921,7 @@
                 }),
                 ``,
                 `4. PROYECCIÓN DE CIERRE DEL MES ACTUAL`,
-                `• Ganado + Ponderado estimado: ${document.getElementById('proj-kpi-total')?.textContent || '$ 0'}`
+                `• Margen real + margen esperado (mes seleccionado): ${document.getElementById('proj-kpi-total')?.textContent || '$ 0'}`
             ];
 
             lastRenderedEmailBase = emailBaseLines.join('\n');
@@ -4364,7 +4146,7 @@
                         ` : `<span class="text-[11px] font-semibold text-emat-muted">${escapeHtml(sig.ejecutivo)}</span>`}
                     </div>
                     <input type="text" value="${escapeHtml(sig.text)}"
-                        oninput="updateSignalOverrideText('${escapeHtml(sig.id).replace(/'/g, "\\'")}', this.value, ${sig.isManual})"
+                        onchange="updateSignalOverrideText('${escapeHtml(sig.id).replace(/'/g, "\\'")}', this.value, ${sig.isManual})"
                         class="flex-1 px-2.5 py-1.5 text-xs bg-white border border-emat-border rounded-[6px] text-[#1E1F1D] focus:outline-none focus:border-emat-dark">
                     ${sig.isManual ? `
                         <button type="button" onclick="removeManualFridayReminder('${escapeHtml(sig.id).replace(/'/g, "\\'")}')"
@@ -4429,7 +4211,7 @@
             });
             saveState();
             renderInforme();
-            showToast('Recordatorio manual agregado al informe.', 'info');
+            
         }
 
         function removeManualFridayReminder(id) {
@@ -4534,7 +4316,7 @@
 
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                             <input type="email" value="${escapeHtml(email)}"
-                                oninput="updateExecutiveEmail('${escapeHtml(exec).replace(/'/g, "\\'")}', this.value)"
+                                onchange="updateExecutiveEmail('${escapeHtml(exec).replace(/'/g, "\\'")}', this.value)"
                                 placeholder="correo@emat.cl"
                                 class="flex-1 px-2.5 py-1.5 text-xs bg-white border border-emat-border rounded-[6px] text-[#1E1F1D] focus:outline-none focus:border-emat-dark">
                             <div class="flex items-center gap-1.5 shrink-0">
@@ -4613,7 +4395,7 @@
             signalConfig.tplHighMargin = document.getElementById('cfg-tpl-highmargin').value.trim() || DEFAULT_SIGNAL_CONFIG.tplHighMargin;
             saveState();
             renderInforme();
-            showToast('Criterios y plantillas de seguimiento actualizados.', 'success');
+            
         }
 
         function resetSignalConfigDefaults() {
@@ -4622,7 +4404,7 @@
             saveState();
             toggleSignalConfigPanel();
             renderInforme();
-            showToast('Plantillas y criterios restaurados por defecto.', 'info');
+            
         }
 
         function syncFridayEmailPreview() {
