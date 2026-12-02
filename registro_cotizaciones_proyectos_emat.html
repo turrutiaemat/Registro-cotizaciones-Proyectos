@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMAT · Registro Cotizaciones Proyectos</title>
+    <title>EMAT · Gestión Comercial</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fuente Inter -->
@@ -40,10 +40,24 @@
             }
         };
     </script>
-</head>
+<style>#tab-btn-recurrentes{display:none!important}.rc2nav{padding:8px 14px;background:#3a3b38;border-radius:6px;color:white;font-size:13px}.rc2sub{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#fff;border:1px solid #dedbd3;border-radius:10px}.rc2sub button{padding:8px 12px;border-radius:6px;font-size:13px;border:1px solid #dedbd3}.rc2sub button.active{background:#2c2d2b;color:white;border-color:#2c2d2b}.rc2card{background:#fff;border:1px solid #dedbd3;border-radius:10px;padding:16px;margin-bottom:12px}.rc2grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.rc2kpi{border:1px solid #dedbd3;border-radius:8px;padding:12px;background:#fff}.rc2kpi small{display:block;color:#65665f;font-size:12px}.rc2kpi strong{display:block;font-size:21px;overflow-wrap:anywhere}.rc2table{width:100%;border-collapse:collapse;font-size:13px}.rc2table th,.rc2table td{padding:9px;text-align:left;border-bottom:1px solid #e6e3dc}.rc2table th{background:#f5f4ef;font-size:11px;text-transform:uppercase}.rc2notice{padding:12px;border:1px solid #e4b463;background:#fff7e6;color:#713e0b;border-radius:8px;margin:8px 0;font-size:13px}.rc2bar{height:18px;background:#efede7;border-radius:4px;position:relative;display:flex;overflow:visible}.rc2bar span{height:100%;display:block}.rc2bar i{position:absolute;height:26px;top:-4px;border-left:2px dashed #262626}.rc2muted{font-size:12px;color:#62645f}.rc2title{font-size:21px;font-weight:700;margin-bottom:8px}.rc2action{border:1px solid #d9d6cd;border-radius:6px;padding:6px 10px;font-weight:600;font-size:12px;background:white}.rc2action:hover{background:#fff3cf}</style><style>
+.emat-header-inner{max-width:1380px;margin:auto;padding:14px 32px 0;}
+.emat-header-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;}
+.emat-header-brand{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;flex:1;min-width:0;}
+.emat-header-session{display:flex;align-items:center;gap:12px;font-size:12px;white-space:nowrap;}
+.emat-main-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;border-top:1px solid #484944;padding:8px 0 10px;}
+.emat-main-nav .tab-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:8px 5px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid transparent;background:#353633;color:#e5e5e1;border-radius:7px;cursor:pointer;transition:background .15s,color .15s;}
+.emat-main-nav .tab-btn:hover{background:#454642;}
+.emat-main-nav .tab-btn.bg-emat-gold{background:#F5B800;color:#1e1f1d;border-color:#F5B800;}
+.emat-main-nav .tab-btn:focus-visible{outline:2px solid white;outline-offset:2px;}
+.emat-main-nav .tab-btn svg{width:16px;height:16px;flex-shrink:0;}
+@media(max-width:1100px){.emat-main-nav{grid-template-columns:repeat(4,minmax(0,1fr));}.emat-header-inner{padding:12px 20px 0;}}
+@media(max-width:600px){.emat-header-inner{padding:10px 10px 0;}.emat-main-nav .tab-btn{font-size:11px;min-height:38px;gap:4px;}.emat-main-nav .tab-btn svg{display:none;}.emat-header-top{gap:8px;padding-bottom:8px;}.emat-header-session{font-size:11px;}}
+@media(max-width:360px){.emat-main-nav{grid-template-columns:repeat(2,minmax(0,1fr));}}
+</style></head>
 <body class="bg-emat-bg text-[#1E1F1D] font-sans antialiased min-h-screen flex flex-col">
 <style>[hidden]{display:none!important} #secure-gate{position:fixed;inset:0;z-index:10000;background:#f7f6f2;display:grid;place-items:center;padding:24px;font-family:Inter,Arial,sans-serif} #secure-gate section{max-width:440px;width:100%;background:white;border:1px solid #ddd;padding:28px;border-radius:12px;box-shadow:0 8px 30px #0001} #secure-gate button{display:block;width:100%;padding:12px;margin-top:12px;border:1px solid #ccc;border-radius:6px;font-weight:600;cursor:pointer} #secure-app{min-height:100vh}</style>
-<div id="secure-gate" role="status"><section><div style="font-weight:800;font-size:24px;color:#2C2D2B">EMAT <span style="color:#b88700">· v2.1</span></div><h2 style="font-size:18px;font-weight:600;margin:12px 0">Gestión Comercial de Proyectos</h2><p id="secure-message">Iniciando conexión segura…</p><button id="secure-login" hidden onclick="signInGoogle()" style="background:#F5B800">Iniciar sesión con Google</button><button id="secure-retry" hidden onclick="retryCloud()">Reintentar conexión</button><button id="secure-logout" hidden onclick="signOutGoogle()">Cerrar sesión</button></section></div>
+<div id="secure-gate" role="status"><section><div style="font-weight:800;font-size:24px;color:#2C2D2B">EMAT <span style="color:#b88700">· v3.0 RC2.2 PILOTO</span></div><h2 style="font-size:18px;font-weight:600;margin:12px 0">Gestión Comercial de Proyectos</h2><p id="secure-message">Iniciando conexión segura…</p><button id="secure-login" hidden onclick="signInGoogle()" style="background:#F5B800">Iniciar sesión con Google</button><button id="secure-seed" hidden onclick="seedDev()">Inicializar base de pruebas vacía</button><button id="secure-retry" hidden onclick="retryCloud()">Reintentar conexión</button><button id="secure-logout" hidden onclick="signOutGoogle()">Cerrar sesión</button></section></div>
 <div id="secure-app" hidden inert>
 
 
@@ -51,14 +65,12 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Barra Superior Corporativa EMAT -->
-    <header class="bg-emat-dark text-white border-b-[3px] border-emat-gold sticky top-0 z-30 shadow-sm">
-        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <header class="bg-emat-dark text-white border-b-[3px] border-emat-gold sticky top-0 z-30 shadow-sm"><div class="emat-header-inner"><div class="emat-header-top"><div class="emat-header-brand">
                 <span class="text-emat-gold font-extrabold text-xl tracking-wider">EMAT</span>
-                <span class="text-white font-semibold text-base sm:text-lg">Registro Cotizaciones Proyectos</span>
+                <span class="text-white font-semibold text-base sm:text-lg">Gestión Comercial EMAT</span>
                 <span class="text-xs text-neutral-300 sm:ml-1">Área de Proyectos · margen mínimo 20%</span>
                 <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#3A3B38] text-sky-300 border border-[#4B4C48]">
-                    v2.1 · Google Auth
+                    v3.0 RC2.2 · PILOTO COMERCIAL
                 </span>
                 <button type="button" onclick="openCloudConfigModal()" id="cloud-status-pill"
                     class="ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#3A3B38] text-amber-300 border border-[#4B4C48] hover:border-emat-gold cursor-pointer"
@@ -66,34 +78,7 @@
                     <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                     <span id="cloud-status-label">Esperando conexión</span>
                 </button>
-            </div>
-
-            <div class="flex items-center gap-2 text-xs"><span id="session-email"></span><button onclick="signOutGoogle()" class="border border-neutral-500 rounded px-2 py-1">Cerrar sesión</button></div>
-            <!-- Navegación de 5 pestañas -->
-            <nav class="flex flex-wrap items-center gap-1.5" aria-label="Módulos comerciales">
-                <button type="button" onclick="switchTab('cotizaciones')" id="tab-btn-cotizaciones"
-                    class="tab-btn px-3.5 py-2 rounded-[6px] text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-emat-gold text-[#1E1F1D] border border-emat-gold">
-                    Cotizaciones
-                </button>
-                <button type="button" onclick="switchTab('pedidos')" id="tab-btn-pedidos"
-                    class="tab-btn px-3.5 py-2 rounded-[6px] text-xs sm:text-sm font-medium transition-all cursor-pointer bg-[#3A3B38] text-neutral-200 border border-[#4B4C48] hover:bg-[#454642]">
-                    Pedidos
-                </button>
-                <button type="button" onclick="switchTab('proyeccion')" id="tab-btn-proyeccion"
-                    class="tab-btn px-3.5 py-2 rounded-[6px] text-xs sm:text-sm font-medium transition-all cursor-pointer bg-[#3A3B38] text-neutral-200 border border-[#4B4C48] hover:bg-[#454642]">
-                    Proyección
-                </button>
-                <button type="button" onclick="switchTab('recurrentes')" id="tab-btn-recurrentes"
-                    class="tab-btn px-3.5 py-2 rounded-[6px] text-xs sm:text-sm font-medium transition-all cursor-pointer bg-[#3A3B38] text-neutral-200 border border-[#4B4C48] hover:bg-[#454642]">
-                    Cuentas recurrentes
-                </button>
-                <button type="button" onclick="switchTab('informe')" id="tab-btn-informe"
-                    class="tab-btn px-3.5 py-2 rounded-[6px] text-xs sm:text-sm font-medium transition-all cursor-pointer bg-[#3A3B38] text-neutral-200 border border-[#4B4C48] hover:bg-[#454642]">
-                    Informe del viernes
-                </button>
-            </nav>
-        </div>
-    </header>
+            </div><div class="emat-header-session"><span id="session-email"></span><button onclick="signOutGoogle()" class="border border-neutral-500 rounded px-2 py-1">Cerrar sesión</button></div></div><nav class="emat-main-nav" aria-label="Módulos comerciales"><button type="button" id="tab-btn-inicio" class="tab-btn" onclick="switchTab('inicio')"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Inicio</span></button><button type="button" id="tab-btn-pipeline" class="tab-btn" onclick="switchTab('pipeline')"><i data-lucide="workflow" aria-hidden="true"></i><span>Pipeline</span></button><button type="button" id="tab-btn-cotizaciones" class="tab-btn bg-emat-gold" onclick="switchTab('cotizaciones')"><i data-lucide="file-text" aria-hidden="true"></i><span>Cotizaciones</span></button><button type="button" id="tab-btn-pedidos" class="tab-btn" onclick="switchTab('pedidos')"><i data-lucide="shopping-cart" aria-hidden="true"></i><span>Pedidos</span></button><button type="button" id="tab-btn-embudo" class="tab-btn" onclick="switchTab('embudo')"><i data-lucide="filter" aria-hidden="true"></i><span>Embudo comercial</span></button><button type="button" id="tab-btn-proyeccion" class="tab-btn" onclick="switchTab('proyeccion')"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i><span>Forecast</span></button><button type="button" id="tab-btn-informe" class="tab-btn" onclick="switchTab('informe')"><i data-lucide="mail" aria-hidden="true"></i><span>Informe</span></button><button type="button" id="tab-btn-calidad" class="tab-btn" onclick="switchTab('calidad')"><i data-lucide="settings" aria-hidden="true"></i><span>Administración</span></button><button type="button" id="tab-btn-recurrentes" class="tab-btn" hidden onclick="switchTab('recurrentes')">Cuentas recurrentes</button></nav></div></header>
 
     <!-- Contenedor Principal -->
     <main class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -150,9 +135,15 @@
                         <select id="cot-filter-status" onchange="renderCotizaciones()"
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
                             <option value="ALL">Todos</option>
-                            <option value="Abierta">Abierta</option>
+                            <option value="Abierta">Abierta</option><option value="Aceptada">Aceptada · pendiente de pedido</option><option value="Ganada parcial">Ganada parcialmente</option>
                             <option value="Ganada">Ganada</option>
                             <option value="Perdida">Perdida</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">PROYECTO</label>
+                        <select id="cot-filter-project" onchange="renderCotizaciones()" class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
+                            <option value="ALL">Todos</option><option value="yes">Con proyecto</option><option value="no">Sin proyecto</option><option value="pending">Pendiente de clasificación</option>
                         </select>
                     </div>
                     <div>
@@ -195,7 +186,7 @@
             <div class="flex flex-wrap items-end gap-3 bg-white border border-emat-border rounded-lg p-3">
                 <div><label for="cot-grouping" class="block text-xs font-semibold text-emat-muted">AGRUPAR POR</label>
                 <select id="cot-grouping" onchange="changeGrouping('cot')" class="border border-emat-border rounded-md px-3 py-2 text-sm">
-<option value="ejecutivo,proyecto,cliente">Ejecutivo → Proyecto → Cliente</option><option value="ejecutivo,cliente,proyecto">Ejecutivo → Cliente → Proyecto</option><option value="proyecto,ejecutivo,cliente">Proyecto → Ejecutivo → Cliente</option><option value="proyecto,cliente,ejecutivo">Proyecto → Cliente → Ejecutivo</option><option value="cliente,ejecutivo,proyecto">Cliente → Ejecutivo → Proyecto</option><option value="cliente,proyecto,ejecutivo">Cliente → Proyecto → Ejecutivo</option><option value="none">Sin agrupación</option></select></div><div><label for="cot-sort" class="block text-xs font-semibold text-emat-muted">ORDEN DE REGISTROS</label><select id="cot-sort" onchange="changeGrouping('cot')" class="border border-emat-border rounded-md px-3 py-2 text-sm"><option value="numberAsc">Número ascendente</option><option value="numberDesc">Número descendente</option><option value="dateDesc">Fecha más reciente</option><option value="dateAsc">Fecha más antigua</option></select></div><span class="text-xs text-emat-muted">Preferencia guardada en este navegador.</span></div>
+<option value="ejecutivo,proyecto,cliente">Ejecutivo → Proyecto → Cliente</option><option value="ejecutivo,cliente,proyecto">Ejecutivo → Cliente → Proyecto</option><option value="proyecto,ejecutivo,cliente">Proyecto → Ejecutivo → Cliente</option><option value="proyecto,cliente,ejecutivo">Proyecto → Cliente → Ejecutivo</option><option value="cliente,ejecutivo,proyecto">Cliente → Ejecutivo → Proyecto</option><option value="cliente,proyecto,ejecutivo">Cliente → Proyecto → Ejecutivo</option><option value="none">Sin agrupación</option></select></div><div><label for="cot-sort" class="block text-xs font-semibold text-emat-muted">ORDEN DE REGISTROS</label><select id="cot-sort" onchange="changeGrouping('cot', true)" class="border border-emat-border rounded-md px-3 py-2 text-sm"><option value="dateDesc">Más reciente → Más antigua</option><option value="dateAsc">Más antigua → Más reciente</option></select></div><span class="text-xs text-emat-muted">Preferencia guardada en este navegador.</span></div>
             <div id="cot-accordion-container" class="bg-white border border-emat-border rounded-[10px] overflow-hidden shadow-2xs">
                 <!-- Renderizado dinámico -->
             </div>
@@ -269,6 +260,12 @@
                         </select>
                     </div>
                     <div>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">PROYECTO</label>
+                        <select id="ped-filter-project" onchange="renderPedidos()" class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
+                            <option value="ALL">Todos</option><option value="yes">Con proyecto</option><option value="no">Sin proyecto</option><option value="pending">Pendiente de clasificación</option>
+                        </select>
+                    </div>
+                    <div>
                         <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">LÍNEA</label>
                         <select id="ped-filter-line" onchange="renderPedidos()"
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
@@ -308,7 +305,7 @@
             <div class="flex flex-wrap items-end gap-3 bg-white border border-emat-border rounded-lg p-3">
                 <div><label for="ped-grouping" class="block text-xs font-semibold text-emat-muted">AGRUPAR POR</label>
                 <select id="ped-grouping" onchange="changeGrouping('ped')" class="border border-emat-border rounded-md px-3 py-2 text-sm">
-<option value="ejecutivo,proyecto,cliente">Ejecutivo → Proyecto → Cliente</option><option value="ejecutivo,cliente,proyecto">Ejecutivo → Cliente → Proyecto</option><option value="proyecto,ejecutivo,cliente">Proyecto → Ejecutivo → Cliente</option><option value="proyecto,cliente,ejecutivo">Proyecto → Cliente → Ejecutivo</option><option value="cliente,ejecutivo,proyecto">Cliente → Ejecutivo → Proyecto</option><option value="cliente,proyecto,ejecutivo">Cliente → Proyecto → Ejecutivo</option><option value="none">Sin agrupación</option></select></div><div><label for="ped-sort" class="block text-xs font-semibold text-emat-muted">ORDEN DE REGISTROS</label><select id="ped-sort" onchange="changeGrouping('ped')" class="border border-emat-border rounded-md px-3 py-2 text-sm"><option value="numberAsc">Número ascendente</option><option value="numberDesc">Número descendente</option><option value="dateDesc">Fecha más reciente</option><option value="dateAsc">Fecha más antigua</option></select></div><span class="text-xs text-emat-muted">Preferencia guardada en este navegador.</span></div>
+<option value="ejecutivo,proyecto,cliente">Ejecutivo → Proyecto → Cliente</option><option value="ejecutivo,cliente,proyecto">Ejecutivo → Cliente → Proyecto</option><option value="proyecto,ejecutivo,cliente">Proyecto → Ejecutivo → Cliente</option><option value="proyecto,cliente,ejecutivo">Proyecto → Cliente → Ejecutivo</option><option value="cliente,ejecutivo,proyecto">Cliente → Ejecutivo → Proyecto</option><option value="cliente,proyecto,ejecutivo">Cliente → Proyecto → Ejecutivo</option><option value="none">Sin agrupación</option></select></div><div><label for="ped-sort" class="block text-xs font-semibold text-emat-muted">ORDEN DE REGISTROS</label><select id="ped-sort" onchange="changeGrouping('ped', true)" class="border border-emat-border rounded-md px-3 py-2 text-sm"><option value="dateDesc">Más reciente → Más antigua</option><option value="dateAsc">Más antigua → Más reciente</option></select></div><span class="text-xs text-emat-muted">Preferencia guardada en este navegador.</span></div>
             <div id="ped-accordion-container" class="bg-white border border-emat-border rounded-[10px] overflow-hidden shadow-2xs">
                 <!-- Renderizado dinámico -->
             </div>
@@ -317,8 +314,9 @@
         <!-- ===================================================================== -->
         <!-- PESTAÑA 3: PROYECCIÓN DE CIERRE                                       -->
         <!-- ===================================================================== -->
-        <section id="view-proyeccion" class="tab-view hidden space-y-5">
-            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <section id="view-proyeccion" class="tab-view hidden space-y-5"><div id="rc2-forecast"></div><div id="rc2-product-nav" class="rc2sub"></div>
+            <details id="rc2-demand" class="bg-white border rounded-lg p-4"><summary class="font-bold cursor-pointer">Demanda comercial por producto y categoría</summary><div id="product-analysis" class="mt-3"></div></details>
+            <div id="rc2-legacy-forecast" hidden><div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h2 id="proj-heading" class="text-xl sm:text-2xl font-bold text-[#1E1F1D]">Proyección de cierre</h2>
                 <p class="text-xs sm:text-sm text-emat-muted">Margen bruto de pedidos emitidos en el mes más margen esperado de cotizaciones abiertas, ponderado por probabilidad.</p>
             </div>
@@ -441,7 +439,7 @@
                     </table>
                 </div>
             </div>
-        </section>
+        </div></section>
 
         <!-- ===================================================================== -->
         <!-- PESTAÑA 4: CUENTAS RECURRENTES (TOP 5 AUTOMÁTICO DESDE COTIZACIONES)  -->
@@ -487,7 +485,8 @@
         <!-- ===================================================================== -->
         <!-- PESTAÑA 5: INFORME DEL VIERNES (AUTOMÁTICO VIERNES 12:00 PM LUN-VIE)  -->
         <!-- ===================================================================== -->
-        <section id="view-informe" class="tab-view hidden space-y-5">
+        <section id="view-informe" class="tab-view hidden space-y-5"><div id="rc2-report"></div>
+            <details class="bg-white border rounded-lg p-4" open><summary class="font-bold cursor-pointer">Informe semanal ampliado · Vista previa</summary><div id="crm-report" class="mt-3"></div></details>
             <!-- Barra superior de fechas + botón copiar -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
                 <div class="flex flex-wrap items-end gap-3">
@@ -748,7 +747,13 @@
             </div>
         </section>
 
-    </main>
+        <section id="view-inicio" class="tab-view hidden space-y-5"><div id="rc2-home"></div></section><section id="view-embudo" class="tab-view hidden space-y-5"><div id="rc2-funnel"></div></section><section id="view-pipeline" class="tab-view hidden space-y-5"><div id="rc2-pipe-nav" class="rc2sub"></div><div id="rc2-pipe-extra"></div><div id="rc2-pipe-main" class="space-y-5">
+          <div class="bg-white border rounded-lg p-4"><h2 class="font-bold text-xl">Pipeline comercial</h2><p class="text-sm text-gray-600">Oportunidades confirmadas, versiones y seguimiento. Vinculación desde Cotizaciones, seguimiento y saldos por serie.</p><div id="pipeline-kpis" class="mt-3"></div></div>
+          <div id="pipeline-controls" class="bg-white border rounded-lg p-4"></div><div id="pipeline-list" class="space-y-2"></div>
+          <details class="bg-white border rounded-lg p-4"><summary class="font-semibold cursor-pointer">Cotizaciones aún sin oportunidad</summary><div id="pipeline-unlinked" class="mt-3"></div></details></div><div id="rc2-clients-legacy"></div>
+        </section>
+        <section id="view-calidad" class="tab-view hidden space-y-5"><div class="bg-white border rounded-lg p-4"><h2 class="font-bold text-xl">Revisión y administración</h2><p class="text-sm text-gray-600">No se corrigen datos históricos automáticamente. Esta versión de pruebas conserva el documento global.</p><div id="quality" class="mt-3"></div></div></section>
+    </main><div id="rc2-opp-modal" class="hidden fixed inset-0 bg-black/60 z-40 overflow-y-auto p-4" role="dialog" aria-modal="true"><div class="bg-white rounded-xl max-w-5xl mx-auto my-4 shadow-xl"><div class="flex justify-between items-center bg-emat-dark text-white p-4 rounded-t-xl"><strong>Ficha de oportunidad</strong><button type="button" onclick="rc2CloseOpp()" class="border rounded px-3 py-1">Cerrar ×</button></div><div id="pipeline-detail" class="p-5"></div></div></div>
 
     <!-- ========================================================================= -->
     <!-- MODAL 1: NUEVA / EDITAR COTIZACIÓN (PDF OFERTA DE VENTAS + TABLA SAP)     -->
@@ -803,10 +808,7 @@
                                     class="px-2.5 py-1 text-xs font-semibold bg-emat-dark text-white rounded-[5px] hover:bg-neutral-700 cursor-pointer">
                                     Subir Excel (.xlsx)
                                 </button>
-                                <button type="button" onclick="loadSampleSapMarginTable('quote')"
-                                    class="px-2.5 py-1 text-xs font-medium bg-white border border-emat-border text-[#1E1F1D] rounded-[5px] hover:bg-neutral-50 cursor-pointer">
-                                    Ejemplo SAP
-                                </button>
+                                
                             </div>
                         </div>
 
@@ -823,7 +825,7 @@
                             </div>
                             <div class="grid grid-cols-3 gap-2 pt-1 border-t border-emat-border text-xs">
                                 <div>
-                                    <span class="block text-[10px] uppercase text-emat-muted">MONTO VENTA</span>
+                                    <span class="block text-[10px] uppercase text-emat-muted">MONTO NETO</span>
                                     <span id="sap-sum-venta" class="font-bold text-[#1E1F1D]">$ 0</span>
                                 </div>
                                 <div>
@@ -867,7 +869,7 @@
                         <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">EJECUTIVO *</label>
                         <select id="qf-ejecutivo" required
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
-                            <option value="Ignacio Labbe">Ignacio Labbe</option>
+                            <option value="">Seleccionar responsable</option><option value="Pendiente de identificación">Pendiente de identificación</option><option value="Ignacio Labbe">Ignacio Labbe</option>
                             <option value="Matías Araneda">Matías Araneda</option>
                             <option value="Tomás Urrutia">Tomás Urrutia</option>
                             <option value="Marion Chelen">Marion Chelen</option>
@@ -882,9 +884,20 @@
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">PROYECTO / ALCANCE (OPCIONAL)</label>
-                        <input type="text" id="qf-proyecto" placeholder="Nombre o alcance del proyecto (opcional)"
-                            class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">¿CORRESPONDE A UN PROYECTO?</label>
+                        <select id="qf-project-class" onchange="syncProjectForm('qf')" class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
+                            <option value="pending">Pendiente de clasificación</option>
+                            <option value="yes">Sí, con proyecto</option>
+                            <option value="no">No, sin proyecto</option>
+                        </select>
+                        <div id="qf-project-name-box" class="mt-2">
+                            <label class="block text-[11px] font-semibold text-emat-muted mb-1">Nombre del proyecto / referencia previa</label>
+                            <input type="text" id="qf-proyecto" list="qf-project-options" placeholder="Selecciona o escribe un nombre" class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
+                            <datalist id="qf-project-options"></datalist>
+                            <p id="qf-project-hint" class="text-[11px] text-emat-muted mt-1"></p>
+                        </div>
+                        <label class="block text-[11px] font-semibold text-emat-muted mt-3 mb-1">Comentarios originales SAP (texto extraído)</label>
+                        <textarea id="qf-sap-comments" readonly rows="3" placeholder="No registrado / no disponible" class="w-full px-3 py-2 text-sm bg-gray-50 border border-emat-border rounded-[6px]"></textarea>
                     </div>
                 </div>
 
@@ -911,7 +924,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">MONTO VENTA *</label>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">MONTO NETO *</label>
                         <input type="text" id="qf-monto" required oninput="handleFormattedMoneyInput(this, 'quote')" placeholder="0"
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] font-semibold focus:outline-none focus:border-emat-dark">
                     </div>
@@ -941,7 +954,7 @@
                         <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">ESTADO *</label>
                         <select id="qf-estado" onchange="toggleQuoteStatusFields()"
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
-                            <option value="Abierta">Abierta</option>
+                            <option value="Abierta">Abierta</option><option value="Aceptada">Aceptada · pendiente de pedido</option><option value="Ganada parcial">Ganada parcialmente</option>
                             <option value="Ganada">Ganada</option>
                             <option value="Perdida">Perdida</option>
                         </select>
@@ -960,7 +973,7 @@
                         <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">ARCHIVO / ORIGEN</label>
                         <input type="text" id="qf-archivo" placeholder="Manual / Nombre archivo"
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
-                    </div>
+                    </div><div><label class="block text-xs font-semibold">Creación SAP (si consta)</label><input type="date" id="qf-sap-created" class="w-full border rounded p-2"></div><div><label class="block text-xs font-semibold">Contabilización SAP (si consta)</label><input type="date" id="qf-sap-posting" class="w-full border rounded p-2"></div><div><label class="block text-xs font-semibold">Vencimiento (si consta)</label><input type="date" id="qf-expiry" class="w-full border rounded p-2"></div><div class="text-xs text-gray-500" id="qf-record-meta"></div>
                 </div>
 
                 <!-- Campos condicionales según Ganada / Perdida -->
@@ -971,7 +984,7 @@
                     </label>
                 </div>
                 <div id="qf-lost-extra" class="hidden p-3 rounded-[8px] bg-neutral-100 border border-emat-border">
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">RAZÓN DE PÉRDIDA</label>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">COMENTARIOS COMERCIALES</label>
                     <input type="text" id="qf-razon-perdida" placeholder="Ej. Precio competencia, plazo de entrega, proyecto postergado..."
                         class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px]">
                 </div>
@@ -1043,10 +1056,7 @@
                                     class="px-2.5 py-1 text-xs font-semibold bg-emat-dark text-white rounded-[5px] hover:bg-neutral-700 cursor-pointer">
                                     Subir Excel (.xlsx)
                                 </button>
-                                <button type="button" onclick="loadSampleSapMarginTable('order')"
-                                    class="px-2.5 py-1 text-xs font-medium bg-white border border-emat-border text-[#1E1F1D] rounded-[5px] hover:bg-neutral-50 cursor-pointer">
-                                    Ejemplo SAP
-                                </button>
+                                
                             </div>
                         </div>
 
@@ -1063,7 +1073,7 @@
                             </div>
                             <div class="grid grid-cols-3 gap-2 pt-1 border-t border-emat-border text-xs">
                                 <div>
-                                    <span class="block text-[10px] uppercase text-emat-muted">INGRESO NETO</span>
+                                    <span class="block text-[10px] uppercase text-emat-muted">MONTO NETO</span>
                                     <span id="order-sap-sum-venta" class="font-bold text-[#1E1F1D]">$ 0</span>
                                 </div>
                                 <div>
@@ -1087,7 +1097,7 @@
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <label class="font-semibold">Cotización vinculada:</label>
-                        <select id="pf-cotizacion-ref" class="px-2.5 py-1 text-xs bg-white border border-sky-300 rounded-[5px] font-semibold">
+                        <select id="pf-cotizacion-ref" onchange="rc2FillOrder()" class="px-2.5 py-1 text-xs bg-white border border-sky-300 rounded-[5px] font-semibold">
                             <option value="">— Sin cotización asociada —</option>
                         </select>
                     </div>
@@ -1120,7 +1130,7 @@
                         <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">EJECUTIVO *</label>
                         <select id="pf-ejecutivo" required
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
-                            <option value="Ignacio Labbe">Ignacio Labbe</option>
+                            <option value="">Seleccionar responsable</option><option value="Pendiente de identificación">Pendiente de identificación</option><option value="Ignacio Labbe">Ignacio Labbe</option>
                             <option value="Matías Araneda">Matías Araneda</option>
                             <option value="Tomás Urrutia">Tomás Urrutia</option>
                             <option value="Marion Chelen">Marion Chelen</option>
@@ -1135,9 +1145,20 @@
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">PROYECTO / ALCANCE (OPCIONAL)</label>
-                        <input type="text" id="pf-proyecto" placeholder="Alcance o notas del pedido"
-                            class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">¿CORRESPONDE A UN PROYECTO?</label>
+                        <select id="pf-project-class" onchange="syncProjectForm('pf')" class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
+                            <option value="pending">Pendiente de clasificación</option>
+                            <option value="yes">Sí, con proyecto</option>
+                            <option value="no">No, sin proyecto</option>
+                        </select>
+                        <div id="pf-project-name-box" class="mt-2">
+                            <label class="block text-[11px] font-semibold text-emat-muted mb-1">Nombre del proyecto / referencia previa</label>
+                            <input type="text" id="pf-proyecto" list="pf-project-options" placeholder="Selecciona o escribe un nombre" class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
+                            <datalist id="pf-project-options"></datalist>
+                            <p id="pf-project-hint" class="text-[11px] text-emat-muted mt-1"></p>
+                        </div>
+                        <label class="block text-[11px] font-semibold text-emat-muted mt-3 mb-1">Comentarios originales SAP (texto extraído)</label>
+                        <textarea id="pf-sap-comments" readonly rows="3" placeholder="No registrado / no disponible" class="w-full px-3 py-2 text-sm bg-gray-50 border border-emat-border rounded-[6px]"></textarea>
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">ORDEN DE COMPRA (OC)</label>
@@ -1169,7 +1190,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">INGRESO NETO *</label>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">MONTO NETO *</label>
                         <input type="text" id="pf-monto" required oninput="handleFormattedMoneyInput(this, 'order')" placeholder="0"
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] font-semibold focus:outline-none focus:border-emat-dark">
                     </div>
@@ -1190,7 +1211,7 @@
                         <label class="block text-[11px] font-semibold uppercase tracking-wider text-emat-muted mb-1">ARCHIVO / ORIGEN</label>
                         <input type="text" id="pf-archivo" placeholder="Manual / Nombre PDF Pedido"
                             class="w-full px-3 py-2 text-sm bg-white border border-emat-border rounded-[6px] focus:outline-none focus:border-emat-dark">
-                    </div>
+                    </div><div><label class="block text-xs font-semibold">Creación SAP (si consta)</label><input type="date" id="pf-sap-created" class="w-full border rounded p-2"></div><div><label class="block text-xs font-semibold">Contabilización SAP (si consta)</label><input type="date" id="pf-sap-posting" class="w-full border rounded p-2"></div><div><label class="block text-xs font-semibold">Vencimiento (si consta)</label><input type="date" id="pf-expiry" class="w-full border rounded p-2"></div><div class="text-xs text-gray-500" id="pf-record-meta"></div>
                     <div class="flex items-end pb-2">
                         <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#1E1F1D] cursor-pointer">
                             <input type="checkbox" id="pf-robo" class="rounded border-emat-border">
@@ -1271,10 +1292,10 @@
         };
 
         const DEFAULT_EXEC_EMAILS = {
-            'Ignacio Labbe': 'ilabbe@emat.cl',
-            'Matías Araneda': 'maraneda@emat.cl',
-            'Tomás Urrutia': 'turrutia@emat.cl',
-            'Marion Chelen': 'mchelen@emat.cl'
+            'Ignacio Labbe': 'ignacio@example.invalid',
+            'Matías Araneda': 'matias@example.invalid',
+            'Tomás Urrutia': 'tomas@example.invalid',
+            'Marion Chelen': 'marion@example.invalid'
         };
 
         const DEFAULT_SIGNAL_CONFIG = {
@@ -1288,6 +1309,7 @@
         };
 
         // Estado global de la aplicación
+        let crm = {opportunities:[], products:[], events:[], reminders:{follow:7,expiry:3,inactive:14,closing:7}};
         let quotes = [];
         let orders = [];
         let recurrentMeta = {}; // { "Ejecutivo||ClienteNormalizado": { status, nextStep, updatedAt } }
@@ -1338,6 +1360,9 @@
         document.addEventListener('DOMContentLoaded', () => {
             initDateControls();
             setupFileDropzones();
+            document.getElementById('view-cotizaciones').classList.add('hidden');
+            document.getElementById('view-inicio').classList.remove('hidden');
+            const a=document.getElementById('tab-btn-cotizaciones'),b=document.getElementById('tab-btn-inicio'); const cls=a.className;a.className=b.className;b.className=cls;
             initFirebaseCloudSync();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
@@ -1349,12 +1374,12 @@
             if (low.includes('matias') || low.includes('araneda')) return 'Matías Araneda';
             if (low.includes('tomas') || low.includes('urrutia')) return 'Tomás Urrutia';
             if (low.includes('marion') || low.includes('chelen')) return 'Marion Chelen';
-            return EXECUTIVES.includes(raw) ? raw : 'Ignacio Labbe';
+            return EXECUTIVES.includes(raw) ? raw : (raw || 'Pendiente de identificación');
         }
 
         // No se usa el caché comercial local ni se inicializa Firestore desde el navegador.
-        const STATE_FIELDS = ['quotes','orders','recurrentMeta','fridaySnapshots','signalOverrides','signalConfig','manualFridayReminders','executiveEmails'];
-        function stateData() { return {quotes,orders,recurrentMeta,fridaySnapshots,signalOverrides,signalConfig,manualFridayReminders,executiveEmails}; }
+        const STATE_FIELDS = ['quotes','orders','recurrentMeta','fridaySnapshots','signalOverrides','signalConfig','manualFridayReminders','executiveEmails','crm'];
+        function stateData() { return {quotes,orders,recurrentMeta,fridaySnapshots,signalOverrides,signalConfig,manualFridayReminders,executiveEmails,crm}; }
         function cloneData(value) { return JSON.parse(JSON.stringify(value)); }
         function canonical(value) {
             if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
@@ -1368,6 +1393,7 @@
             document.getElementById('secure-message').textContent = message;
             document.getElementById('secure-login').hidden = mode !== 'login';
             document.getElementById('secure-retry').hidden = mode !== 'retry';
+            document.getElementById('secure-seed').hidden = mode !== 'seed';
             document.getElementById('secure-logout').hidden = !currentUser || saving;
             el.hidden = false;
             document.getElementById('secure-app').inert = true;
@@ -1385,13 +1411,14 @@
             document.getElementById('cloud-status-dot').className = 'w-2 h-2 rounded-full '+(state==='connected'?'bg-emerald-400':state==='error'?'bg-rose-500':'bg-amber-400');
         }
         function closeEditing() {
-            ['quote-modal','order-modal','sap-items-modal'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
-            document.getElementById('rep-signal-config-panel')?.classList.add('hidden');
+            ['quote-modal','order-modal','sap-items-modal','rc2-opp-modal'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+            document.getElementById('rep-signal-config-panel')?.classList.add('hidden'); selectedOpp=''; draftQuoteId='';
         }
         function applyServer(data) {
             if (!data || !Array.isArray(data.quotes) || !Array.isArray(data.orders)) throw Error('Documento inexistente o estructura no reconocida. No se creará ni sobrescribirá.');
             // Conservar todos los datos históricos sin normalizar ni persistir cambios al leer.
             baseline = cloneData(data);
+            crm = normalizeCrm(data.crm);
             quotes = cloneData(data.quotes); orders = cloneData(data.orders);
             recurrentMeta = cloneData(data.recurrentMeta || {});
             fridaySnapshots = cloneData(data.fridaySnapshots || {});
@@ -1415,7 +1442,7 @@
             try {
                 const snap = await docRef().get({source:'server'});
                 if(epoch !== sessionEpoch || !authorized(currentUser)) return;
-                if(!snap.exists) throw Error('No existe estado_global. Contacta al administrador.');
+                if(!snap.exists) { gate('No existe el documento de producción. No se creará ni sobrescribirá. Contacta al administrador.', 'retry'); return; }
                 applyServer(snap.data());
                 ready = true;
                 updateCloudStatusPill('connected','Nube sincronizada');
@@ -1437,8 +1464,11 @@
                 }, e=>{if(epoch===sessionEpoch) failClosed(e);});
             } catch(e) { if(epoch===sessionEpoch) failClosed(e); }
         }
+        async function seedDev() { gate('Inicialización deshabilitada en producción.', 'retry'); }
         function initFirebaseCloudSync() {
             try {
+                if (EMBEDDED_FIREBASE_CONFIG.projectId !== 'registro-cotizaciones-pro' || EMBEDDED_FIREBASE_CONFIG.authDomain !== 'registro-cotizaciones-pro.firebaseapp.com') throw Error('Configuración de producción inválida.');
+                if (location.protocol !== 'https:' || location.hostname !== 'turrutiaemat.github.io' || location.pathname !== '/Registro-cotizaciones-Proyectos/registro_cotizaciones_proyectos_emat.html') throw Error('Esta copia solo funciona en la URL oficial de EMAT.');
                 firebase.initializeApp(EMBEDDED_FIREBASE_CONFIG);
                 firestoreDb = firebase.firestore();
                 firebase.auth().onAuthStateChanged(async user=>{
@@ -1449,11 +1479,11 @@
                     document.getElementById('secure-app').hidden=true;
                     closeEditing();
                     if(!authorized(user)) {
-                        quotes=[]; orders=[]; recurrentMeta={}; fridaySnapshots={}; signalOverrides={}; manualFridayReminders=[];
+                        crm=normalizeCrm(); quotes=[]; orders=[]; recurrentMeta={}; fridaySnapshots={}; signalOverrides={}; manualFridayReminders=[];
                         gate(user ? 'Esta cuenta no está autorizada. Cierra sesión y utiliza tu cuenta corporativa.' : 'Acceso exclusivo para los cuatro ejecutivos autorizados.', user?'busy':'login');
                         return;
                     }
-                    document.getElementById('session-email').textContent=user.email;
+                    document.getElementById('session-email').textContent=displayActor(user.email);
                     for(const kind of ['cot','ped']) {
                         groupView[kind].initialized=false; groupView[kind].open.clear();
                         document.getElementById(kind+'-grouping').selectedIndex=0;
@@ -1489,6 +1519,7 @@
             const patch = {};
             for(const key of STATE_FIELDS) if(canonical(next[key])!==canonical(viewBaseline[key])) patch[key]=next[key];
             if(!Object.keys(patch).length) return;
+            if(new TextEncoder().encode(JSON.stringify({...baseline,...patch})).length > 850000) { failClosed(Error("Límite preventivo de JSON. Descarga respaldo y planifica migración; cambios no guardados.")); return; }
             const expected = canonical(baseline), epoch = sessionEpoch;
             saving=true; ready=false;
             gate('Guardando cambios en Firestore…');
@@ -1558,6 +1589,7 @@
         // NAVEGACIÓN ENTRE PESTAÑAS
         // =====================================================================
         function switchTab(tabName) {
+            if(tabName!=='pipeline') rc2CloseOpp();
             document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
             const activeView = document.getElementById(`view-${tabName}`);
             if (activeView) activeView.classList.remove('hidden');
@@ -1575,6 +1607,9 @@
             if (tabName === 'proyeccion') renderProyeccion();
             if (tabName === 'recurrentes') renderRecurrentes();
             if (tabName === 'informe') renderInforme();
+            if (tabName === 'pipeline') renderPipeline();
+            if (tabName === 'calidad') renderQuality();
+            if (tabName === 'proyeccion') renderProductAnalysis(); rc2Render();
         }
 
         function renderAll() {
@@ -1583,6 +1618,7 @@
             renderProyeccion();
             renderRecurrentes();
             renderInforme();
+            renderPipeline(); renderProductAnalysis(); renderQuality(); renderCrmReport(); rc2Render();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
@@ -1649,6 +1685,7 @@
         }
 
         function showToast(message, type = 'info') {
+            if (['error','warning'].includes(type) && rc2ModalNotice(message,type)) return;
             const container = document.getElementById('toast-container');
             const el = document.createElement('div');
             const styles = {
@@ -1922,6 +1959,50 @@
             return '';
         }
 
+        // Comentarios extraídos: conservar el texto disponible, sin confundirlo con proyecto.
+        function extractSapComments(lines, includeNotes = false) {
+            const header = includeNotes ? /^(comentarios|notas)\b\s*:?\s*/i : /^comentarios\b\s*:?\s*/i;
+            const boundary = /^(?:rut|fecha(?:\s+y\s+hora)?|tel[eé]fono|validez|comuna|pa[ií]s|direcci[oó]n|ciudad|moneda|vendedor|ejecutivo|cond\.?\s*vta|forma\s+de\s+pago)\s*:/i;
+            const table = /^(?:c[oó]digo\s+(?:art[ií]culo|producto|descripci[oó]n)|item\s+(?:c[oó]digo|descripci[oó]n)|total\s+neto|total\s+antes\s+de\s+descuento|[A-Z]\d{8}[A-Z]\d{3}\b)/i;
+            const blocks = [];
+            for (let i=0;i<lines.length;i++) {
+                const line=String(lines[i]).trim();
+                if (!header.test(line)) continue;
+                const parts=[];
+                const inline=line.replace(header,'');
+                if(inline) parts.push(inline);
+                while(i+1<lines.length) {
+                    const next=String(lines[i+1]).trim();
+                    if (!next || header.test(next) || boundary.test(next) || table.test(next) || /^(?:rut|fecha|validez|moneda|vendedor|producto|c[oó]digo|item|emat)\s*$/i.test(next)) break;
+                    parts.push(next); i++;
+                }
+                if(parts.length) blocks.push(parts.join('\n'));
+            }
+            return blocks.join('\n\n');
+        }
+        function suggestProjectFromSap(comments) {
+            const candidates=[];
+            for(const line of String(comments || '').split(/\n/)) {
+                // Solo una mención explícita al inicio de una línea o frase separada.
+                const match=line.match(/(?:^|[;|]\s*)proyecto\s*(?::\s*|[-–]\s*|\s+)([^;|\n]+)/i);
+                if(!match) continue;
+                const name=match[1].split(/\s+(?:en base a|seg[uú]n|despacho|orden de compra|OC\s*[:#]?\s*\d|cotizaci[oó]n\s*(?:n[°º]?\s*)?\d|rut\s*:|fecha\s*:)/i)[0].trim().replace(/[.,:;]+$/,'').trim();
+                if(name.length<3 || name.length>160 || !/[a-záéíóúñ]/i.test(name) || /^(?:sin|pendiente|por definir|no definido|no aplica|en base a|seg[uú]n|despacho|orden de compra|OC\b|cotizaci[oó]n\b|anterior\b|nuevo\s*$|existente\s*$)/i.test(name)) continue;
+                candidates.push(name);
+            }
+            const unique=[...new Set(candidates)];
+            return unique.length===1?unique[0]:'';
+        }
+        function applySapCommentSuggestion(prefix, parsed) {
+            const comments=document.getElementById(prefix+'-sap-comments');
+            if(parsed.sapComments) comments.value=parsed.sapComments;
+            const project=document.getElementById(prefix+'-proyecto');
+            const classification=document.getElementById(prefix+'-project-class');
+            // En ediciones históricas, incluso un campo vacío puede ser una decisión manual.
+            if(!document.getElementById(prefix+'-id').value && project.dataset.manual!=='true' && classification.dataset.manual!=='true' && classification.value==='pending' && !project.value.trim() && parsed.proyecto) project.value=parsed.proyecto;
+            syncProjectForm(prefix);
+        }
+
         function parseEmatQuotationText(lines, fullText, fileName) {
             // 1. N° Cotización (numérico, nunca "EMAT")
             let numero = '';
@@ -1956,30 +2037,10 @@
             // 4. Cliente desde SEÑOR (ES)
             const cliente = extractClientFromSenores(lines);
 
-            // 5. Comentarios -> Proyecto / Alcance & Línea
-            let proyecto = '';
-            let linea = '';
-            let commentsBlock = '';
-            for (let i = 0; i < lines.length; i++) {
-                if (/^comentarios\b/i.test(lines[i])) {
-                    const inlineComment = lines[i].replace(/^comentarios\s*:?\s*/i, '').trim();
-                    const cleanedInline = inlineComment.replace(/\b(rut|fecha|telefono|validez)\b.*$/i, '').trim();
-                    if (cleanedInline && cleanedInline.length > 2) {
-                        commentsBlock = cleanedInline;
-                    } else if (i + 1 < lines.length) {
-                        const nextL = lines[i + 1].trim();
-                        if (!/^(rut|fecha|telefono|validez|producto|codigo|item|cond\.?\s*vta|moneda)/i.test(nextL)) {
-                            commentsBlock = nextL;
-                        }
-                    }
-                    break;
-                }
-            }
-
-            if (commentsBlock) {
-                proyecto = commentsBlock;
-                linea = detectLineFromText(commentsBlock);
-            }
+            // 5. Comentarios SAP y sugerencia de proyecto independiente
+            const commentsBlock = extractSapComments(lines);
+            const proyecto = suggestProjectFromSap(commentsBlock);
+            let linea = commentsBlock ? detectLineFromText(commentsBlock) : '';
             if (!linea && cliente) {
                 linea = detectLineFromText(cliente);
             }
@@ -2003,6 +2064,7 @@
                 ejecutivo,
                 cliente,
                 proyecto,
+                sapComments: commentsBlock,
                 linea,
                 moneda,
                 totalNeto,
@@ -2040,9 +2102,10 @@
 
                 if (parsed.numero) document.getElementById('qf-numero').value = parsed.numero;
                 if (parsed.fecha) document.getElementById('qf-fecha').value = parsed.fecha;
-                if (parsed.ejecutivo) document.getElementById('qf-ejecutivo').value = parsed.ejecutivo;
+                setRecordExecutive('qf', parsed.ejecutivo || 'Pendiente de identificación');
+                fillExtractedDates('qf', fullText);
                 if (parsed.cliente) document.getElementById('qf-cliente').value = parsed.cliente;
-                if (parsed.proyecto) document.getElementById('qf-proyecto').value = parsed.proyecto;
+                applySapCommentSuggestion('qf', parsed);
                 if (parsed.linea) document.getElementById('qf-linea').value = parsed.linea;
                 document.getElementById('qf-moneda').value = parsed.moneda;
                 document.getElementById('qf-archivo').value = file.name;
@@ -2059,7 +2122,7 @@
 
                 if (!parsed.proyecto) {
                     commentsAlert.classList.remove('hidden');
-                    commentsAlert.innerHTML = `ℹ️ <strong>Sin sección Comentarios con alcance en el PDF:</strong> Proyecto / Alcance es opcional, o puedes completarlo manualmente.`;
+                    commentsAlert.innerHTML = `ℹ️ <strong>No se identificó un proyecto explícito:</strong> Revisa los comentarios SAP y clasifica manualmente.`;
                 }
 
                 runCrossValidation('quote');
@@ -2189,25 +2252,10 @@
             const ocMatch = fullText.match(/\bOC\s*:?\s*([A-Z0-9\-]{3,20})/i);
             if (ocMatch && ocMatch[1]) oc = `OC ${ocMatch[1]}`;
 
-            // 6. Comentarios / Notas & Referencia a Cotización
-            let proyecto = '';
-            let linea = '';
-            let commentsBlock = '';
-            for (let i = 0; i < lines.length; i++) {
-                if (/^(comentarios|notas)\b/i.test(lines[i])) {
-                    const inlineComment = lines[i].replace(/^(comentarios|notas)\s*:?\s*/i, '').trim();
-                    const cleanedInline = inlineComment.replace(/\b(rut|fecha|telefono|validez|comuna|pais)\b.*$/i, '').trim();
-                    if (cleanedInline && cleanedInline.length > 2) {
-                        commentsBlock = cleanedInline;
-                    } else if (i + 1 < lines.length) {
-                        const nextL = lines[i + 1].trim();
-                        if (!/^(rut|fecha|telefono|validez|producto|codigo|item|comuna|pais|direccion|ciudad|emat)/i.test(nextL)) {
-                            commentsBlock = nextL;
-                        }
-                    }
-                    if (commentsBlock) break;
-                }
-            }
+            // 6. Comentarios SAP y referencia a cotización
+            const commentsBlock = extractSapComments(lines, true);
+            const proyecto = suggestProjectFromSap(commentsBlock);
+            let linea = commentsBlock ? detectLineFromText(commentsBlock) : '';
 
             const cotColVal = extractColumnValueBelowHeader(pagesRows, /^cotizaci[oó]n\s*:?$/i);
             let quotedRef = '';
@@ -2221,10 +2269,6 @@
                 }
             }
 
-            if (commentsBlock) {
-                proyecto = commentsBlock;
-                linea = detectLineFromText(commentsBlock);
-            }
             if (!linea && cliente) {
                 linea = detectLineFromText(cliente);
             }
@@ -2248,6 +2292,7 @@
                 ejecutivo,
                 cliente,
                 proyecto,
+                sapComments: commentsBlock,
                 oc,
                 linea,
                 quotedRef,
@@ -2287,9 +2332,10 @@
 
                 if (parsed.numero) document.getElementById('pf-numero').value = parsed.numero;
                 if (parsed.fecha) document.getElementById('pf-fecha').value = parsed.fecha;
-                if (parsed.ejecutivo) document.getElementById('pf-ejecutivo').value = parsed.ejecutivo;
+                setRecordExecutive('pf', parsed.ejecutivo || 'Pendiente de identificación');
+                fillExtractedDates('pf', fullText);
                 if (parsed.cliente) document.getElementById('pf-cliente').value = parsed.cliente;
-                if (parsed.proyecto) document.getElementById('pf-proyecto').value = parsed.proyecto;
+                applySapCommentSuggestion('pf', parsed);
                 if (parsed.oc) document.getElementById('pf-oc').value = parsed.oc;
                 if (parsed.linea) document.getElementById('pf-linea').value = parsed.linea;
                 document.getElementById('pf-moneda').value = parsed.moneda;
@@ -2479,14 +2525,14 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-emat-border">
-                        ${items.map(it => `
+                        ${items.filter(Boolean).map(it => `
                             <tr>
                                 <td class="py-1 pr-2 font-mono font-semibold">${escapeHtml(it.code)}</td>
                                 <td class="py-1 px-2 truncate max-w-[200px]" title="${escapeHtml(it.desc)}">${escapeHtml(it.desc)}</td>
                                 <td class="py-1 px-2 text-right">${formatThousands(it.cantidad)}</td>
                                 <td class="py-1 px-2 text-right font-medium">${formatMoney(it.ventaTotalLinea)}</td>
                                 <td class="py-1 px-2 text-right text-emerald-700">${formatMoney(it.gananciaBruta)}</td>
-                                <td class="py-1 pl-2 text-right">${it.pctGanancia.toFixed(2)}%</td>
+                                <td class="py-1 pl-2 text-right">${(Number.isFinite(Number(it.pctGanancia)) && it.pctGanancia!=null && it.pctGanancia!=='' ? Number(it.pctGanancia).toFixed(2) : '—')}%</td>
                             </tr>
                         `).join('')}
                     </tbody>
@@ -2544,7 +2590,7 @@
             }
         }
 
-        function loadSampleSapMarginTable(target) {
+        function loadSampleSapMarginTable(target) { showToast("Ejemplos ficticios deshabilitados en producción.","warning");return;
             const sample = [
                 'Número de artículo\tDescripción del artículo\tPrecio base\tPrecio base total\tPrecio de venta\tCantidad\tGanancia bruta\t% ganancia',
                 'A00009000L002\tTCL, Panel fotovoltaico bifacial de 720Wp\tCLP 89.000,00\tCLP 12.816.000\tCLP 104.000,00\t144\tCLP 2.160.000\t14,42',
@@ -2648,6 +2694,8 @@
         function openQuoteModal(quoteId = null, prefillExec = '', prefillClient = '') {
             const form = document.getElementById('quote-form');
             form.reset();
+            document.getElementById('qf-proyecto').dataset.manual = 'false';
+            document.getElementById('qf-project-class').dataset.manual = 'false';
 
             modalExtractionState = {
                 pdfLoaded: false,
@@ -2676,9 +2724,12 @@
                 document.getElementById('qf-id').value = q.id;
                 document.getElementById('qf-numero').value = q.numero;
                 document.getElementById('qf-fecha').value = q.fecha;
-                document.getElementById('qf-ejecutivo').value = q.ejecutivo;
+                setRecordExecutive('qf', q.ejecutivo);
+                fillRecordMeta('qf', q);
                 document.getElementById('qf-cliente').value = q.cliente;
                 document.getElementById('qf-proyecto').value = q.proyecto || '';
+                document.getElementById('qf-sap-comments').value = q.sapComments || '';
+                document.getElementById('qf-project-class').value = projectClass(q);
                 document.getElementById('qf-linea').value = q.linea;
                 document.getElementById('qf-moneda').value = q.moneda || 'CLP';
                 document.getElementById('qf-monto').value = formatThousands(q.monto);
@@ -2710,6 +2761,7 @@
                 document.getElementById('quote-modal-title').textContent = 'Nueva cotización';
                 document.getElementById('qf-id').value = '';
                 document.getElementById('qf-fecha').value = toIsoDate(new Date());
+                fillRecordMeta('qf', null);
                 if (prefillExec) document.getElementById('qf-ejecutivo').value = prefillExec;
                 if (prefillClient) document.getElementById('qf-cliente').value = prefillClient;
                 document.getElementById('qf-archivo').value = 'Manual';
@@ -2717,7 +2769,8 @@
 
             toggleQuoteStatusFields();
             checkLowMarginAlert();
-            document.getElementById('quote-modal').classList.remove('hidden');
+            syncProjectForm('qf');
+            document.getElementById('quote-modal').classList.remove('hidden'); rc2QuoteControls(quoteId);
         }
 
         function closeQuoteModal() {
@@ -2727,7 +2780,7 @@
         function toggleQuoteStatusFields() {
             const status = document.getElementById('qf-estado').value;
             document.getElementById('qf-won-extra').classList.toggle('hidden', status !== 'Ganada');
-            document.getElementById('qf-lost-extra').classList.toggle('hidden', status !== 'Perdida');
+            document.getElementById('qf-lost-extra').classList.remove('hidden');
             if (status === 'Ganada') document.getElementById('qf-prob').value = 100;
             if (status === 'Perdida') document.getElementById('qf-prob').value = 0;
         }
@@ -2745,13 +2798,20 @@
             const fecha = document.getElementById('qf-fecha').value;
             const ejecutivo = normalizeExecutiveName(document.getElementById('qf-ejecutivo').value);
             const cliente = document.getElementById('qf-cliente').value.trim();
-            const proyecto = document.getElementById('qf-proyecto').value.trim();
+            const projectClassification = document.getElementById('qf-project-class').value;
+            const enteredProject = document.getElementById('qf-proyecto').value.trim();
+            if (projectClassification === 'yes' && !enteredProject) { showToast('Ingresa el nombre del proyecto.', 'error'); return; }
+            const previous = quotes.find(item => item.id === id);
+            if (quotes.some(r=>r.id!==id && String(r.numero).trim()===numero) && (!previous || String(previous.numero)!==numero)) { showToast('Número SAP duplicado; revisa el registro existente.','error'); return; }
+            const proyecto = projectClassification === 'no' ? '' : enteredProject;
+            const projectHistory = previous?.projectPreviousName || (previous?.proyecto && previous.proyecto !== proyecto ? previous.proyecto : '');
             const linea = document.getElementById('qf-linea').value;
             const moneda = document.getElementById('qf-moneda').value;
             const monto = parseFormattedNumber(document.getElementById('qf-monto').value);
             const margen = parseFloat(document.getElementById('qf-margen').value) || 0;
             const margenMonto = parseFormattedNumber(document.getElementById('qf-margen-monto').value) || Math.round(monto * (margen / 100));
-            const estado = document.getElementById('qf-estado').value;
+            const estado = document.getElementById('qf-estado').value; if(!rc2ValidateLink(previous,cliente))return;
+            if (estado==='Ganada' && previous?.estado!=='Ganada' && !orders.some(o=>String(o.cotizacionRef)===numero)) { showToast('Sin pedido vinculado, utiliza Aceptada.','error'); return; }
             const probabilidad = parseInt(document.getElementById('qf-prob').value, 10) || 0;
             const cierreEstimado = document.getElementById('qf-cierre').value;
             const archivo = document.getElementById('qf-archivo').value.trim() || 'Manual';
@@ -2766,6 +2826,9 @@
                 ejecutivo,
                 cliente,
                 proyecto,
+                projectClassification,
+                ...(document.getElementById('qf-sap-comments').value ? {sapComments: document.getElementById('qf-sap-comments').value} : {}),
+                ...(projectHistory ? {projectPreviousName: projectHistory} : {}),
                 linea,
                 moneda,
                 monto,
@@ -2782,6 +2845,9 @@
                 lockedFromFile: modalExtractionState.amountsLocked
             };
 
+            Object.assign(record, recordMetadata('qf', previous, modalExtractionState.pdfLoaded || modalExtractionState.sapLoaded));
+            if(!rc23ConfirmLink(record,previous))return;
+            journalRecord('cotizacion', previous, record);
             if (id) {
                 const idx = quotes.findIndex(q => q.id === id);
                 if (idx !== -1) quotes[idx] = {...quotes[idx], ...record};
@@ -2791,6 +2857,7 @@
                 
             }
 
+            rc2LinkOnSave(record,previous);
             const path = []; groupingPrefs('cot').fields.forEach(f => { path.push([f,groupName(record,f)]); groupView.cot.open.add(groupKey(path)); });
             expandedCotExecs.add(ejecutivo);
             expandedCotClients.add(`${ejecutivo}||${cliente}`);
@@ -2801,7 +2868,7 @@
         }
 
         function deleteQuote(id) {
-            if(!ready || !confirm("¿Eliminar esta cotización? Esta acción modifica los datos compartidos.")) return;
+            showToast("Eliminación deshabilitada en esta versión piloto; conserva el historial.","warning"); return;
             quotes = quotes.filter(q => q.id !== id);
             saveState();
             renderAll();
@@ -2826,7 +2893,7 @@
             const group = document.getElementById(kind+'-grouping');
             const sort = document.getElementById(kind+'-sort');
             if (!groupView[kind].initialized) {
-                try { const p = JSON.parse(localStorage.getItem('emat_view_'+(currentUser?.uid || 'sin-sesion')+'_'+kind+'_v2') || '{}');
+                try { const p = JSON.parse(localStorage.getItem('emat_dev_view_'+(currentUser?.uid || 'sin-sesion')+'_'+kind+'_v224') || '{}');
                     if ([...group.options].some(o => o.value === p.group)) group.value = p.group;
                     if ([...sort.options].some(o => o.value === p.sort)) sort.value = p.sort;
                 } catch(e) {}
@@ -2834,12 +2901,40 @@
             }
             return {fields: group.value === 'none' ? [] : group.value.split(','), sort: sort.value};
         }
-        function changeGrouping(kind) {
-            try { localStorage.setItem('emat_view_'+(currentUser?.uid || 'sin-sesion')+'_'+kind+'_v2', JSON.stringify({group:document.getElementById(kind+'-grouping').value,sort:document.getElementById(kind+'-sort').value})); } catch(e) {}
-            groupView[kind].open.clear();
+        function changeGrouping(kind, sortOnly = false) {
+            try { localStorage.setItem('emat_dev_view_'+(currentUser?.uid || 'sin-sesion')+'_'+kind+'_v224', JSON.stringify({group:document.getElementById(kind+'-grouping').value,sort:document.getElementById(kind+'-sort').value})); } catch(e) {}
+            if (!sortOnly) groupView[kind].open.clear();
             (kind === 'cot' ? renderCotizaciones : renderPedidos)();
         }
-        function groupName(r, field) { return String(r[field] || '').trim() || 'Sin '+groupLabels[field].toLowerCase(); }
+        function projectClass(r) {
+            return r?.projectClassification === 'yes' && String(r.proyecto || '').trim() ? 'yes' : r?.projectClassification === 'no' ? 'no' : 'pending';
+        }
+        function projectCell(r) {
+            const c = projectClass(r), name = String(r.proyecto || '').trim();
+            if(c === 'no') return 'Sin proyecto';
+            if(c === 'yes') return escapeHtml(name);
+            return `<span class="text-amber-800">Pendiente</span>${name ? '<div class="text-[10px] text-emat-muted">'+escapeHtml(name)+'</div>' : ''}`;
+        }
+        function syncProjectForm(prefix) {
+            const c=document.getElementById(prefix+'-project-class').value;
+            const field=document.getElementById(prefix+'-proyecto');
+            document.getElementById(prefix+'-project-name-box').classList.toggle('hidden', c==='no');
+            field.disabled=c==='no'; field.required=c==='yes';
+            document.getElementById(prefix+'-project-hint').textContent=c==='yes'?'Selecciona un proyecto confirmado del cliente o escribe uno nuevo.':'Referencia no confirmada; revisa antes de clasificar.';
+            const client=normalizeComparableText(document.getElementById(prefix+'-cliente').value);
+            const names=new Set([...quotes,...orders].filter(r=>client && normalizeComparableText(r.cliente)===client && projectClass(r)==='yes').map(r=>r.proyecto.trim()));
+            const list=document.getElementById(prefix+'-project-options'); list.replaceChildren();
+            [...names].sort((a,b)=>a.localeCompare(b,'es')).forEach(name=>{const opt=document.createElement('option');opt.value=name;list.appendChild(opt);});
+        }
+        ['qf','pf'].forEach(prefix=>{
+            document.getElementById(prefix+'-cliente').addEventListener('input',()=>syncProjectForm(prefix));
+            document.getElementById(prefix+'-proyecto').addEventListener('input',e=>e.target.dataset.manual='true');
+            document.getElementById(prefix+'-project-class').addEventListener('change',e=>e.target.dataset.manual='true');
+        });
+        function groupName(r, field) {
+            if(field==='proyecto') {const c=projectClass(r);return c==='yes'?r.proyecto.trim():c==='no'?'Sin proyecto':'Pendiente de clasificación';}
+            return String(r[field] || '').trim() || 'Sin '+groupLabels[field].toLowerCase();
+        }
         function groupKey(path) { return JSON.stringify(path); }
         function toggleRecordGroup(kind, encoded) {
             const key = decodeURIComponent(encoded); const open = groupView[kind].open;
@@ -2858,11 +2953,26 @@
             const val = f => fields[f] === 'Sin '+groupLabels[f].toLowerCase() ? '' : (fields[f] || '');
             if(kind === 'cot') openQuoteModal(null,val('ejecutivo'),val('cliente'));
             else openOrderModal(null,val('ejecutivo'),val('cliente'));
-            document.getElementById((kind==='cot'?'qf':'pf')+'-proyecto').value=val('proyecto');
+            const prefix=kind==='cot'?'qf':'pf', project=fields.proyecto;
+            const classification=project==='Sin proyecto'?'no':project==='Pendiente de clasificación'||!project?'pending':'yes';
+            document.getElementById(prefix+'-project-class').value=classification;
+            document.getElementById(prefix+'-proyecto').value=classification==='yes'?project:'';
+            syncProjectForm(prefix);
+        }
+        function validDocumentDate(value) {
+            if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+            const d = new Date(value + 'T00:00:00Z');
+            return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === value ? value : '';
+        }
+        function compareCommercialDates(a,b,sort) {
+            const ad=validDocumentDate(a.fecha), bd=validDocumentDate(b.fecha);
+            const tie=()=>String(a.numero||'').localeCompare(String(b.numero||''),'es',{numeric:true});
+            if (!ad || !bd) return ad?-1:bd?1:tie();
+            return ad.localeCompare(bd)*(sort==='dateAsc'?1:-1) || tie();
         }
         function renderGroupedRecords(kind, records, searching, table) {
             const {fields,sort} = groupingPrefs(kind); const open = groupView[kind].open;
-            const ordered = [...records].sort((a,b) => sort.startsWith('date') ? (String(a.fecha||'').localeCompare(String(b.fecha||'')) * (sort==='dateDesc'?-1:1)) : String(a.numero||'').localeCompare(String(b.numero||''),'es',{numeric:true}) * (sort==='numberDesc'?-1:1));
+            const ordered = [...records].sort((a,b) => compareCommercialDates(a,b,sort));
             function walk(items, depth, path) {
                 if(depth === fields.length) return table(items);
                 const f=fields[depth], groups=new Map();
@@ -2881,6 +2991,7 @@
         function toggleAllCotAccordions(expand) { setAllRecordGroups('cot', expand); }
 
         function renderCotizaciones() {
+            groupingPrefs('cot');
             // KPIs globales de cotizaciones
             const total = quotes.length;
             const abiertas = quotes.filter(q => q.estado === 'Abierta');
@@ -2909,6 +3020,8 @@
             const lineFilter = document.getElementById('cot-filter-line').value;
 
             const filtered = quotes.filter(q => {
+                const projectFilter = document.getElementById('cot-filter-project').value;
+                if (projectFilter !== 'ALL' && projectClass(q) !== projectFilter) return false;
                 if (execFilter !== 'ALL' && q.ejecutivo !== execFilter) return false;
                 if (statusFilter !== 'ALL' && q.estado !== statusFilter) return false;
                 if (lineFilter !== 'ALL' && q.linea !== lineFilter) return false;
@@ -2954,7 +3067,7 @@
                                 <td class="py-2.5 px-3 font-bold text-[#1E1F1D] whitespace-nowrap">${escapeHtml(q.numero)}</td>
                                 <td class="py-2.5 px-3 text-emat-muted whitespace-nowrap">${formatDateDisplay(q.fecha)}</td><td class="py-2.5 px-3">${escapeHtml(q.ejecutivo || "—")}</td><td class="py-2.5 px-3">${escapeHtml(q.cliente || "—")}</td>
                                 <td class="py-2.5 px-3 text-[#1E1F1D] max-w-[240px] truncate" title="${escapeHtml(q.proyecto || '—')}">
-                                    ${escapeHtml(q.proyecto || '—')}
+                                    ${projectCell(q)} 
                                 </td>
                                 <td class="py-2.5 px-3 whitespace-nowrap">
                                     <span class="px-2 py-0.5 rounded bg-neutral-100 border border-emat-border text-[11px]">${escapeHtml(q.linea)}</span>
@@ -2985,7 +3098,7 @@
                                                 <th class="py-2 px-3">FECHA</th><th class="py-2 px-3">EJECUTIVO</th><th class="py-2 px-3">CLIENTE</th>
                                                 <th class="py-2 px-3">PROYECTO / ALCANCE</th>
                                                 <th class="py-2 px-3">LÍNEA</th>
-                                                <th class="py-2 px-3 text-right">MONTO VENTA</th>
+                                                <th class="py-2 px-3 text-right">MONTO NETO</th>
                                                 <th class="py-2 px-3 text-right">MARGEN</th>
                                                 <th class="py-2 px-3">ESTADO</th>
                                                 <th class="py-2 px-3">CIERRE EST.</th>
@@ -3081,13 +3194,14 @@
         }
 
         function autoMatchQuoteForOrder(explicitRef = '') {
-            const match = findMatchingQuotationForOrder(explicitRef);
+            const candidate = findMatchingQuotationForOrder(explicitRef);
+            const match = explicitRef && candidate && String(candidate.quote.numero)===String(explicitRef) && quotes.filter(q=>String(q.numero)===String(explicitRef)).length===1 ? candidate : null;
             const textBox = document.getElementById('pf-quote-match-text');
             const sel = document.getElementById('pf-cotizacion-ref');
 
             if (match) {
                 sel.value = match.quote.numero;
-                textBox.innerHTML = `✅ <strong>Match encontrado con Cotización N° ${escapeHtml(match.quote.numero)}:</strong> ${escapeHtml(match.quote.cliente)} (${escapeHtml(match.reason)}). Al guardar, la cotización pasará a <strong>Ganada</strong>.`;
+                textBox.innerHTML = `✅ <strong>Match encontrado con Cotización N° ${escapeHtml(match.quote.numero)}:</strong> ${escapeHtml(match.quote.cliente)} (${escapeHtml(match.reason)}). Confirma el vínculo; al guardar se evaluará la conversión monetaria.`;
             } else {
                 textBox.innerHTML = `🔗 <strong>Asociación automática con Cotización:</strong> No se detectó coincidencia automática aún; puedes vincularla manualmente a la derecha si corresponde.`;
             }
@@ -3096,6 +3210,8 @@
         function openOrderModal(orderId = null, prefillExec = '', prefillClient = '') {
             const form = document.getElementById('order-form');
             form.reset();
+            document.getElementById('pf-proyecto').dataset.manual = 'false';
+            document.getElementById('pf-project-class').dataset.manual = 'false';
 
             orderModalExtractionState = {
                 pdfLoaded: false,
@@ -3124,9 +3240,12 @@
                 document.getElementById('pf-id').value = o.id;
                 document.getElementById('pf-numero').value = o.numero;
                 document.getElementById('pf-fecha').value = o.fecha;
-                document.getElementById('pf-ejecutivo').value = o.ejecutivo;
+                setRecordExecutive('pf', o.ejecutivo);
+                fillRecordMeta('pf', o);
                 document.getElementById('pf-cliente').value = o.cliente;
                 document.getElementById('pf-proyecto').value = o.proyecto || '';
+                document.getElementById('pf-sap-comments').value = o.sapComments || '';
+                document.getElementById('pf-project-class').value = projectClass(o);
                 document.getElementById('pf-oc').value = o.oc || '';
                 document.getElementById('pf-linea').value = o.linea;
                 document.getElementById('pf-moneda').value = o.moneda || 'CLP';
@@ -3155,6 +3274,7 @@
                 document.getElementById('order-modal-title').textContent = 'Nuevo pedido (Ingreso real)';
                 document.getElementById('pf-id').value = '';
                 document.getElementById('pf-fecha').value = toIsoDate(new Date());
+                fillRecordMeta('pf', null);
                 if (prefillExec) document.getElementById('pf-ejecutivo').value = prefillExec;
                 if (prefillClient) {
                     document.getElementById('pf-cliente').value = prefillClient;
@@ -3163,7 +3283,8 @@
                 document.getElementById('pf-archivo').value = 'Manual';
             }
 
-            document.getElementById('order-modal').classList.remove('hidden');
+            syncProjectForm('pf');
+            document.getElementById('order-modal').classList.remove('hidden'); rc2ClearNotice('order-modal');
         }
 
         function closeOrderModal() {
@@ -3183,7 +3304,13 @@
             const fecha = document.getElementById('pf-fecha').value;
             const ejecutivo = normalizeExecutiveName(document.getElementById('pf-ejecutivo').value);
             const cliente = document.getElementById('pf-cliente').value.trim();
-            const proyecto = document.getElementById('pf-proyecto').value.trim();
+            const projectClassification = document.getElementById('pf-project-class').value;
+            const enteredProject = document.getElementById('pf-proyecto').value.trim();
+            if (projectClassification === 'yes' && !enteredProject) { showToast('Ingresa el nombre del proyecto.', 'error'); return; }
+            const previous = orders.find(item => item.id === id);
+            if (orders.some(r=>r.id!==id && String(r.numero).trim()===numero) && (!previous || String(previous.numero)!==numero)) { showToast('Número SAP duplicado; revisa el registro existente.','error'); return; }
+            const proyecto = projectClassification === 'no' ? '' : enteredProject;
+            const projectHistory = previous?.projectPreviousName || (previous?.proyecto && previous.proyecto !== proyecto ? previous.proyecto : '');
             const oc = document.getElementById('pf-oc').value.trim();
             const linea = document.getElementById('pf-linea').value;
             const moneda = document.getElementById('pf-moneda').value;
@@ -3191,6 +3318,7 @@
             const margen = parseFloat(document.getElementById('pf-margen').value) || 0;
             const margenMonto = parseFormattedNumber(document.getElementById('pf-margen-monto').value) || Math.round(monto * (margen / 100));
             const cotizacionRef = document.getElementById('pf-cotizacion-ref').value;
+            if(cotizacionRef){const matches=quotes.filter(q=>String(q.numero)===String(cotizacionRef));if(matches.length!==1||normalizeComparableText(matches[0].cliente)!==normalizeComparableText(cliente)){showToast('La cotización vinculada no corresponde inequívocamente a este cliente. Revisa el vínculo.','error');return;}}
             const archivo = document.getElementById('pf-archivo').value.trim() || 'Manual';
             const reemplazoRobo = document.getElementById('pf-robo').checked;
 
@@ -3201,6 +3329,9 @@
                 ejecutivo,
                 cliente,
                 proyecto,
+                projectClassification,
+                ...(document.getElementById('pf-sap-comments').value ? {sapComments: document.getElementById('pf-sap-comments').value} : {}),
+                ...(projectHistory ? {projectPreviousName: projectHistory} : {}),
                 oc,
                 linea,
                 moneda,
@@ -3214,6 +3345,8 @@
                 lockedFromFile: orderModalExtractionState.amountsLocked
             };
 
+            Object.assign(record, recordMetadata('pf', previous, orderModalExtractionState.pdfLoaded || orderModalExtractionState.sapLoaded));
+            journalRecord('pedido', previous, record);
             if (id) {
                 const idx = orders.findIndex(o => o.id === id);
                 if (idx !== -1) orders[idx] = {...orders[idx], ...record};
@@ -3223,16 +3356,7 @@
                 
             }
 
-            // Si está vinculado a una cotización, marcar esa cotización como "Ganada"
-            if (cotizacionRef) {
-                const linkedQuote = quotes.find(q => String(q.numero) === String(cotizacionRef));
-                if (linkedQuote) {
-                    linkedQuote.estado = 'Ganada';
-                    linkedQuote.probabilidad = 100;
-                    if (reemplazoRobo) linkedQuote.reemplazoRobo = true;
-                }
-            }
-
+            rc2ReconcileOrders(previous?.cotizacionRef, cotizacionRef);
             const path = []; groupingPrefs('ped').fields.forEach(f => { path.push([f,groupName(record,f)]); groupView.ped.open.add(groupKey(path)); });
             expandedPedExecs.add(ejecutivo);
             expandedPedClients.add(`${ejecutivo}||${cliente}`);
@@ -3243,7 +3367,7 @@
         }
 
         function deleteOrder(id) {
-            if(!ready || !confirm("¿Eliminar este pedido? Esta acción modifica los datos compartidos.")) return;
+            showToast("Eliminación deshabilitada en esta versión piloto; conserva el historial.","warning"); return;
             orders = orders.filter(o => o.id !== id);
             saveState();
             renderAll();
@@ -3265,6 +3389,7 @@
         function toggleAllPedAccordions(expand) { setAllRecordGroups('ped', expand); }
 
         function renderPedidos() {
+            groupingPrefs('ped');
             const total = orders.length;
             const totalIngresos = orders.reduce((s, o) => s + (Number(o.monto) || 0), 0);
             const totalMargenMonto = orders.reduce((s, o) => s + (Number(o.margenMonto) || 0), 0);
@@ -3291,6 +3416,8 @@
             const lineFilter = document.getElementById('ped-filter-line').value;
 
             const filtered = orders.filter(o => {
+                const projectFilter = document.getElementById('ped-filter-project').value;
+                if (projectFilter !== 'ALL' && projectClass(o) !== projectFilter) return false;
                 if (execFilter !== 'ALL' && o.ejecutivo !== execFilter) return false;
                 if (linkFilter === 'LINKED' && !o.cotizacionRef) return false;
                 if (linkFilter === 'UNLINKED' && o.cotizacionRef) return false;
@@ -3335,7 +3462,7 @@
                                         : `<span class="text-emat-muted text-[11px]">Sin vínculo</span>`}
                                 </td>
                                 <td class="py-2.5 px-3 text-emat-muted whitespace-nowrap">${escapeHtml(o.oc || '—')}</td>
-                                <td class="py-2.5 px-3 text-[#1E1F1D] max-w-[200px] truncate" title="${escapeHtml(o.proyecto || '—')}">${escapeHtml(o.proyecto || '—')}</td>
+                                <td class="py-2.5 px-3 text-[#1E1F1D] max-w-[200px] truncate" title="${escapeHtml(o.proyecto || '—')}">${projectCell(o)} </td>
                                 <td class="py-2.5 px-3 whitespace-nowrap">
                                     <span class="px-2 py-0.5 rounded bg-neutral-100 border border-emat-border text-[11px]">${escapeHtml(o.linea)}</span>
                                 </td>
@@ -3363,7 +3490,7 @@
                                                 <th class="py-2 px-3">OC</th>
                                                 <th class="py-2 px-3">PROYECTO / ALCANCE</th>
                                                 <th class="py-2 px-3">LÍNEA</th>
-                                                <th class="py-2 px-3 text-right">INGRESO NETO</th>
+                                                <th class="py-2 px-3 text-right">MONTO NETO</th>
                                                 <th class="py-2 px-3 text-right">MARGEN REAL</th>
                                                 <th class="py-2 px-3">ARCHIVO</th>
                                                 <th class="py-2 px-3 text-right">ACCIONES</th>
@@ -3754,6 +3881,7 @@
         }
 
         function renderInforme() {
+            renderCrmReport(); rc2RenderReport();
             const from = document.getElementById('rep-from').value;
             const to = document.getElementById('rep-to').value;
             const execFilter = document.getElementById('rep-exec').value;
@@ -4346,7 +4474,7 @@
             copyTextSilently(payload.body);
 
             const mailtoUrl = `mailto:${encodeURIComponent(payload.email)}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
-            window.location.href = mailtoUrl;
+            if(!confirm('¿Abrir un borrador de correo para '+exec+'? Revisa el destinatario y el contenido antes de enviarlo.'))return; window.location.href=mailtoUrl;
             showToast(`Abriendo correo para ${exec} (${payload.email}) con sus ${payload.signalCount} recordatorio(s).`, 'success');
         }
 
@@ -4429,7 +4557,7 @@
             textarea.setSelectionRange(0, 99999);
             try {
                 document.execCommand('copy');
-                showToast('Informe del viernes copiado al portapapeles listo para pegar en tu correo.', 'success');
+                showToast('Informe copiado al portapapeles listo para pegar en tu correo.', 'success');
             } catch (_) {
                 showToast('No se pudo copiar automáticamente; selecciona el texto de vista previa.', 'warning');
             }
@@ -4446,6 +4574,177 @@
             a.click();
             URL.revokeObjectURL(url);
         }
-    </script>
+            // RC1: módulos integrados para pruebas; no cambian las reglas ni la arquitectura de producción.
+        const CRM_STAGES=['Nueva oportunidad','Cotización enviada','En seguimiento','En negociación','Pendiente de decisión','Aceptada, pendiente de pedido','Ganada parcialmente','Ganada','Perdida','Suspendida'];
+        function normalizeCrm(data={}) { return { ...data, opportunities:Array.isArray(data?.opportunities)?data.opportunities:[], products:Array.isArray(data?.products)?data.products:[], events:Array.isArray(data?.events)?data.events:[], reminders:{follow:7,expiry:3,inactive:14,closing:7,...data?.reminders} }; }
+        const $crm=id=>document.getElementById(id), esc=escapeHtml, numberOrZero=n=>Number.isFinite(Number(n))?Number(n):0;
+        const fld='w-full border border-gray-300 rounded-md px-3 py-2 text-sm', btn='border rounded-md px-3 py-2 text-sm font-semibold hover:bg-amber-50', primary='bg-emat-gold rounded-md px-3 py-2 text-sm font-bold';
+        const val=id=>$crm(id)?.value||'';
+        const opt=(v,l=v,selected='')=>`<option value="${esc(v)}" ${String(v)===String(selected)?'selected':''}>${esc(l)}</option>`;
+        const dateOnly=x=>String(x||'').slice(0,10);
+        const currencyOf=r=>r.moneda||'CLP';
+        const marginOf=r=>r.margenMonto!==undefined&&r.margenMonto!==null&&r.margenMonto!==''?numberOrZero(r.margenMonto):numberOrZero(r.monto)*numberOrZero(r.margen)/100;
+        const todaySantiago=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+        function daysBetween(a,b){ if(!/^\d{4}-\d{2}-\d{2}$/.test(a||'')||!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return null; return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000); }
+        function canEditCrm(){if(!ready||saving||!authorized(currentUser)){showToast('Sin conexión confirmada. Vuelve a cargar.','error');return false;}return true;}
+        function journalRecord(kind,before,after){
+          const fields=['numero','fecha','cliente','proyecto','projectClassification','ejecutivo','moneda','monto','margen','margenMonto','estado','probabilidad','cierreEstimado','cotizacionRef','oc','fechaCreacionSAP','fechaContabilizacion','fechaVencimiento','razonPerdida','margenAprobado'];
+          const changes={};for(const k of fields){const a=before?.[k]??null,b=after?.[k]??null;if(canonical(a)!==canonical(b))changes[k]={before:a,after:b};}
+          if(before && canonical(before.sapItems||[])!==canonical(after.sapItems||before.sapItems||[])){
+            const old=new Map((before.sapItems||[]).map(i=>[String(i.code||''),i])),next=new Map((after.sapItems||[]).map(i=>[String(i.code||''),i]));
+            changes.articulos={before:[...old.keys()].length,after:[...next.keys()].length,changedCodes:[...new Set([...old.keys(),...next.keys()])].filter(k=>canonical(old.get(k)??null)!==canonical(next.get(k)??null))};
+          }
+          if(before&&!Object.keys(changes).length)return;
+          crm.events.push({id:crypto.randomUUID(),kind,recordId:after.id,number:String(after.numero||''),event:before?'Edición':'Creación',at:new Date().toISOString(),actor:currentUser?.email||'',executive:after.ejecutivo||'',changes});
+        }
+        function setRecordExecutive(prefix,name){const select=$crm(prefix+'-ejecutivo'),n=String(name||'Pendiente de identificación');if(![...select.options].some(o=>o.value===n)){const o=document.createElement('option');o.value=n;o.textContent=n+' (histórico)';select.append(o);}select.value=n;}
+        function fillRecordMeta(prefix,r){
+          for(const [suffix,key] of [['sap-created','fechaCreacionSAP'],['sap-posting','fechaContabilizacion'],['expiry','fechaVencimiento']]) $crm(prefix+'-'+suffix).value=r?.[key]||'';
+          const meta=$crm(prefix+'-record-meta');meta.dataset.loaded='';meta.textContent=r?`Carga: ${r.fechaCargaArchivo||'No registrada'} · Creación plataforma: ${r.createdAt||'No registrada'} · Última edición: ${r.updatedAt||'No registrada'}. Archivo original no almacenado.`:'El PDF/Excel original no se almacena; se conservan los datos extraídos.';
+        }
+        function fillExtractedDates(prefix,text){
+          const labels=[['sap-created','fecha\\s+de\\s+creaci[oó]n'],['sap-posting','fecha\\s+de\\s+contabilizaci[oó]n'],['expiry','fecha\\s+de\\s+vencimiento']];
+          for(const [suffix,label] of labels){const m=String(text).match(new RegExp(label+'\\s*:?\\s*(\\d{2})[-/](\\d{2})[-/](\\d{4})','i'));if(m){const d=`${m[3]}-${m[2]}-${m[1]}`;if(new Date(d+'T00:00:00Z').toString()!=='Invalid Date'&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d)$crm(prefix+'-'+suffix).value=d;}}
+          $crm(prefix+'-record-meta').dataset.loaded='1';
+        }
+        function recordMetadata(prefix,before){const now=new Date().toISOString(),r={fechaCreacionSAP:val(prefix+'-sap-created'),fechaContabilizacion:val(prefix+'-sap-posting'),fechaVencimiento:val(prefix+'-expiry'),updatedAt:now,updatedBy:currentUser?.uid||'',updatedByEmail:currentUser?.email||''};
+          if(!before)Object.assign(r,{createdAt:now,createdBy:currentUser?.uid||'',createdByEmail:currentUser?.email||''});
+          if($crm(prefix+'-record-meta').dataset.loaded==='1')r.fechaCargaArchivo=now;
+          return r;
+        }
+        function downloadCrm(data,name,type='application/json'){const url=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+        async function exportAuthorized(){if(!canEditCrm())return;try{const snap=await docRef().get({source:'server'});if(!snap.exists||!authorized(currentUser))throw Error('No disponible');downloadCrm(snap.data(),'EMAT_PRODUCCION_respaldo_'+todaySantiago()+'.json');}catch(e){showToast(e.message,'error');}}
+        // Vínculos explícitos: cada serie representa revisiones excluyentes; varias series permiten alcances complementarios.
+        function quoteById(id){return quotes.find(q=>q.id===id);}
+        function oppById(id){return crm.opportunities.find(o=>o.id===id);}
+        function quoteOwner(id){return crm.opportunities.find(o=>(o.series||[]).some(s=>(s.ids||[]).includes(id)));}
+        function oppQuotes(o){return [...new Set((o.series||[]).flatMap(s=>s.ids||[]))].map(quoteById).filter(Boolean);}
+        function activeQuotes(o){return (o.series||[]).map(s=>quoteById(s.active)).filter(Boolean);}
+        function relatedOrders(qs){const valid=new Set(qs.filter(q=>quotes.filter(x=>String(x.numero)===String(q.numero)).length===1).map(q=>String(q.numero)));return orders.filter(o=>o.cotizacionRef&&valid.has(String(o.cotizacionRef)));}
+        function oppFinancial(o){const out={};for(const s of o.series||[]){const q=quoteById(s.active);if(!q)continue;const c=currencyOf(q);const r=out[c]??={amount:0,ordered:0,balance:0,margin:0,weighted:0,uncertain:0};const os=relatedOrders((s.ids||[]).map(quoteById).filter(Boolean));const matching=os.filter(p=>currencyOf(p)===c);const ordered=matching.reduce((a,p)=>a+numberOrZero(p.monto),0);const balance=Math.max(0,numberOrZero(q.monto)-ordered);r.amount+=numberOrZero(q.monto);r.ordered+=ordered;r.balance+=balance;r.margin+=numberOrZero(q.monto)>0?marginOf(q)*balance/numberOrZero(q.monto):0;r.weighted+=balance*numberOrZero(o.prob)/100;if(matching.length!==os.length||quotes.filter(x=>String(x.numero)===String(q.numero)).length!==1)r.uncertain++;}return out;}
+        const isActiveOpp=o=>!['Ganada','Perdida','Suspendida'].includes(o.stage);
+        function moneyLines(obj,key){const a=Object.entries(obj||{});return a.length?a.map(([c,r])=>esc(formatMoney(r[key]||0,c))).join(' · '):'—';}
+        let selectedOpp='', pipelineFilters={exec:'',client:'',project:'',stage:'',from:'',to:'',action:'',search:''};
+        function capturePipelineFilters(){for(const k of Object.keys(pipelineFilters))pipelineFilters[k]=val('pipe-'+k);renderPipeline();}
+        function pipelineFilter(o){const f=pipelineFilters,today=todaySantiago();return (!f.exec||o.executive===f.exec)&&(!f.client||normalizeComparableText(o.client).includes(normalizeComparableText(f.client)))&&(!f.project||(f.project==='__none'?!o.project:normalizeComparableText(o.project).includes(normalizeComparableText(f.project))))&&(!f.stage||o.stage===f.stage)&&(!f.from||dateOnly(o.createdAt)>=f.from)&&(!f.to||dateOnly(o.createdAt)<=f.to)&&(!f.action||(f.action==='overdue'?o.nextDate&&o.nextDate<today&&isActiveOpp(o):!o.nextDate&&isActiveOpp(o)))&&(!f.search||normalizeComparableText([o.title,o.client,o.project,o.nextAction].join(' ')).includes(normalizeComparableText(f.search)));}
+        function pipelineAlert(o){const today=todaySantiago();const a=[];if(!isActiveOpp(o))return a;if(o.nextDate&&o.nextDate<today)a.push('Acción vencida');if(!o.nextDate)a.push('Sin próxima acción');const days=daysBetween(dateOnly(o.lastActivity||o.createdAt),today);if(days!==null&&days>=crm.reminders.follow)a.push('Sin gestión reciente');const close=daysBetween(today,o.closeDate);if(close!==null&&close>=0&&close<=crm.reminders.closing)a.push('Cierre próximo');if(close!==null&&close<0)a.push('Cierre estimado vencido');return a;}
+        function renderPipeline(){if(!$crm('pipeline-list'))return;const f=pipelineFilters, filtered=crm.opportunities.filter(pipelineFilter).filter(o=>rc2Pipe==='closed'?!isActiveOpp(o):rc2Pipe==='active'?isActiveOpp(o):true).sort((a,b)=>String(b.lastActivity||b.createdAt).localeCompare(String(a.lastActivity||a.createdAt)));
+          const total={};for(const o of filtered.filter(isActiveOpp))for(const [c,r] of Object.entries(oppFinancial(o))){const t=total[c]??={balance:0,weighted:0,margin:0};for(const k of ['balance','weighted','margin'])t[k]+=r[k];}
+          const closed=filtered.filter(o=>['Ganada','Perdida'].includes(o.stage)),won=closed.filter(o=>o.stage==='Ganada');const duration=won.map(o=>daysBetween(dateOnly(o.createdAt),dateOnly(o.closedAt))).filter(n=>n!==null&&n>=0);
+          $crm('pipeline-kpis').innerHTML=`<div class="grid grid-cols-2 lg:grid-cols-5 gap-3">${[['Activas',filtered.filter(isActiveOpp).length],['Saldo potencial',moneyLines(total,'balance')],['Saldo ponderado',moneyLines(total,'weighted')],['Margen potencial estimado',moneyLines(total,'margin')],['Conversión de cerradas',closed.length?(100*won.length/closed.length).toFixed(1)+'%':'—']].map(([l,v])=>`<div class="border rounded p-3"><div class="text-xs text-gray-500">${l}</div><strong>${v}</strong></div>`).join('')}</div><p class="text-xs text-gray-600 mt-2">Cierre promedio de ganadas: ${duration.length?(duration.reduce((a,b)=>a+b,0)/duration.length).toFixed(1)+' días':'sin fechas suficientes'} · Las cotizaciones sin vincular quedan fuera del total. Saldos por moneda; estimación monetaria, no confirmación de alcance o facturación.</p>`;
+          $crm('pipeline-controls').innerHTML=`<div class="grid grid-cols-2 lg:grid-cols-4 gap-2"><label class="text-xs">Ejecutivo<select id="pipe-exec" class="${fld}" onchange="capturePipelineFilters()">${opt('','Todos',f.exec)}${EXECUTIVES.map(x=>opt(x,x,f.exec)).join('')}</select></label><label class="text-xs">Cliente<input id="pipe-client" class="${fld}" value="${esc(f.client)}" onchange="capturePipelineFilters()"></label><label class="text-xs">Proyecto<input id="pipe-project" class="${fld}" value="${esc(f.project)}" placeholder="__none = sin proyecto" onchange="capturePipelineFilters()"></label><label class="text-xs">Etapa<select id="pipe-stage" class="${fld}" onchange="capturePipelineFilters()">${opt('','Todas',f.stage)}${CRM_STAGES.map(x=>opt(x,x,f.stage)).join('')}</select></label><label class="text-xs">Creada desde<input type="date" id="pipe-from" class="${fld}" value="${esc(f.from)}" onchange="capturePipelineFilters()"></label><label class="text-xs">Creada hasta<input type="date" id="pipe-to" class="${fld}" value="${esc(f.to)}" onchange="capturePipelineFilters()"></label><label class="text-xs">Próxima acción<select id="pipe-action" class="${fld}" onchange="capturePipelineFilters()">${opt('','Todas',f.action)}${opt('overdue','Vencidas',f.action)}${opt('missing','Sin fecha',f.action)}</select></label><label class="text-xs">Buscar<input id="pipe-search" class="${fld}" value="${esc(f.search)}" onchange="capturePipelineFilters()"></label></div><button class="${primary} mt-3" type="button" onclick="newOpportunity()">+ Nueva oportunidad</button>`;
+          $crm('pipeline-list').innerHTML=filtered.length?filtered.map(o=>`<button type="button" data-opp="${esc(o.id)}" class="w-full text-left bg-white border rounded-lg p-3 hover:border-amber-500 ${o.id===selectedOpp?'border-amber-500':''}"><div class="flex flex-wrap justify-between gap-2"><strong>${esc(o.title)} <small class="text-amber-800">· Editar / ver ficha</small></strong><span class="text-sm">${esc(o.stage)} · ${esc(o.prob)}%</span></div><div class="text-xs text-gray-600">${esc(o.client)} · ${esc(o.project||'Sin proyecto / pendiente')} · ${esc(o.executive)}</div><div class="text-sm mt-1">Saldo: ${moneyLines(oppFinancial(o),'balance')} · Próxima: ${esc(o.nextDate||'Sin fecha')} ${esc(o.nextAction||'')}</div><div class="text-xs text-amber-800">${esc(pipelineAlert(o).join(' · '))}</div></button>`).join(''):'<p class="text-sm text-gray-500">No hay oportunidades en este filtro.</p>';
+          $crm('pipeline-list').querySelectorAll('[data-opp]').forEach(b=>b.onclick=()=>{selectedOpp=b.dataset.opp;renderPipeline();});
+          const unlinked=quotes.filter(q=>!quoteOwner(q.id));$crm('pipeline-unlinked').innerHTML=unlinked.length?unlinked.map(q=>`<div class="border-b py-2 flex flex-wrap items-center justify-between gap-2"><span class="text-sm">${esc(q.numero)} · ${esc(q.cliente)} · ${esc(q.fecha)} · ${esc(formatMoney(q.monto,currencyOf(q)))}</span><button class="${btn}" data-newquote="${esc(q.id)}">Crear oportunidad</button></div>`).join(''):'<p class="text-sm">Todas están vinculadas.</p>';$crm('pipeline-unlinked').querySelectorAll('[data-newquote]').forEach(b=>b.onclick=()=>newOpportunity(b.dataset.newquote));
+          const o=oppById(selectedOpp);if(o)renderOpportunity(o);else rc2CloseOpp();
+        }
+        let draftQuoteId='';
+        function newOpportunity(qid=''){if(!canEditCrm())return;selectedOpp='';renderPipeline();draftQuoteId=qid;renderOpportunity({id:'',title:'',client:quoteById(qid)?.cliente||'',project:projectClass(quoteById(qid))==='yes'?quoteById(qid).proyecto:'',executive:quoteById(qid)?.ejecutivo||'',stage:'Nueva oportunidad',prob:quoteById(qid)?.probabilidad??10,closeDate:quoteById(qid)?.cierreEstimado||'',series:[],movements:[]});}
+        function renderOpportunity(o){$crm('rc2-opp-modal').classList.remove('hidden');rc2ClearNotice('rc2-opp-modal');const isNew=!o.id, qs=oppQuotes(o), linked=relatedOrders(qs), fin=oppFinancial(o);const matchClient=q=>normalizeComparableText(q.cliente)===normalizeComparableText(o.client);const available=quotes.filter(q=>!quoteOwner(q.id)&&matchClient(q));
+          $crm('pipeline-detail').innerHTML=`<h3 class="font-bold text-lg">${isNew?'Nueva oportunidad':esc(o.title)}</h3><p class="text-xs text-gray-500">${isNew&&draftQuoteId?'Se vinculará la cotización seleccionada al crear.':`Autor original: ${esc(displayActor(o.createdByEmail)||'No registrado')} · Última gestión: ${esc(dateOnly(o.lastActivity)||'No registrada')}`}</p><form id="opp-form" class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-3"><label class="text-xs">Nombre de oportunidad<input required id="opp-title" class="${fld}" value="${esc(o.title)}"></label><label class="text-xs">Cliente<input required id="opp-client" class="${fld}" value="${esc(o.client)}"></label><label class="text-xs">Proyecto (opcional)<input id="opp-project" class="${fld}" value="${esc(o.project)}"></label><label class="text-xs">Responsable<select required id="opp-exec" class="${fld}">${opt('','Seleccionar',o.executive)}${[...new Set([...EXECUTIVES,o.executive].filter(Boolean))].map(x=>opt(x,x,o.executive)).join('')}</select></label><label class="text-xs">Etapa<select id="opp-stage" class="${fld}">${CRM_STAGES.map(x=>opt(x,x,o.stage)).join('')}</select></label><label class="text-xs">Probabilidad (%)<input required type="number" min="0" max="100" id="opp-prob" class="${fld}" value="${esc(o.prob)}"></label><label class="text-xs">Cierre estimado<input type="date" id="opp-close" class="${fld}" value="${esc(o.closeDate)}"></label><label class="text-xs">Próxima acción<input id="opp-action" class="${fld}" value="${esc(o.nextAction)}"></label><label class="text-xs">Fecha próxima acción<input type="date" id="opp-next" class="${fld}" value="${esc(o.nextDate)}"></label><label class="text-xs col-span-2">Comentarios comerciales<textarea id="opp-loss" class="${fld}" rows="3">${esc(o.lossReason)}</textarea></label><button class="${primary} self-end">Guardar oportunidad</button></form>${isNew?'':`<hr class="my-4"><h4 class="font-bold">Cotizaciones y versiones</h4><p class="text-xs text-gray-500">Cada serie cuenta una sola oferta vigente. Crea otra serie solo para un alcance complementario. Vincula únicamente documentos del mismo cliente.</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2"><select id="opp-attach" class="${fld}">${opt('','Seleccionar cotización')}${available.map(q=>opt(q.id,`${q.numero} · ${q.proyecto||'sin proyecto'} · ${formatMoney(q.monto,currencyOf(q))}`)).join('')}</select><select id="opp-series" class="${fld}">${opt('new','Nueva serie independiente')}${(o.series||[]).map((s,i)=>opt(s.id,`Revisión de serie ${i+1}`)).join('')}</select><button class="${btn}" id="opp-attach-btn">Vincular (vigente)</button></div>${(o.series||[]).map((s,i)=>renderSeries(s,i)).join('')}<div class="border rounded p-3 mt-3"><strong>Pedidos vinculados</strong><div class="text-xs">${linked.map(p=>`${esc(p.numero)} · ${esc(p.fecha)} · ${esc(formatMoney(p.monto,currencyOf(p)))}`).join('<br>')||'No hay pedidos vinculados'}</div><div class="text-sm mt-2">Monto vigente: ${moneyLines(fin,'amount')} · Pedidos comparables: ${moneyLines(fin,'ordered')} · Saldo estimado: ${moneyLines(fin,'balance')}</div></div><hr class="my-4"><h4 class="font-bold">Registrar gestión</h4><form id="opp-movement" class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2"><input type="date" id="opp-move-date" class="${fld}" value="${todaySantiago()}" required><input id="opp-move-text" class="${fld}" required placeholder="Gestión / comentario comercial"><button class="${btn}">Registrar gestión</button></form><h4 class="font-bold mt-4">Historial cronológico</h4><div class="max-h-80 overflow-auto">${oppTimeline(o)}</div>`}`;
+          $crm('opp-form').onsubmit=e=>{e.preventDefault();saveOpportunity(o.id);};if(!isNew){$crm('opp-attach-btn').onclick=()=>attachQuote(o.id);$crm('opp-movement').onsubmit=e=>{e.preventDefault();addMovement(o.id);};$crm('pipeline-detail').querySelectorAll('[data-activequote]').forEach(b=>b.onclick=()=>setActiveQuote(o.id,b.dataset.series,b.dataset.activequote));$crm('pipeline-detail').querySelectorAll('[data-editquote]').forEach(b=>b.onclick=()=>openQuoteModal(b.dataset.editquote));}
+        }
+        function saveOpportunity(id){if(!canEditCrm())return;const old=oppById(id),now=new Date().toISOString(),stage=val('opp-stage'),q=quoteById(draftQuoteId);if(!val('opp-title').trim()||!val('opp-client').trim()||!val('opp-exec'))return;if(old&&oppQuotes(old).some(q=>normalizeComparableText(q.cliente)!==normalizeComparableText(val('opp-client')))){showToast('No puedes cambiar el cliente con cotizaciones vinculadas.','error');return;}if(!old&&q&&(quoteOwner(q.id)||normalizeComparableText(q.cliente)!==normalizeComparableText(val('opp-client')))){showToast('Revisa el vínculo con la cotización.','error');return;}
+          const o={...(old||{}),id:id||crypto.randomUUID(),title:val('opp-title').trim(),client:val('opp-client').trim(),project:val('opp-project').trim(),executive:val('opp-exec'),stage,prob:stage==='Ganada'?100:stage==='Perdida'?0:Math.max(0,Math.min(100,numberOrZero(val('opp-prob')))),closeDate:val('opp-close'),nextAction:val('opp-action').trim(),nextDate:val('opp-next'),lossReason:val('opp-loss').trim(),updatedAt:now,updatedBy:currentUser.uid,series:old?.series||[],movements:old?.movements||[]};
+          if(!old){o.createdAt=now;o.createdBy=currentUser.uid;o.createdByEmail=currentUser.email;o.lastActivity=now;if(q)o.series=[{id:crypto.randomUUID(),ids:[q.id],active:q.id}];}
+          if(['Ganada','Perdida'].includes(stage)){o.closedAt=old?.stage===stage&&old.closedAt?old.closedAt:now;}else o.closedAt='';
+          if(!old||old.stage!==stage||old.executive!==o.executive) o.movements=[...o.movements,{fromStage:old?.stage||'',toStage:stage,id:crypto.randomUUID(),date:todaySantiago(),at:now,actor:currentUser.email,text:old?`Etapa: ${old.stage} → ${stage}; responsable: ${old.executive} → ${o.executive}`:'Oportunidad creada'}];
+          if(old)crm.opportunities=crm.opportunities.map(x=>x.id===id?o:x);else crm.opportunities.push(o);selectedOpp='';draftQuoteId='';rc2CloseOpp();saveState();renderPipeline();
+        }
+        function attachQuote(id){if(!canEditCrm())return;const o=oppById(id),q=quoteById(val('opp-attach'));if(!o||!q||quoteOwner(q.id)||normalizeComparableText(q.cliente)!==normalizeComparableText(o.client))return;let s=(o.series||[]).find(x=>x.id===val('opp-series'));if(!s){s={id:crypto.randomUUID(),ids:[],active:''};o.series.push(s);}s.ids.push(q.id);s.active=q.id;o.movements.push({id:crypto.randomUUID(),date:todaySantiago(),at:new Date().toISOString(),actor:currentUser.email,text:`Cotización ${q.numero} vinculada como vigente de su serie`});saveState();renderPipeline();}
+        function setActiveQuote(id,sid,qid){if(!canEditCrm())return;const o=oppById(id),s=o?.series.find(x=>x.id===sid);if(!s||!s.ids.includes(qid)||!quoteById(qid))return;s.active=qid;o.movements.push({id:crypto.randomUUID(),date:todaySantiago(),at:new Date().toISOString(),actor:currentUser.email,text:`Oferta vigente seleccionada: ${quoteById(qid).numero}`});saveState();renderPipeline();}
+        function addMovement(id){if(!canEditCrm())return;const o=oppById(id),text=val('opp-move-text').trim(),date=val('opp-move-date');if(!o||!text||!date||date>todaySantiago())return;o.movements.push({id:crypto.randomUUID(),date,at:new Date().toISOString(),actor:currentUser.email,text});o.lastActivity=[date,dateOnly(o.lastActivity)].sort().at(-1);saveState();renderPipeline();}
+        function itemsByCode(q){const m=new Map();for(const i of (q?.sapItems||[]).filter(Boolean)){const code=String(i.code||'').trim();if(!code)continue;const r=m.get(code)||{qty:0,amount:0,margin:0};r.qty+=numberOrZero(i.cantidad);r.amount+=numberOrZero(i.ventaTotalLinea);r.margin+=numberOrZero(i.gananciaBruta);m.set(code,r);}return m;}
+        function renderSeries(s,i){const qs=(s.ids||[]).map(quoteById).filter(Boolean),a=qs[0],b=quoteById(s.active);let comparison='';if(a&&b&&a.id!==b.id){const same=currencyOf(a)===currencyOf(b),am=itemsByCode(a),bm=itemsByCode(b),keys=[...new Set([...am.keys(),...bm.keys()])];comparison=`<details class="mt-2"><summary class="cursor-pointer text-sm font-semibold">Comparación primera vs vigente</summary><p class="text-xs">${same?`Variación monto: ${esc(formatMoney(numberOrZero(b.monto)-numberOrZero(a.monto),currencyOf(a)))} (${numberOrZero(a.monto)?((b.monto-a.monto)/a.monto*100).toFixed(1)+'%':'—'}) · Margen: ${esc(formatMoney(marginOf(b)-marginOf(a),currencyOf(a)))} · ${(numberOrZero(b.margen)-numberOrZero(a.margen)).toFixed(2)} pp`:'Monedas distintas; no se comparan importes.'} · Días: ${daysBetween(a.fecha,b.fecha)??'—'}</p><p class="text-xs text-gray-500">Artículos: solo códigos y líneas disponibles; ausencia de tabla no implica eliminación.</p>${am.size&&bm.size?`<div class="overflow-auto"><table class="w-full text-xs"><thead><tr><th>Código</th><th>Cantidad inicial → vigente</th><th>Monto línea inicial → vigente</th><th>Precio medio/u. inicial → vigente</th></tr></thead><tbody>${keys.map(k=>{const x=am.get(k),y=bm.get(k);return `<tr class="border-t"><td>${esc(k)} ${!x?'(nuevo)':!y?'(retirado)':''}</td><td>${x?.qty??'—'} → ${y?.qty??'—'}</td><td>${same?`${x?.amount??'—'} → ${y?.amount??'—'}`:'—'}</td><td>${same?`${x?.qty?(x.amount/x.qty).toFixed(2):'—'} → ${y?.qty?(y.amount/y.qty).toFixed(2):'—'}`:'—'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="text-xs">Sin tablas comparables.</p>'}</details>`;}
+          return `<div class="border rounded p-3 mt-2"><strong>Serie ${i+1}</strong>${qs.map(q=>`<div class="flex flex-wrap gap-2 items-center text-xs py-1"><span>${esc(q.numero)} · ${esc(q.fecha)} · ${esc(formatMoney(q.monto,currencyOf(q)))} · ${esc(q.margen)}%</span>${q.id===s.active?'<strong class="text-green-700">Vigente</strong>':`<button class="${btn}" data-series="${esc(s.id)}" data-activequote="${esc(q.id)}">Hacer vigente</button>`}<button class="${btn}" data-editquote="${esc(q.id)}">Ver/editar</button></div>`).join('')}${comparison}</div>`;}
+        function oppTimeline(o){const qs=oppQuotes(o),os=relatedOrders(qs),ids=new Set([...qs,...os].map(q=>q.id));const hist=[...qs.map(q=>({date:q.fecha,text:`Cotización ${q.numero} · ${formatMoney(q.monto,currencyOf(q))}`,actor:q.ejecutivo})),...os.map(p=>({date:p.fecha,text:`Pedido ${p.numero} · ${formatMoney(p.monto,currencyOf(p))}`,actor:p.ejecutivo})),...(o.movements||[]),...crm.events.filter(e=>ids.has(e.recordId)).map(e=>({date:dateOnly(e.at),at:e.at,actor:e.actor,text:`${e.event} ${e.kind} ${e.number}: ${Object.keys(e.changes||{}).join(', ')}`}))];return hist.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.at||'').localeCompare(String(a.at||''))).map(e=>`<div class="border-b py-2 text-xs"><strong>${esc(e.date||'Sin fecha')}</strong> · ${esc(displayActor(e.actor)||'No registrado')}<div>${esc(e.text)}</div></div>`).join('')||'<p class="text-xs">Sin movimientos.</p>';}
+        // Revisión manual y respaldo; no altera registros al visualizar.
+        function qualityRows(){return [...quotes.map(r=>({r,kind:'quote'})),...orders.map(r=>({r,kind:'order'}))].map(({r,kind})=>{const reasons=[];if(projectClass(r)==='pending')reasons.push('Proyecto pendiente');if(r.proyecto&&/\b(?:OC\s*\d|en base a|seg[uú]n cotizaci[oó]n|despacho|orden de compra)/i.test(r.proyecto))reasons.push('Referencia posiblemente incorrecta');if(!EXECUTIVES.includes(r.ejecutivo))reasons.push('Responsable no reconocido');if(!r.fecha)reasons.push('Sin fecha comercial');if((kind==='quote'?quotes:orders).filter(x=>String(x.numero)===String(r.numero)).length>1)reasons.push('Número duplicado');if(kind==='quote'&&r.estado==='Ganada'&&!relatedOrders([r]).length)reasons.push('Ganada sin pedido: revisar aceptación');const link=kind==='order'?quotes.filter(q=>String(q.numero)===String(r.cotizacionRef)):[];if(link.length===1&&projectClass(link[0])==='yes'&&projectClass(r)!=='yes')reasons.push('Sugerencia: '+link[0].proyecto);return {r,kind,reasons};}).filter(x=>x.reasons.length);}
+        function renderQuality(){if(!$crm('quality'))return;const rows=qualityRows(),size=new TextEncoder().encode(JSON.stringify(baseline||stateData())).length; $crm('quality').innerHTML=`<div class="flex flex-wrap gap-2 items-center"><button id="quality-backup" class="${primary}">Descargar respaldo autorizado</button><span class="text-xs">JSON aproximado: ${(size/1024).toFixed(1)} KiB · guardia preventiva: 850.000 bytes</span></div><p class="text-xs text-amber-900 mt-2">Permisos actuales: los cuatro usuarios autorizados ven todos los registros. La auditoría de esta RC no es inmutable ni sustituye reglas por documento. No hay migración ni almacenamiento de originales.</p><h3 class="font-bold mt-4">Registros para revisar (${rows.length})</h3><div class="max-h-96 overflow-auto">${rows.map(({r,kind,reasons})=>`<div class="border-b py-2 flex flex-wrap justify-between gap-2 text-sm"><div>${kind==='quote'?'Cotización':'Pedido'} ${esc(r.numero)} · ${esc(r.cliente)}<div class="text-xs text-amber-800">${esc(reasons.join(' · '))}</div><div class="text-xs">Proyecto previo: ${esc(r.projectPreviousName||r.proyecto||'—')} · Comentario: ${esc(r.sapComments||'No registrado')}</div></div><button class="${btn}" data-record="${esc(r.id)}" data-kind="${kind}">Revisar</button></div>`).join('')||'<p class="text-sm">Sin alertas detectadas.</p>'}</div><h3 class="font-bold mt-4">Criterios de recordatorios (días)</h3><form id="crm-reminder-form" class="grid grid-cols-2 lg:grid-cols-4 gap-2">${[['follow','Sin gestión'],['expiry','Vencimiento próximo'],['inactive','Proyecto sin movimiento'],['closing','Cierre próximo']].map(([k,l])=>`<label class="text-xs">${l}<input required type="number" min="1" max="365" id="crm-rem-${k}" class="${fld}" value="${numberOrZero(crm.reminders[k])}"></label>`).join('')}<button class="${btn}">Guardar criterios</button></form><h3 class="font-bold mt-4">Actividad registrada (${crm.events.length})</h3><div class="max-h-64 overflow-auto">${[...crm.events].reverse().slice(0,100).map(e=>`<details class="border-b py-2 text-xs"><summary>${esc(e.at)} · ${esc(displayActor(e.actor))} · ${esc(e.event+' '+e.kind+' '+e.number)}</summary><pre class="whitespace-pre-wrap">${esc(JSON.stringify(e.changes,null,2))}</pre></details>`).join('')||'No hay actividad nueva.'}</div>`;
+          $crm('quality-backup').onclick=exportAuthorized;$crm('quality').querySelectorAll('[data-record]').forEach(b=>b.onclick=()=>b.dataset.kind==='quote'?openQuoteModal(b.dataset.record):openOrderModal(b.dataset.record));$crm('crm-reminder-form').onsubmit=e=>{e.preventDefault();if(!canEditCrm())return;for(const k of ['follow','expiry','inactive','closing'])crm.reminders[k]=Math.max(1,Math.min(365,numberOrZero(val('crm-rem-'+k))));saveState();renderAll();};}
+        // Maestro y demanda. Se excluyen únicamente revisiones vinculadas que no son vigentes.
+        let productFilters={from:'',to:'',exec:'',client:'',project:'',category:'',search:''};
+        function updateProductFilters(){for(const k of Object.keys(productFilters))productFilters[k]=val('prod-'+k);renderProductAnalysis();}
+        const normCode=c=>String(c??'').trim().toUpperCase();
+        function demandQuotes(){return quotes.filter(q=>{const o=quoteOwner(q.id);return !o||activeQuotes(o).some(x=>x.id===q.id);});}
+        function productStats(){const f=productFilters,master=new Map(crm.products.map(p=>[normCode(p.code),p])),rows=new Map(),periods=new Map();const scope=r=>(!f.from||r.fecha&&r.fecha>=f.from)&&(!f.to||r.fecha&&r.fecha<=f.to)&&(!f.exec||r.ejecutivo===f.exec)&&(!f.client||normalizeComparableText(r.cliente).includes(normalizeComparableText(f.client)))&&(!f.project||normalizeComparableText(r.proyecto).includes(normalizeComparableText(f.project)));
+          const ds=demandQuotes().filter(scope),ps=orders.filter(scope);for(const [kind,docs] of [['q',ds],['p',ps]])for(const r of docs)for(const i of (r.sapItems||[]).filter(Boolean)){const code=normCode(i.code);if(!code)continue;const m=master.get(code),category=m?.category||'Sin categoría';if(f.category&&category!==f.category)continue;if(f.search&&!normalizeComparableText(code+' '+(m?.description||i.desc)).includes(normalizeComparableText(f.search)))continue;const currency=currencyOf(r),key=JSON.stringify([code,currency]),x=rows.get(key)||{code,desc:m?.description||i.desc||'',category,currency,qQty:0,pQty:0,qAmount:0,pAmount:0,pMargin:0,qDocs:new Set(),pDocs:new Set(),converted:new Set()};const qty=numberOrZero(i.cantidad),amount=numberOrZero(i.ventaTotalLinea),mg=numberOrZero(i.gananciaBruta);x[kind+'Qty']+=qty;x[kind+'Amount']+=amount;x[kind+'Docs'].add(r.id);if(kind==='p')x.pMargin+=mg;rows.set(key,x);if(r.fecha){const k=JSON.stringify([r.fecha.slice(0,7),category,currency]),p=periods.get(k)||{month:r.fecha.slice(0,7),category,currency,q:0,p:0};p[kind]+=amount;periods.set(k,p);}}
+          // Conversion por cotizaciones con pedido vinculado que comparte el código; revisiones excluidas no cuentan como nuevas solicitudes.
+          for(const q of ds){const o=quoteOwner(q.id);const series=o?.series.find(s=>s.active===q.id);const linked=relatedOrders(series?(series.ids||[]).map(quoteById).filter(Boolean):[q]);const ordered=new Set(linked.flatMap(r=>(r.sapItems||[]).map(i=>normCode(i.code))));for(const i of (q.sapItems||[]).filter(Boolean)){const code=normCode(i.code),x=rows.get(JSON.stringify([code,currencyOf(q)]));if(x&&ordered.has(code))x.converted.add(q.id);}}
+          return {rows:[...rows.values()],periods:[...periods.values()],ds,ps};}
+        function renderProductAnalysis(){if(!$crm('product-analysis'))return;const f=productFilters,stats=productStats(),categories=[...new Set(['Sin categoría',...crm.products.map(p=>p.category||'Sin categoría')])].sort(),rows=stats.rows.sort((a,b)=>b.qDocs.size-a.qDocs.size||a.code.localeCompare(b.code));$crm('product-analysis').innerHTML=`<p class="text-xs text-gray-500">${stats.ds.length} cotizaciones consideradas (${stats.ds.filter(q=>q.sapItems?.length).length} con artículos) · ${stats.ps.length} pedidos (${stats.ps.filter(o=>o.sapItems?.length).length} con artículos). ${stats.ds.filter(q=>!quoteOwner(q.id)).length} cotizaciones sin revisar vínculo: posible duplicidad. No se equiparan pedidos con facturas.</p><div class="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-2">${[['from','Desde','date'],['to','Hasta','date'],['client','Cliente','text'],['project','Proyecto','text'],['search','Código / producto','text']].map(([k,l,t])=>`<label class="text-xs">${l}<input id="prod-${k}" type="${t}" class="${fld}" value="${esc(f[k])}" onchange="updateProductFilters()"></label>`).join('')}<label class="text-xs">Ejecutivo<select class="${fld}" id="prod-exec" onchange="updateProductFilters()">${opt('','Todos',f.exec)}${EXECUTIVES.map(x=>opt(x,x,f.exec)).join('')}</select></label><label class="text-xs">Categoría<select class="${fld}" id="prod-category" onchange="updateProductFilters()">${opt('','Todas',f.category)}${categories.map(x=>opt(x,x,f.category)).join('')}</select></label><label class="text-xs">Orden<select id="prod-sort" class="${fld}"><option value="frequency">Frecuencia cotizada</option><option value="qQty">Cantidad cotizada</option><option value="pQty">Cantidad en pedidos</option><option value="qAmount">Monto cotizado</option><option value="pAmount">Monto pedidos</option><option value="pMargin">Margen pedidos</option></select></label></div><div class="flex flex-wrap items-center gap-2 my-3"><label class="text-xs">Maestro SAP Excel / CSV (código, descripción, categoría, subcategoría, marca)<input type="file" id="prod-master" accept=".xlsx,.xls,.csv" class="block text-xs"></label><span class="text-xs">${crm.products.length} códigos</span><button class="${btn}" id="prod-export">Exportar análisis CSV</button></div><div id="prod-results" class="overflow-auto"></div><details class="mt-3"><summary class="font-semibold cursor-pointer">Evolución mensual por categoría y moneda</summary><div class="overflow-auto"><table class="text-xs w-full"><thead><tr><th>Mes</th><th>Categoría</th><th>Moneda</th><th>Cotizado</th><th>Pedidos</th></tr></thead><tbody>${stats.periods.sort((a,b)=>b.month.localeCompare(a.month)).map(p=>`<tr class="border-t"><td>${esc(p.month)}</td><td>${esc(p.category)}</td><td>${esc(p.currency)}</td><td class="text-right">${esc(formatMoney(p.q,p.currency))}</td><td class="text-right">${esc(formatMoney(p.p,p.currency))}</td></tr>`).join('')}</tbody></table></div></details>`;
+          const renderRows=()=>{const k=val('prod-sort');const ordered=[...rows].sort((a,b)=>k==='frequency'?b.qDocs.size-a.qDocs.size:k==='qQty'||k==='pQty'?b[k]-a[k]:a.currency.localeCompare(b.currency)||b[k]-a[k]);$crm('prod-results').innerHTML=`<table class="w-full text-xs"><thead><tr>${['Código / producto','Categoría','Moneda','Cant. cot.','Cant. pedido','Frecuencia cot.','Monto cot.','Monto pedido','Margen pedido','Conversión por código'].map(x=>`<th class="text-left p-2">${x}</th>`).join('')}</tr></thead><tbody>${ordered.map(r=>`<tr class="border-t"><td class="p-2">${esc(r.code)}<div class="text-gray-500">${esc(r.desc)}</div></td><td>${esc(r.category)}</td><td>${esc(r.currency)}</td><td>${r.qQty}</td><td>${r.pQty}</td><td>${r.qDocs.size}</td><td>${esc(formatMoney(r.qAmount,r.currency))}</td><td>${esc(formatMoney(r.pAmount,r.currency))}</td><td>${esc(formatMoney(r.pMargin,r.currency))}</td><td>${r.qDocs.size?(r.converted.size/r.qDocs.size*100).toFixed(1)+'%':'—'}</td></tr>`).join('')}</tbody></table>${ordered.length?'':'<p class="text-sm p-3">No hay artículos SAP en esta selección.</p>'}`;};renderRows();$crm('prod-sort').onchange=renderRows;$crm('prod-master').onchange=e=>importMaster(e.target.files[0]);$crm('prod-export').onclick=()=>{const csvCell=v=>'"'+String(v??'').replace(/^([=+\-@\t\r])/,'\'$1').replace(/"/g,'""')+'"';const matrix=[['Codigo','Descripcion','Categoria','Moneda','Cantidad cotizada','Cantidad pedidos','Frecuencia cotizada','Monto cotizado','Monto pedidos','Margen pedidos','Conversion por codigo (%)'],...rows.map(r=>[r.code,r.desc,r.category,r.currency,r.qQty,r.pQty,r.qDocs.size,r.qAmount,r.pAmount,r.pMargin,r.qDocs.size?r.converted.size/r.qDocs.size*100:''])];downloadCrm('\ufeff'+matrix.map(r=>r.map(csvCell).join(';')).join('\r\n'),'EMAT_demanda.csv','text/csv;charset=utf-8');};}
+        async function importMaster(file){showToast("Importación del maestro SAP deshabilitada en el piloto hasta migrar a documentos independientes.","warning");return;}
+        async function importMasterLegacyDisabled(file){if(!file||!canEditCrm())return;const epoch=sessionEpoch;try{const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),matrix=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''});if(epoch!==sessionEpoch||!canEditCrm())return;const header=(matrix.shift()||[]).map(normalizeComparableText),index=(...names)=>header.findIndex(h=>names.includes(h));const ci=index('codigo sap','codigo','code'),di=index('descripcion','description','producto'),ca=index('categoria','category'),sc=index('subcategoria','subcategory'),br=index('marca','brand');if(ci<0||ca<0)throw Error('Encabezados requeridos: Código SAP y Categoría.');const master=new Map(crm.products.map(p=>[normCode(p.code),p])),seen=new Set();let count=0;for(const row of matrix){const code=normCode(row[ci]);if(!code)continue;if(seen.has(code))throw Error('Código repetido en el archivo: '+code);seen.add(code);master.set(code,{...master.get(code),code,description:String(row[di]||''),category:String(row[ca]||'Sin categoría'),subcategory:String(row[sc]||''),brand:String(row[br]||'')});count++;}if(!count)throw Error('Sin productos válidos.');if(!confirm(`Importar ${count} códigos? Los códigos existentes se actualizarán; no se eliminarán los ausentes.`))return;crm.products=[...master.values()];saveState();renderAll();}catch(e){showToast(e.message,'error');}}
+        function renderCrmReport(){if(!$crm('crm-report'))return;const from=val('rep-from'),to=val('rep-to'),filter=val('rep-exec')||'ALL',range=d=>d&&(!from||d>=from)&&(!to||d<=to);const today=todaySantiago();$crm('crm-report').innerHTML=EXECUTIVES.filter(e=>filter==='ALL'||e===filter).map(e=>{const qs=quotes.filter(q=>q.ejecutivo===e&&range(q.fecha)),ps=orders.filter(o=>o.ejecutivo===e&&range(o.fecha)),opp=crm.opportunities.filter(o=>o.executive===e),money={};for(const q of qs){const c=currencyOf(q);(money[c]??={quote:0,order:0,margin:0}).quote+=numberOrZero(q.monto);}for(const p of ps){const c=currencyOf(p),m=money[c]??={quote:0,order:0,margin:0};m.order+=numberOrZero(p.monto);m.margin+=marginOf(p);}const alerts=opp.flatMap(o=>pipelineAlert(o).map(a=>o.title+': '+a));const exp=quotes.filter(q=>q.ejecutivo===e&&['Abierta','Aceptada','Ganada parcial'].includes(q.estado)&&q.fechaVencimiento&&daysBetween(today,q.fechaVencimiento)!==null&&daysBetween(today,q.fechaVencimiento)<=crm.reminders.expiry).map(q=>`Cotización ${q.numero}: vencimiento ${q.fechaVencimiento}`);const changes=crm.events.filter(x=>x.executive===e&&range(dateOnly(x.at))&&x.changes?.estado);return `<details class="border rounded p-3 mb-2"><summary class="font-semibold cursor-pointer">${esc(e)} · ${qs.length} cotizaciones · ${ps.length} pedidos</summary><div class="text-sm mt-2">Cotizado: ${moneyLines(money,'quote')} · Pedidos: ${moneyLines(money,'order')} · Margen pedidos: ${moneyLines(money,'margin')}<br>Cambios a Ganada: ${changes.filter(x=>x.changes.estado.after==='Ganada').length} · Perdida: ${changes.filter(x=>x.changes.estado.after==='Perdida').length} · Pendientes actuales: ${quotes.filter(q=>q.ejecutivo===e&&['Abierta','Aceptada','Ganada parcial'].includes(q.estado)).length}<br>Nuevas oportunidades: ${opp.filter(o=>range(dateOnly(o.createdAt))).length} · Proyectos con documentos: ${new Set([...qs,...ps].filter(q=>projectClass(q)==='yes').map(q=>q.cliente+'|'+q.proyecto)).size}</div><div class="text-xs mt-2">${[...alerts,...exp].map(esc).join('<br>')||'Sin recordatorios detectados.'}</div><p class="text-xs text-gray-500 mt-2">Vista previa: cambios históricos anteriores a RC1 no disponibles. No se enviará correo desde este HTML.</p></details>`;}).join('');}
+
+// RC2: additions to the existing authenticated development data model. No migration on read.
+let rc2Pipe='active', rc2Client='', rc2Forecast={start:'',period:'month',metric:'margin',exec:'ALL',line:'ALL',currency:'CLP',fx:950,scenario:'expected'},rc2FunnelExec='ALL',rc2FunnelType='all',rc2ReportPeriod='week',rc2Demand=false;
+const displayActor=x=>({'i.labbe@ematchile.com':'Ignacio Labbe','m.araneda@ematchile.com':'Matías Araneda','m.chelen@ematchile.com':'Marion Chelen','t.urrutia@ematchile.com':'Tomás Urrutia'})[x]||Object.keys(DEFAULT_EXEC_EMAILS).find(k=>DEFAULT_EXEC_EMAILS[k]===x)||x||'';
+const rc2Name=()=>displayActor(currentUser?.email)||'';
+const rc2Num=n=>numberOrZero(n);
+const rc2Pct=n=>Math.max(0,Math.min(100,rc2Num(n)));
+const rc2Money=(n,c=rc2Forecast.currency)=>formatMoney(n,c);
+const rc2Convert=(n,c)=>convertCurrency(n,c,rc2Forecast.currency,rc2Forecast.fx);
+const rc2Esc=esc;
+const rc2Table=(headers,rows)=>`<div class="overflow-auto"><table class="rc2table"><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length?'':'<p class="rc2muted p-3">Sin registros en esta selección.</p>'}</div>`;
+const rc2Kpis=items=>`<div class="rc2grid">${items.map(([a,b,c])=>`<div class="rc2kpi"><small>${esc(a)}</small><strong>${esc(b)}</strong>${c?`<small>${esc(c)}</small>`:''}</div>`).join('')}</div>`;
+const rc2Box=(title,body)=>`<div class="rc2card"><h2 class="rc2title">${esc(title)}</h2>${body}</div>`;
+const rc2Btn=(label,attr,val)=>`<button type="button" class="rc2action" data-${attr}="${esc(val)}">${esc(label)}</button>`;
+const rc2ExecOpts=v=>opt('ALL','Todo el equipo',v)+EXECUTIVES.map(e=>opt(e,e,v)).join('');
+function rc2ClearNotice(id){$crm(id)?.querySelector('.rc2notice[data-validation]')?.remove();}
+function rc2ModalNotice(message,type){const modal=['quote-modal','order-modal','rc2-opp-modal'].map($crm).find(x=>x&&!x.classList.contains('hidden'));if(!modal)return false;const form=modal.querySelector('form')||modal;let el=modal.querySelector('[data-validation]');if(!el){el=document.createElement('div');el.className='rc2notice';el.dataset.validation='1';el.setAttribute('role','alert');const submit=form.querySelector('button[type=submit]')||form.querySelector('button:not([type])');if(submit?.parentElement&&submit.parentElement!==form)submit.parentElement.before(el);else form.append(el);}el.replaceChildren();const p=document.createElement('p');p.textContent=message;el.append(p);if(modal.id==='quote-modal'&&message.includes('utiliza Aceptada')){const b=document.createElement('button');b.type='button';b.className='rc2action mt-2';b.textContent='Cambiar a Aceptada';b.onclick=()=>{$crm('qf-estado').value='Aceptada';$crm('qf-prob').value=95;toggleQuoteStatusFields();el.remove();};el.append(b);}el.scrollIntoView({block:'nearest'});return true;}
+function rc2CloseOpp(){selectedOpp='';draftQuoteId='';$crm('rc2-opp-modal')?.classList.add('hidden');}
+function rc2OpenOpp(id){switchTab('pipeline');selectedOpp=id;const o=oppById(id);if(o)renderOpportunity(o);}
+function rc2FillOrder(){const matches=quotes.filter(q=>String(q.numero)===val('pf-cotizacion-ref'));if(matches.length!==1)return;const q=matches[0],st=orderModalExtractionState;const fromSAP=st.pdfLoaded||st.sapLoaded;const set=(id,v,onlyEmpty=false)=>{const e=$crm(id);if(e&&(!onlyEmpty||!e.value))e.value=v??'';};const edit=!!val('pf-id');if(!fromSAP&&!edit){set('pf-cliente',q.cliente);setRecordExecutive('pf',q.ejecutivo);set('pf-project-class',projectClass(q));set('pf-proyecto',q.proyecto);set('pf-linea',q.linea);set('pf-moneda',currencyOf(q));const linked=relatedOrders([q]);const balance=linked.every(p=>currencyOf(p)===currencyOf(q))?Math.max(0,rc2Num(q.monto)-linked.reduce((s,p)=>s+rc2Num(p.monto),0)):null;if(balance!==null&&!val('pf-monto')){set('pf-monto',formatThousands(balance));set('pf-margen',q.margen);set('pf-margen-monto',formatThousands(balance*rc2Num(q.margen)/100));}}else{set('pf-cliente',q.cliente,true);set('pf-proyecto',q.proyecto,true);}syncProjectForm('pf');$crm('pf-quote-match-text').textContent='Cotización '+q.numero+' vinculada. Los datos autocompletados son sugerencias: verifica el monto, moneda y margen contra el pedido SAP.';}
+function rc2Candidates(client,project){const key=normalizeComparableText(client);return crm.opportunities.filter(o=>isActiveOpp(o)&&key&&normalizeComparableText(o.client)===key).sort((a,b)=>Number(normalizeComparableText(b.project)===normalizeComparableText(project))-Number(normalizeComparableText(a.project)===normalizeComparableText(project)));}
+function rc2QuoteControls(id){rc2ClearNotice('quote-modal');let el=$crm('rc2-quote-link');if(!el){el=document.createElement('div');el.id='rc2-quote-link';el.className='rc2card';$crm('qf-lost-extra').before(el);}const q=quoteById(id),owner=q&&quoteOwner(q.id);el.innerHTML=`<h3 class="font-bold">Pipeline · vinculación comercial</h3><p class="rc2muted">Crear una oportunidad o vincular una existente sin salir de Cotizaciones. Las revisiones y suministros complementarios requieren confirmación.</p><div id="rc2-quote-link-fields"></div><div id="rc2-margin-advice" class="mt-2"></div>`;rc2RefreshLink(owner);for(const k of ['qf-cliente','qf-proyecto','qf-margen','qf-moneda','qf-monto','qf-linea'])$crm(k).onchange=rc2ComposeHandler($crm(k).onchange,()=>{if(k==='qf-cliente'||k==='qf-proyecto')rc2RefreshLink(owner);rc2MarginAdvice();});rc2MarginAdvice();}
+// Avoid stacking event handlers on reopening forms.
+function rc2ComposeHandler(old,fn){const base=old&&Object.prototype.hasOwnProperty.call(old,'rc2Base')?old.rc2Base:old;const out=function(e){if(base)base.call(this,e);fn();};out.rc2Base=base||null;return out;}
+function rc2RefreshLink(owner){const el=$crm('rc2-quote-link-fields');if(!el)return;el.dataset.client=normalizeComparableText(val('qf-cliente'));if(owner){el.innerHTML=`<p class="text-sm">Vinculada a <strong>${esc(owner.title)}</strong>. El vínculo existente se conserva.</p>`;return;}const candidates=rc2Candidates(val('qf-cliente'),val('qf-proyecto'));el.innerHTML=`<label class="text-xs">Acción al guardar<select id="rc2-link-choice" class="${fld}">${opt('none','Dejar pendiente de vinculación')}${opt('new','Crear nueva oportunidad',candidates.length||val('qf-id')?'none':'new')}${candidates.map(o=>opt(o.id,`${o.title} · ${o.project||'Sin proyecto'}`)).join('')}</select></label><div id="rc2-link-series"></div>`;$crm('rc2-link-choice').onchange=rc2LinkSeries;rc2LinkSeries();}
+function rc2LinkSeries(){const el=$crm('rc2-link-series');if(!el)return;const o=oppById(val('rc2-link-choice'));el.innerHTML=o?`<label class="text-xs">Tipo de vínculo<select id="rc2-link-series-choice" class="${fld}">${opt('','Seleccionar')}${opt('new','Suministro complementario · nueva serie')}${(o.series||[]).map((s,i)=>opt(s.id,`Revisión de serie ${i+1} · reemplaza oferta vigente`)).join('')}</select></label>`:val('rc2-link-choice')==='new'?`<label class="text-xs">Nombre de oportunidad<input id="rc2-link-title" class="${fld}" placeholder="Opcional: se propone desde proyecto o cliente"></label>`:'';}
+function rc2ValidateLink(previous,client){const owner=previous&&quoteOwner(previous.id);const linkEl=$crm('rc2-quote-link-fields');if(linkEl&&linkEl.dataset.client!==normalizeComparableText(client)){rc2RefreshLink(owner);showToast('Se actualizó la sugerencia de oportunidad con el cliente detectado. Confirma y vuelve a guardar.','warning');return false;}if(owner&&normalizeComparableText(owner.client)!==normalizeComparableText(client)){showToast('La cotización está vinculada a otro cliente. Revisa la oportunidad antes de cambiar el cliente.','error');return false;}const choice=val('rc2-link-choice');if(!choice||['none','new'].includes(choice))return true;const o=oppById(choice);if(!o||!isActiveOpp(o)||normalizeComparableText(o.client)!==normalizeComparableText(client)||!val('rc2-link-series-choice')){showToast('Confirma la oportunidad y si es una revisión o suministro adicional.','error');return false;}return true;}
+function rc23ConfirmLink(q,previous){if(previous&&quoteOwner(previous.id))return true;const choice=val('rc2-link-choice');if(!choice||choice==='none')return true;const o=oppById(choice),series=o?.series?.find(x=>x.id===val('rc2-link-series-choice'));const action=o?(series?'Reemplazar la oferta vigente de la serie':'Agregar un suministro complementario'):'Crear una oportunidad nueva';const prev=series&&quoteById(series.active);return confirm(`${action}: ${o?.title||q.proyecto||q.cliente}\nCliente: ${q.cliente}\nMonto neto: ${formatMoney(q.monto,currencyOf(q))} · Margen: ${q.margen}%${prev?'\nOferta anterior: '+prev.numero+' · '+formatMoney(prev.monto,currencyOf(prev))+' · '+prev.margen+'%':''}\n\nAntes de confirmar, revisa productos, cantidades, precios, márgenes, moneda y si se trata de una revisión o una oportunidad complementaria.\n¿Estás seguro de continuar?`);}
+function rc2LinkOnSave(q,previous){let owner=quoteOwner(q.id);if(owner)return;const choice=val('rc2-link-choice');if(!choice||choice==='none')return;const now=new Date().toISOString();if(choice==='new'){owner={id:crypto.randomUUID(),title:val('rc2-link-title').trim()||q.proyecto||`Cotización ${q.numero} · ${q.cliente}`,client:q.cliente,project:projectClass(q)==='yes'?q.proyecto:'',executive:q.ejecutivo,stage:q.estado==='Perdida'?'Perdida':q.estado==='Aceptada'?'Aceptada, pendiente de pedido':'Cotización enviada',prob:rc2Pct(q.probabilidad),closeDate:q.cierreEstimado||'',nextAction:'',nextDate:'',lossReason:'',createdAt:now,createdBy:currentUser.uid,createdByEmail:currentUser.email,lastActivity:now,series:[],movements:[]};if(owner.stage==='Perdida')owner.closedAt=now;crm.opportunities.push(owner);}else owner=oppById(choice);if(!owner)return;let ser=owner.series.find(s=>s.id===val('rc2-link-series-choice'));if(!ser){ser={id:crypto.randomUUID(),ids:[],active:''};owner.series.push(ser);}ser.ids.push(q.id);ser.active=q.id;owner.movements.push({id:crypto.randomUUID(),date:todaySantiago(),at:now,actor:currentUser.email,text:`Cotización ${q.numero} vinculada desde formulario`});owner.updatedAt=now;owner.lastActivity=now;rc2ReconcileOpp(owner);}
+function rc2SeriesBalance(s){const q=quoteById(s.active);if(!q)return null;const qs=(s.ids||[]).map(quoteById).filter(Boolean),os=relatedOrders(qs),c=currencyOf(q),same=os.filter(p=>currencyOf(p)===c),ordered=same.reduce((a,p)=>a+rc2Num(p.monto),0);const amount=rc2Num(q.monto);return {q,os,c,amount,ordered,balance:Math.max(0,amount-ordered),uncertain:same.length!==os.length||qs.some(x=>quotes.filter(y=>String(y.numero)===String(x.numero)).length!==1)};}
+function rc2ReconcileOpp(o){const parts=(o.series||[]).map(rc2SeriesBalance).filter(Boolean);if(!parts.length||parts.some(x=>x.uncertain))return;const any=parts.some(x=>x.ordered>0),all=parts.every(x=>x.amount>0&&x.ordered>=x.amount);let next=all?'Ganada':any?'Ganada parcialmente':(['Ganada','Ganada parcialmente'].includes(o.stage)&&o.autoOrderStage?'En seguimiento':o.stage);if(!any&&!o.autoOrderStage)return;if(next!==o.stage){const now=new Date().toISOString(),old=o.stage;if(next==='Ganada'){o.preOrderProb=o.prob;o.prob=100;o.closedAt=now;}else{if(old==='Ganada')o.prob=rc2Pct(o.preOrderProb??50);o.closedAt='';}o.stage=next;o.autoOrderStage=true;o.updatedAt=now;(o.movements??=[]).push({id:crypto.randomUUID(),date:todaySantiago(),at:now,actor:currentUser.email,text:`Etapa automática por pedido: ${old} → ${next}`,fromStage:old,toStage:next});}}
+function rc2ReconcileOrders(...refs){for(const ref of new Set(refs.filter(Boolean))){const qs=quotes.filter(q=>String(q.numero)===String(ref));if(qs.length!==1)continue;const q=qs[0],before=cloneData(q),os=relatedOrders([q]);if(os.some(p=>currencyOf(p)!==currencyOf(q)))continue;const amount=os.reduce((s,p)=>s+rc2Num(p.monto),0);if(amount>0){if(q.estado!=='Ganada'&&amount>=rc2Num(q.monto)&&rc2Num(q.monto)>0){q.preOrderProb=q.probabilidad;q.estado='Ganada';q.probabilidad=100;}else if(amount<rc2Num(q.monto)){if(q.estado==='Ganada')q.probabilidad=rc2Pct(q.preOrderProb??50);q.estado='Ganada parcial';}q.autoOrderState=true;}else if(q.autoOrderState){q.estado='Abierta';q.probabilidad=rc2Pct(q.preOrderProb??q.probabilidad);q.autoOrderState=false;}if(canonical(before)!==canonical(q)){q.updatedAt=new Date().toISOString();q.updatedBy=currentUser.uid;journalRecord('cotizacion',before,q);}const o=quoteOwner(q.id);if(o)rc2ReconcileOpp(o);}}
+function rc2MarginAdvice(){const el=$crm('rc2-margin-advice');if(!el)return;const client=normalizeComparableText(val('qf-cliente')),currency=val('qf-moneda'),line=val('qf-linea'),qmargin=Number(val('qf-margen'));const ps=orders.filter(p=>client&&normalizeComparableText(p.cliente)===client&&currencyOf(p)===currency&&p.linea===line&&rc2Num(p.monto)>0);const total=ps.reduce((s,p)=>s+rc2Num(p.monto),0),historic=total?ps.reduce((s,p)=>s+marginOf(p),0)/total*100:null;el.innerHTML=historic===null?'<p class="rc2muted">Sin pedidos históricos comparables por cliente, línea y moneda.</p>':`<div class="rc2notice">Referencia de ${ps.length} pedido(s) comparables · margen histórico ponderado ${historic.toFixed(1)}% · diferencia ${Number.isFinite(qmargin)?(qmargin-historic).toFixed(1)+' pp':'—'}. Revisa costos, cantidades y condiciones; no es una recomendación de precio automática.</div>`;const lines=(modalExtractionState.sapItems||[]).filter(Boolean);if(lines.length){const comparisons=[];for(const i of lines){const code=normCode(i.code);if(!code||i.ventaTotalLinea==null||i.gananciaBruta==null||rc2Num(i.ventaTotalLinea)<=0)continue;let amount=0,mg=0,n=0;for(const p of ps)for(const j of (p.sapItems||[]).filter(Boolean)){if(normCode(j.code)!==code||j.ventaTotalLinea==null||j.gananciaBruta==null||rc2Num(j.ventaTotalLinea)<=0)continue;amount+=rc2Num(j.ventaTotalLinea);mg+=rc2Num(j.gananciaBruta);n++;}if(amount){const h=mg/amount*100,now=rc2Num(i.gananciaBruta)/rc2Num(i.ventaTotalLinea)*100;comparisons.push([esc(code),n,h.toFixed(1)+'%',now.toFixed(1)+'%',(now-h).toFixed(1)+' pp']);}}if(comparisons.length)el.innerHTML+=rc2Table(['Código','Líneas comparables','Margen histórico','Oferta actual','Diferencia'],comparisons);}}
+// Forecast: each active series once, plus unlinked eligible quotations; registered orders separately.
+function rc2Pending(){const result=[];for(const o of crm.opportunities.filter(isActiveOpp)){for(const s of o.series||[]){const b=rc2SeriesBalance(s);if(!b||b.uncertain||b.amount<=0||b.balance<=0)continue;result.push({id:o.id,q:b.q,title:o.title,exec:o.executive,date:o.closeDate||b.q.cierreEstimado||'',prob:rc2Pct(o.prob),stage:o.stage,c:b.c,amount:b.balance,margin:marginOf(b.q)*b.balance/b.amount,source:'Pipeline'});}}for(const q of quotes){if(quoteOwner(q.id)||!['Abierta','Aceptada','Ganada parcial','Ganada parcialmente'].includes(q.estado))continue;const b=rc2SeriesBalance({ids:[q.id],active:q.id});if(!b||b.uncertain||b.amount<=0||b.balance<=0)continue;result.push({id:q.id,q,title:`Cotización ${q.numero}`,exec:q.ejecutivo,date:q.cierreEstimado||'',prob:rc2Pct(q.probabilidad),stage:q.estado==='Aceptada'?'Aceptada, pendiente de pedido':'Cotización enviada',c:b.c,amount:b.balance,margin:marginOf(q)*b.balance/b.amount,source:'Sin vincular'});}return result;}
+function rc2Bucket(stage){return ['Aceptada, pendiente de pedido','Ganada parcialmente','En negociación','Pendiente de decisión'].includes(stage)?1:['Cotización enviada','En seguimiento'].includes(stage)?2:3;}
+function rc2Weight(p,scenario){return scenario==='conservative'?Math.max(0,p-.2):scenario==='optimistic'?Math.min(1,p+.2):p;}
+function rc2Months(start){const [y,m]=start.split('-').map(Number);return Array.from({length:12},(_,i)=>new Date(Date.UTC(y,m-1+i,1)).toISOString().slice(0,7));}
+function rc2Target(month,exec,metric,c,fx){const entries=Object.values(crm.goals||{}).filter(g=>g.month===month&&g.metric===metric);const team=entries.filter(g=>g.exec==='ALL');const selected=exec==='ALL'?(team.length?team:entries.filter(g=>EXECUTIVES.includes(g.exec))):entries.filter(g=>g.exec===exec);return {value:selected.reduce((s,g)=>s+convertCurrency(g.amount,g.currency,c,fx),0),count:selected.length};}
+function rc2ForecastData(cfg=rc2Forecast){const months=rc2Months(cfg.start||todaySantiago().slice(0,7)),scope=(e,l)=>(cfg.exec==='ALL'||e===cfg.exec)&&(cfg.line==='ALL'||l===cfg.line),cv=(v,c)=>convertCurrency(v,c,cfg.currency,cfg.fx);const rows=months.map(month=>({month,b:[0,0,0,0],raw:[0,0,0,0],count:0,goal:rc2Target(month,cfg.exec,cfg.metric,cfg.currency,cfg.fx)}));const pending=rc2Pending().filter(x=>scope(x.exec,x.q.linea));for(const p of orders){if(!scope(p.ejecutivo,p.linea))continue;const r=rows.find(x=>x.month===String(p.fecha||'').slice(0,7));if(r){const n=cv(cfg.metric==='margin'?marginOf(p):p.monto,currencyOf(p));r.b[0]+=n;r.raw[0]+=n;}}for(const p of pending){if(p.date<todaySantiago())continue;const r=rows.find(x=>x.month===String(p.date).slice(0,7));if(!r)continue;const k=rc2Bucket(p.stage),v=cv(p[cfg.metric],p.c);r.raw[k]+=v;r.b[k]+=v*rc2Weight(p.prob/100,cfg.scenario);r.count++;}return {rows,pending,review:pending.filter(p=>!p.date||p.date<todaySantiago())};}
+function rc2RenderForecast(){const el=$crm('rc2-forecast');if(!el)return;const f=rc2Forecast;f.start||=todaySantiago().slice(0,7);const d=rc2ForecastData(),sums=[0,1,2,3].map(k=>d.rows.reduce((s,r)=>s+r.b[k],0)),expected=sums.reduce((s,n)=>s+n,0),goals=d.rows.reduce((s,r)=>s+r.goal.value,0),goalCount=d.rows.reduce((s,r)=>s+r.goal.count,0);const rows=f.period==='quarter'?Array.from({length:4},(_,i)=>{const a=d.rows.slice(i*3,i*3+3);return {month:a[0].month+' a '+a[2].month,b:[0,1,2,3].map(k=>a.reduce((s,r)=>s+r.b[k],0)),count:a.reduce((s,r)=>s+r.count,0),goal:{value:a.reduce((s,r)=>s+r.goal.value,0),count:a.reduce((s,r)=>s+r.goal.count,0)}};}):d.rows;const scale=Math.max(1,...rows.flatMap(r=>[r.goal.value,r.b.reduce((a,b)=>a+Math.max(0,b),0)]));const colors=['#353632','#db7434','#e9ab31','#e9d5a1'];el.innerHTML=rc2Box('Forecast · horizonte de 12 meses',`<p class="rc2muted">Pedidos registrados + saldo comercial vigente ponderado. No equivale a facturación. Fechas vencidas o ausentes se muestran aparte. Cotizaciones aún no vinculadas pueden contener duplicidades no resueltas.</p><div class="rc2grid my-3"><label class="text-xs">Inicio<input type="month" id="rc2-f-start" class="${fld}" value="${esc(f.start)}"></label><label class="text-xs">Período<select id="rc2-f-period" class="${fld}">${opt('month','Mensual',f.period)}${opt('quarter','Trimestral (desde inicio)',f.period)}</select></label><label class="text-xs">Ejecutivo<select id="rc2-f-exec" class="${fld}">${rc2ExecOpts(f.exec)}</select></label><label class="text-xs">Línea<select id="rc2-f-line" class="${fld}">${opt('ALL','Todas',f.line)}${[...new Set(quotes.concat(orders).map(q=>q.linea).filter(Boolean))].map(x=>opt(x,x,f.line)).join('')}</select></label><label class="text-xs">Indicador<select id="rc2-f-metric" class="${fld}">${opt('margin','Margen comercial',f.metric)}${opt('amount','Monto neto',f.metric)}</select></label><label class="text-xs">Moneda<select id="rc2-f-currency" class="${fld}">${opt('CLP','CLP',f.currency)}${opt('USD','USD',f.currency)}</select></label><label class="text-xs">CLP por USD<input id="rc2-f-fx" type="number" min="1" class="${fld}" value="${f.fx}"></label><label class="text-xs">Escenario<select id="rc2-f-scenario" class="${fld}">${opt('conservative','Conservador (−20 pp)',f.scenario)}${opt('expected','Esperado',f.scenario)}${opt('optimistic','Optimista (+20 pp)',f.scenario)}</select></label></div>${rc2Kpis([['Pedidos registrados',rc2Money(sums[0])],['Negociación ponderada',rc2Money(sums[1])],['Propuesta ponderada',rc2Money(sums[2])],['Pipeline temprano',rc2Money(sums[3])],['Esperado 12 meses',rc2Money(expected)],['Metas configuradas',goalCount?rc2Money(goals):'Sin meta'],['Brecha proyectada',goalCount?rc2Money(Math.max(0,goals-expected)):'—'],['Fechas por revisar',d.review.length]])}<p class="rc2muted mt-2">Metas no desglosadas por línea. Si se filtra línea, la referencia sigue siendo la meta completa del ejecutivo/equipo.</p>`)+rc2Box('Proyección por período',`<div class="flex flex-wrap gap-3 text-xs mb-3">${['Pedidos','Negociación','Propuestas','Pipeline temprano'].map((t,i)=>`<span><i style="display:inline-block;width:10px;height:10px;background:${colors[i]}"></i> ${t}</span>`).join('')}<span>┊ Meta</span></div>${rows.map(r=>`<div class="border-b py-3"><div class="flex justify-between gap-2 text-sm"><strong>${esc(r.month)}</strong><strong>${esc(rc2Money(r.b.reduce((a,b)=>a+b,0)))}</strong></div><div class="rc2bar my-2">${r.b.map((v,i)=>`<span style="width:${Math.max(0,v)/scale*100}%;background:${colors[i]}"></span>`).join('')}${r.goal.count?`<i style="left:${Math.max(0,r.goal.value)/scale*100}%"></i>`:''}</div><p class="rc2muted">${r.count} saldos · meta ${r.goal.count?esc(rc2Money(r.goal.value)):'sin configurar'} · ${r.goal.value>0?(r.b.reduce((a,b)=>a+b,0)/r.goal.value*100).toFixed(0)+'% proyectado':'—'}${r.b.some(n=>n<0)?' · importes negativos incluidos en total, no en barra':''}</p></div>`).join('')}<div class="flex gap-2 mt-3"><button id="rc2-f-copy" class="${btn}">Copiar resumen</button><button id="rc2-f-export" class="${btn}">CSV</button><button onclick="switchTab('calidad')" class="${btn}">Configurar metas</button></div>`)+rc2Box('Fechas de cierre por revisar',rc2Table(['Negocio','Ejecutivo','Cierre','Saldo','Acción'],d.review.map(p=>[esc(p.title),esc(p.exec),esc(p.date||'Sin fecha'),esc(rc2Money(rc2Convert(p[f.metric],p.c))),rc2Btn('Revisar',p.source==='Pipeline'?'oppopen':'quoteopen',p.id)])));
+for(const k of Object.keys(f)){$crm('rc2-f-'+k).onchange=e=>{f[k]=k==='fx'?Math.max(1,Number(e.target.value)||950):e.target.value||todaySantiago().slice(0,7);rc2RenderForecast();};}const matrix=[['Periodo','Pedidos','Negociacion','Propuestas','Temprano','Total','Meta','Moneda','Indicador'],...rows.map(r=>[r.month,...r.b,r.b.reduce((a,b)=>a+b,0),r.goal.count?r.goal.value:'',f.currency,f.metric])];$crm('rc2-f-copy').onclick=()=>navigator.clipboard.writeText(matrix.map(r=>r.join('\t')).join('\n')).then(()=>showToast('Resumen copiado.','success')).catch(()=>showToast('No se pudo copiar.','error'));$crm('rc2-f-export').onclick=()=>rc2Csv(matrix,'EMAT_forecast.csv');rc2Wire(el);}
+function rc2Csv(matrix,name){const cell=v=>'"'+String(v??'').replace(/^([=+@\-\t\r])(?=\D)/,"'$1").replace(/"/g,'""')+'"';downloadCrm('\ufeff'+matrix.map(r=>r.map(cell).join(';')).join('\r\n'),name,'text/csv;charset=utf-8');}
+function rc2Wire(el){el.querySelectorAll('[data-oppopen]').forEach(b=>b.onclick=()=>rc2OpenOpp(b.dataset.oppopen));el.querySelectorAll('[data-quoteopen]').forEach(b=>b.onclick=()=>openQuoteModal(b.dataset.quoteopen));el.querySelectorAll('[data-orderopen]').forEach(b=>b.onclick=()=>openOrderModal(b.dataset.orderopen));el.querySelectorAll('[data-clientopen]').forEach(b=>b.onclick=()=>{rc2Client=b.dataset.clientopen;rc2Pipe='clients';rc2RenderPipe();});el.querySelectorAll('[data-complete]').forEach(b=>b.onclick=()=>rc2Complete(b.dataset.complete));}
+function rc2Complete(id){if(!canEditCrm())return;const o=oppById(id);if(!o||!isActiveOpp(o))return;const text=prompt('Resultado de la gestión realizada:',o.nextAction||'');if(text===null||!text.trim())return;const next=prompt('Próxima acción (deja vacío si aún no está definida):','');if(next===null)return;let date='';if(next.trim()){date=prompt('Fecha de la próxima acción (AAAA-MM-DD):',todaySantiago());if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||date<todaySantiago()){showToast('Introduce una fecha válida no vencida.','error');return;}}const now=new Date().toISOString();(o.movements??=[]).push({id:crypto.randomUUID(),date:todaySantiago(),at:now,actor:currentUser.email,text:'Gestión completada: '+text,kind:'completed',previousAction:o.nextAction||'',previousDue:o.nextDate||''});o.nextAction=next.trim();o.nextDate=date;o.lastActivity=now;o.updatedAt=now;saveState();renderAll();}
+function rc2RankValue(o){return rc23RankMetrics(o,'CLP').weighted;}
+let rc23Rank={sort:'weighted',dir:'desc',stage:'',expiry:'',currency:'CLP'};
+function rc23RankMetrics(o,c='CLP'){let amount=0,margin=0,quoteAmount=0,quoteMargin=0,uncertain=false;const dates=[];for(const ser of o.series||[]){const b=rc2SeriesBalance(ser);if(!b)continue;if(b.q.fechaVencimiento)dates.push(b.q.fechaVencimiento);if(b.uncertain){uncertain=true;continue;}const cv=v=>convertCurrency(v,b.c,c,rc2Forecast.fx);amount+=cv(b.balance);margin+=cv(b.amount>0?marginOf(b.q)*b.balance/b.amount:0);quoteAmount+=cv(b.amount);quoteMargin+=cv(marginOf(b.q));}return {amount,margin,weighted:margin*rc2Pct(o.prob)/100,pct:quoteAmount?100*quoteMargin/quoteAmount:null,expiry:dates.sort()[0]||'',close:o.closeDate||'',prob:rc2Pct(o.prob),stage:CRM_STAGES.indexOf(o.stage),uncertain};}
+function rc23RankView(os){const f=rc23Rank,today=todaySantiago(),opts=[['weighted','Margen ponderado'],['margin','Margen monetario pendiente'],['pct','Margen porcentual oferta vigente'],['amount','Monto neto pendiente'],['expiry','Vencimiento SAP más próximo'],['close','Fecha estimada de cierre'],['prob','Probabilidad de cierre'],['stage','Etapa comercial']];let data=os.map(o=>({o,m:rc23RankMetrics(o,f.currency)})).filter(({o,m})=>(!f.stage||o.stage===f.stage)&&(!f.expiry||(f.expiry==='overdue'?m.expiry&&m.expiry<today:f.expiry==='soon'?m.expiry&&m.expiry>=today&&daysBetween(today,m.expiry)<=7:!m.expiry)));data.sort((a,b)=>{let x=a.m[f.sort],y=b.m[f.sort];if(x===null||x==='')return y===null||y===''?0:1;if(y===null||y==='')return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*(f.dir==='asc'?1:-1);});return `<p class="rc2muted">Montos pendientes de ofertas vigentes, sin duplicar versiones. Vencimiento: fecha SAP más próxima de las ofertas vigentes. Cierre: estimación de la oportunidad. Conversión FX según Forecast (${esc(rc2Forecast.fx)} CLP/USD). Saldos con moneda o vínculos ambiguos se excluyen y se señalan.</p><div class="rc2grid my-3"><label>Ordenar por<select id="rc23-r-sort" class="${fld}">${opts.map(([v,l])=>opt(v,l,f.sort)).join('')}</select></label><label>Orden<select id="rc23-r-dir" class="${fld}">${opt('desc','Mayor a menor / más reciente',f.dir)}${opt('asc','Menor a mayor / más próxima',f.dir)}</select></label><label>Etapa<select id="rc23-r-stage" class="${fld}">${opt('','Todas',f.stage)}${CRM_STAGES.map(v=>opt(v,v,f.stage)).join('')}</select></label><label>Vencimiento SAP<select id="rc23-r-expiry" class="${fld}">${opt('','Todos',f.expiry)}${opt('overdue','Vencidas',f.expiry)}${opt('soon','Próximos 7 días',f.expiry)}${opt('missing','Sin fecha',f.expiry)}</select></label><label>Moneda<select id="rc23-r-currency" class="${fld}">${opt('CLP','CLP',f.currency)}${opt('USD','USD',f.currency)}</select></label></div>`+rc2Table(['Oportunidad','Cliente','Ejecutivo','Etapa','Prob.','Monto pendiente','Margen pendiente','Margen % oferta','Margen ponderado','Vencimiento SAP','Cierre estimado','Acción'],data.map(({o,m})=>[esc(o.title)+(m.uncertain?' · Revisar vínculo':''),esc(o.client),esc(o.executive),esc(o.stage),m.prob+'%',esc(formatMoney(m.amount,f.currency)),esc(formatMoney(m.margin,f.currency)),m.pct===null?'—':m.pct.toFixed(1)+'%',esc(formatMoney(m.weighted,f.currency)),esc(m.expiry||'—'),esc(m.close||'—'),rc2Btn('Ver / editar','oppopen',o.id)]));}
+function rc23WireRank(){for(const k of Object.keys(rc23Rank)){const el=$crm('rc23-r-'+k);if(el)el.onchange=e=>{rc23Rank[k]=e.target.value;if(k==='sort'){rc23Rank.dir=['close','expiry'].includes(rc23Rank.sort)?'asc':'desc';}rc2RenderPipe();};}}
+function rc2RankTable(os){return rc2Table(['Oportunidad','Cliente','Ejecutivo','Etapa','Margen ponderado CLP','Acción'],[...os].sort((a,b)=>rc2RankValue(b)-rc2RankValue(a)).map(o=>[esc(o.title),esc(o.client),esc(o.executive),esc(o.stage),esc(formatMoney(rc2RankValue(o),'CLP')),rc2Btn('Ver / editar','oppopen',o.id)]));}
+function rc2Agenda(os){const active=os.filter(isActiveOpp),today=todaySantiago(),urgency=o=>!o.nextDate?2:o.nextDate<today?0:o.nextDate===today?1:3,sorted=[...active].sort((a,b)=>urgency(a)-urgency(b)||rc2RankValue(b)-rc2RankValue(a)||String(a.nextDate).localeCompare(String(b.nextDate)));return rc2Kpis([['Vencidas',active.filter(o=>o.nextDate&&o.nextDate<today).length],['Hoy',active.filter(o=>o.nextDate===today).length],['Próximas',active.filter(o=>o.nextDate>today).length],['Sin fecha',active.filter(o=>!o.nextDate).length]])+`<p class="rc2muted my-3">Orden: urgencia y margen pendiente ponderado en CLP. No se envían recordatorios automáticamente desde esta versión.</p>`+rc2Table(['Fecha / prioridad','Cliente y oportunidad','Acción','Margen ponderado','Gestión'],sorted.map(o=>[esc(o.nextDate||'Sin fecha')+'<br><small>'+esc(pipelineAlert(o).join(' · '))+'</small>',esc(o.client)+'<br>'+esc(o.title),esc(o.nextAction||'Por definir'),esc(formatMoney(rc2RankValue(o),'CLP')),rc2Btn('Abrir','oppopen',o.id)+' '+rc2Btn('Completar','complete',o.id)]))+`<h3 class="font-bold mt-4">Calendario de compromisos</h3>`+rc2Table(['Día','Compromisos'],[...new Set(active.map(o=>o.nextDate).filter(Boolean))].sort().map(d=>[esc(d),active.filter(o=>o.nextDate===d).map(o=>esc(o.executive+' · '+(o.nextAction||o.title))).join('<br>')]));}
+function rc2ClientList(){const map=new Map();for(const r of [...quotes,...orders]){const k=normalizeComparableText(r.cliente);if(!k)continue;const x=map.get(k)||{key:k,name:r.cliente,qs:[],ps:[]};(quotes.includes(r)?x.qs:x.ps).push(r);map.set(k,x);}for(const o of crm.opportunities){const k=normalizeComparableText(o.client);if(k&&!map.has(k))map.set(k,{key:k,name:o.client,qs:[],ps:[]});}return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'es'));}
+function rc2ClientClass(x){return (crm.clientClasses||[]).find(v=>v.key===x.key)?.type||'Pendiente';}
+function rc23ClientLegend(){return `<details class="my-3"><summary class="font-bold cursor-pointer">Criterios de clasificación estratégica</summary><div class="text-sm space-y-2 mt-2"><p><strong>Estratégico:</strong> relación recurrente, rentabilidad relevante y potencial de largo plazo.</p><p><strong>Con potencial:</strong> demanda u oportunidades relevantes todavía no convertidas; desarrollar relación y venta complementaria.</p><p><strong>En riesgo:</strong> caída de actividad, pérdida de negocios o problemas comerciales que requieren seguimiento.</p><p><strong>Ocasional:</strong> compras o solicitudes puntuales, sin recurrencia confirmada.</p><p><strong>Pendiente:</strong> información insuficiente o clasificación aún no revisada.</p><p>La clasificación es manual y no equivale a una evaluación automática de solvencia ni rentabilidad.</p></div></details>`;}
+function rc2Clients(){const clients=rc2ClientList(),x=clients.find(c=>c.key===rc2Client);if(!x)return rc23ClientLegend()+`<p class="rc2muted">Clasifica la cartera según contexto comercial; no se etiqueta un cliente automáticamente por su margen.</p><input id="rc2-client-search" class="${fld} my-2" placeholder="Buscar cliente">`+rc2Table(['Cliente','Clasificación','Cotizaciones','Pedidos','Oportunidades','Margen registrado CLP','Ficha'],clients.map(c=>[esc(c.name),esc(rc2ClientClass(c)),c.qs.length,c.ps.length,crm.opportunities.filter(o=>normalizeComparableText(o.client)===c.key).length,esc(formatMoney(c.ps.reduce((s,p)=>s+convertCurrency(marginOf(p),currencyOf(p),'CLP',rc2Forecast.fx),0),'CLP')),rc2Btn('Abrir','clientopen',c.key)]));const os=crm.opportunities.filter(o=>normalizeComparableText(o.client)===x.key),won=x.qs.filter(q=>q.estado==='Ganada').length,lost=x.qs.filter(q=>q.estado==='Perdida').length;const by=new Map();for(const p of x.ps)for(const i of (p.sapItems||[]).filter(Boolean)){const code=normCode(i.code);if(!code||i.ventaTotalLinea==null||i.gananciaBruta==null)continue;const key=JSON.stringify([code,currencyOf(p)]),v=by.get(key)||{code,c:currencyOf(p),amount:0,margin:0,docs:new Set()};v.amount+=rc2Num(i.ventaTotalLinea);v.margin+=rc2Num(i.gananciaBruta);v.docs.add(p.id);by.set(key,v);}return rc23ClientLegend()+`<button id="rc2-client-back" class="${btn}">← Volver a cartera</button><h3 class="rc2title mt-3">${esc(x.name)}</h3><div class="flex gap-2 mb-3"><select id="rc2-client-class" class="${fld}">${['Pendiente','Estratégico','Con potencial','En riesgo','Ocasional'].map(v=>opt(v,v,rc2ClientClass(x))).join('')}</select><button id="rc2-client-save" class="${primary}">Guardar clasificación</button></div>`+rc2Kpis([['Cotizaciones',x.qs.length],['Pedidos',x.ps.length],['Cierre cotizaciones',won+lost?(won/(won+lost)*100).toFixed(1)+'%':'—'],['Pipeline activo',os.filter(isActiveOpp).length]])+`<h3 class="font-bold mt-4">Rentabilidad histórica por producto y moneda</h3><p class="rc2muted">Margen ponderado por monto de líneas disponibles. No compara automáticamente costos, cantidades o condiciones.</p>`+rc2Table(['Código','Moneda','Pedidos','Monto líneas','Margen histórico'],[...by.values()].sort((a,b)=>b.docs.size-a.docs.size).map(v=>[esc(v.code),esc(v.c),v.docs.size,esc(formatMoney(v.amount,v.c)),v.amount?(v.margin/v.amount*100).toFixed(1)+'%':'—']))+`<details open class="my-3"><summary class="font-bold">Oportunidades</summary>${rc2RankTable(os)}</details><details class="my-3"><summary class="font-bold">Cotizaciones (${x.qs.length})</summary>${rc2Table(['Número','Fecha','Monto','Margen','Estado',''],x.qs.map(q=>[esc(q.numero),esc(q.fecha),esc(formatMoney(q.monto,currencyOf(q))),esc(q.margen)+'%',esc(q.estado),rc2Btn('Abrir','quoteopen',q.id)]))}</details><details class="my-3"><summary class="font-bold">Pedidos (${x.ps.length})</summary>${rc2Table(['Número','Fecha','Monto','Margen',''],x.ps.map(p=>[esc(p.numero),esc(p.fecha),esc(formatMoney(p.monto,currencyOf(p))),esc(p.margen)+'%',rc2Btn('Abrir','orderopen',p.id)]))}</details><details class="my-3"><summary class="font-bold">Gestiones comerciales</summary>${os.flatMap(o=>(o.movements||[]).map(m=>({o,m}))).sort((a,b)=>String(b.m.date).localeCompare(String(a.m.date))).map(({o,m})=>`<p class="border-b p-2 text-sm">${esc(m.date)} · ${esc(displayActor(m.actor))} · ${esc(o.title)}<br>${esc(m.text)}</p>`).join('')||'Sin gestiones.'}</details>`;}
+function rc2CrossSell(){const master=new Map(crm.products.map(p=>[normCode(p.code),p.category||'']));const groups=[['panel',['inversores','estructuras','cableado','protecciones eléctricas','meteorología','BESS']],['inversor',['paneles fotovoltaicos','protecciones eléctricas','cableado','BESS']],['bess',['inversores','protecciones eléctricas','meteorología']]];const out=[];for(const x of rc2ClientList()){const cats=new Set([...x.qs,...x.ps].flatMap(r=>(r.sapItems||[]).filter(Boolean).map(i=>normalizeComparableText(master.get(normCode(i.code))||''))).filter(Boolean));const suggestions=new Set();for(const [base,others] of groups)if([...cats].some(c=>c.includes(base)))for(const t of others)if(![...cats].some(c=>c.includes(normalizeComparableText(t))))suggestions.add(t);if(suggestions.size)out.push([esc(x.name),esc([...cats].join(', ')),esc([...suggestions].join(', ')),rc2Btn('Ver cliente','clientopen',x.key)]);}return `<p class="rc2muted mb-3">Sugerencias a partir de categorías SAP conocidas; no generan oportunidades automáticamente. Confirma necesidades y registra el resultado como comentario en Pipeline.</p>`+rc2Table(['Cliente','Categorías observadas','Suministros a consultar','Ficha'],out);}
+function rc2RenderPipe(){const nav=$crm('rc2-pipe-nav'),extra=$crm('rc2-pipe-extra'),main=$crm('rc2-pipe-main');if(!nav)return;const tabs=[['summary','Resumen'],['active','Activas'],['closed','Cerradas / suspendidas'],['agenda','Agenda'],['clients','Clientes y cartera'],['history','Historial'],['cross','Venta complementaria'],['rank','Ranking']];nav.innerHTML=tabs.map(([v,l])=>`<button class="${rc2Pipe===v?'active':''}" data-pipetab="${v}">${l}</button>`).join('');nav.querySelectorAll('[data-pipetab]').forEach(b=>b.onclick=()=>{rc2Pipe=b.dataset.pipetab;rc2CloseOpp();rc2RenderPipe();});const list=['active','closed'].includes(rc2Pipe);main.hidden=!list;extra.hidden=list;const recurrent=$crm('view-recurrentes');const legacy=$crm('rc2-clients-legacy');if(recurrent&&legacy){if(rc2Pipe==='clients'&&!rc2Client){recurrent.classList.remove('tab-view','hidden');legacy.append(recurrent);recurrent.hidden=false;}else{recurrent.hidden=true;}}if(list){renderPipeline();return;}const os=crm.opportunities.filter(o=>!pipelineFilters.exec||o.executive===pipelineFilters.exec);let body='';if(rc2Pipe==='summary')body=rc2Kpis([['Activas',os.filter(isActiveOpp).length],['Cerradas',os.filter(o=>!isActiveOpp(o)).length],['Margen ponderado CLP',formatMoney(os.filter(isActiveOpp).reduce((s,o)=>s+rc2RankValue(o),0),'CLP')],['Sin vincular',quotes.filter(q=>!quoteOwner(q.id)).length]])+'<h3 class="font-bold my-3">Prioridades comerciales</h3>'+rc2RankTable(os.filter(isActiveOpp).slice().sort((a,b)=>rc2RankValue(b)-rc2RankValue(a)).slice(0,8));if(rc2Pipe==='agenda')body=rc2Agenda(os);if(rc2Pipe==='rank')body=rc23RankView(os.filter(isActiveOpp));if(rc2Pipe==='clients')body=rc2Clients();if(rc2Pipe==='cross')body=rc2CrossSell();if(rc2Pipe==='history')body=rc2Table(['Fecha','Ejecutivo','Oportunidad','Gestión'],os.flatMap(o=>(o.movements||[]).map(m=>({o,m}))).sort((a,b)=>String(b.m.date).localeCompare(String(a.m.date))).map(({o,m})=>[esc(m.date),esc(displayActor(m.actor)),esc(o.title),esc(m.text)]));extra.innerHTML=rc2Box(tabs.find(x=>x[0]===rc2Pipe)?.[1]||'Pipeline',`<label class="text-xs">Ejecutivo<select id="rc2-p-exec" class="${fld} mb-3">${opt('','Todos',pipelineFilters.exec)}${EXECUTIVES.map(e=>opt(e,e,pipelineFilters.exec)).join('')}</select></label>`+body);$crm('rc2-p-exec').onchange=e=>{pipelineFilters.exec=e.target.value;rc2RenderPipe();};rc2Wire(extra);rc23WireRank();const search=$crm('rc2-client-search');if(search)search.oninput=()=>{const term=normalizeComparableText(search.value);extra.querySelectorAll('tbody tr').forEach(tr=>tr.hidden=!normalizeComparableText(tr.textContent).includes(term));};if($crm('rc2-client-back'))$crm('rc2-client-back').onclick=()=>{rc2Client='';rc2RenderPipe();};if($crm('rc2-client-save'))$crm('rc2-client-save').onclick=()=>{if(!canEditCrm())return;crm.clientClasses=(crm.clientClasses||[]).filter(v=>v.key!==rc2Client);crm.clientClasses.push({key:rc2Client,type:val('rc2-client-class')});saveState();renderAll();};}
+// Funnel: current stock is not a historical conversion funnel; separately measure observed transitions.
+function rc2FunnelData(os){const stages=CRM_STAGES.filter(s=>!['Perdida','Suspendida'].includes(s)),counts=stages.map(s=>os.filter(o=>o.stage===s).length);const transitions=new Map();for(const o of os)for(const m of o.movements||[]){let from=m.fromStage,to=m.toStage;if(!from||!to){const a=String(m.text||'').match(/(?:Etapa: |Etapa automática por pedido: )(.+?) → ([^;]+)/);if(a){from=a[1];to=a[2];}}if(!CRM_STAGES.includes(from)||!CRM_STAGES.includes(to)||from===to)continue;const k=JSON.stringify([from,to]);transitions.set(k,(transitions.get(k)||0)+1);}const active=os.filter(isActiveOpp),stale=active.filter(o=>pipelineAlert(o).includes('Sin gestión reciente'));const overdue=active.filter(o=>pipelineAlert(o).includes('Acción vencida'));const closed=os.filter(o=>['Ganada','Perdida'].includes(o.stage)),won=closed.filter(o=>o.stage==='Ganada');const bottleneck=stages.filter(s=>!['Ganada'].includes(s)).map(s=>({s,n:stale.filter(o=>o.stage===s).length})).sort((a,b)=>b.n-a.n)[0];return {stages,counts,transitions,active,stale,overdue,closed,won,bottleneck};}
+function rc2FunnelText(d){return d.bottleneck?.n?`Posible cuello de botella: ${d.bottleneck.s}, ${d.bottleneck.n} oportunidad(es) sin gestión reciente. Revisar obstáculos y compromisos.`:d.active.length?'No se detectan acumulaciones por falta de gestión con el criterio configurado. Revisar evolución de etapas.':'Sin oportunidades activas para interpretar.';}
+function rc2RenderFunnel(){const el=$crm('rc2-funnel');if(!el)return;const all=crm.opportunities.filter(o=>rc2FunnelType==='all'||(rc2FunnelType==='project'?!!o.project:!o.project)),os=all.filter(o=>rc2FunnelExec==='ALL'||o.executive===rc2FunnelExec),d=rc2FunnelData(os),max=Math.max(1,...d.counts);el.innerHTML=rc2Box('Embudo comercial',`<p class="rc2muted">Distribución actual por etapa (no cohorte de conversión). La comparación histórica usa únicamente movimientos registrados; no inventa etapas pasadas. Los filtros no son permisos de acceso.</p><div class="rc2grid my-3"><label>Ejecutivo<select id="rc2-e-exec" class="${fld}">${rc2ExecOpts(rc2FunnelExec)}</select></label><label>Tipo de negocio<select id="rc2-e-type" class="${fld}">${opt('all','Todos',rc2FunnelType)}${opt('project','Con proyecto',rc2FunnelType)}${opt('isolated','Sin proyecto registrado',rc2FunnelType)}</select></label></div>${rc2Kpis([['Activas',d.active.length],['Sin gestión reciente',d.stale.length],['Acciones vencidas',d.overdue.length],['Tasa de cierre',d.closed.length?(d.won.length/d.closed.length*100).toFixed(1)+'%':'—']])}<div class="my-4">${d.stages.map((s,i)=>`<div class="grid grid-cols-[160px_1fr_32px] gap-3 items-center mb-2 text-sm"><span>${esc(s)}</span><div class="rc2bar"><span style="background:${s==='Ganada'?'#24845b':'#d6a21d'};width:${d.counts[i]/max*100}%"></span></div><strong>${d.counts[i]}</strong></div>`).join('')}</div><p class="text-sm">${esc(rc2FunnelText(d))}</p>`)+rc2Box('Transiciones observadas',rc2Table(['Desde','Hasta','Movimientos'],[...d.transitions].map(([k,n])=>[...JSON.parse(k).map(esc),n])))+rc2Box('Comparación por ejecutivo',rc2Table(['Ejecutivo','Activas','Sin gestión','Vencidas','Ganadas','Perdidas','Tasa de cierre'],EXECUTIVES.filter(e=>rc2FunnelExec==='ALL'||e===rc2FunnelExec).map(e=>{const v=rc2FunnelData(all.filter(o=>o.executive===e));return [esc(e),v.active.length,v.stale.length,v.overdue.length,v.won.length,v.closed.length-v.won.length,v.closed.length?(100*v.won.length/v.closed.length).toFixed(1)+'%':'—'];})));$crm('rc2-e-exec').onchange=e=>{rc2FunnelExec=e.target.value;rc2RenderFunnel();};$crm('rc2-e-type').onchange=e=>{rc2FunnelType=e.target.value;rc2RenderFunnel();};}
+function rc2PeriodRange(p){const today=todaySantiago(),dt=new Date(today+'T12:00:00Z');const day=(dt.getUTCDay()+6)%7;const shift=n=>new Date(dt.getTime()+n*86400000).toISOString().slice(0,10);return p==='last'?{from:shift(-day-7),to:shift(-day-1)}:p==='seven'?{from:shift(-6),to:today}:{from:shift(-day),to:today};}
+function rc2RenderReport(){const el=$crm('rc2-report');if(!el)return;const range=rc2PeriodRange(rc2ReportPeriod),within=x=>dateOnly(x)>=range.from&&dateOnly(x)<=range.to,exec=val('rep-exec')||'ALL',es=EXECUTIVES.filter(e=>exec==='ALL'||e===exec),today=todaySantiago(),month=today.slice(0,7),f=rc2ForecastData({...rc2Forecast,start:month,period:'month',metric:'margin',line:'ALL',exec,currency:'CLP',scenario:'expected'}).rows[0];const os=crm.opportunities.filter(o=>es.includes(o.executive)),ds=rc2FunnelData(os);const rows=es.map(e=>{const oo=os.filter(o=>o.executive===e),mov=oo.flatMap(o=>(o.movements||[]).filter(m=>within(m.date)).map(m=>({o,m}))),active=oo.filter(isActiveOpp);return [esc(e),active.length,active.filter(o=>mov.some(x=>x.o.id===o.id)).length,active.filter(o=>!mov.some(x=>x.o.id===o.id)).length,mov.filter(x=>x.m.fromStage&&CRM_STAGES.indexOf(x.m.toStage)>CRM_STAGES.indexOf(x.m.fromStage)&&!['Perdida','Suspendida'].includes(x.m.toStage)).length,oo.filter(o=>within(o.createdAt)).length,active.filter(o=>o.nextDate>=today&&daysBetween(today,o.nextDate)<=7).length,active.filter(o=>o.nextDate&&o.nextDate<today).length];});const headline=`${range.from} a ${range.to} · ${exec==='ALL'?'Equipo completo':exec}`;el.innerHTML=rc2Box('Informe y reunión comercial',`<p class="rc2muted">${esc(headline)}. Vista previa; el envío automático requiere Apps Script autorizado. Las cifras de esta sección utilizan su propio período.</p><label class="text-xs">Período<select id="rc2-r-period" class="${fld} mb-3">${opt('week','Esta semana',rc2ReportPeriod)}${opt('last','Semana anterior',rc2ReportPeriod)}${opt('seven','Últimos 7 días',rc2ReportPeriod)}</select></label>${rc2Kpis([['Cotizaciones emitidas',quotes.filter(q=>es.includes(q.ejecutivo)&&within(q.fecha)).length],['Pedidos registrados',orders.filter(p=>es.includes(p.ejecutivo)&&within(p.fecha)).length],['Nuevas oportunidades',os.filter(o=>within(o.createdAt)).length],['Acciones vencidas actuales',ds.overdue.length],['Margen mes CLP',formatMoney(f.b[0],'CLP')],['Forecast mes CLP',formatMoney(f.b.reduce((a,b)=>a+b,0),'CLP')],['Meta mes CLP',f.goal.count?formatMoney(f.goal.value,'CLP'):'Sin meta'],['Brecha esperada',f.goal.count?formatMoney(Math.max(0,f.goal.value-f.b.reduce((a,b)=>a+b,0)),'CLP'):'—']])}<p class="my-3 text-sm"><strong>Interpretación:</strong> ${esc(rc2FunnelText(ds))}</p><h3 class="font-bold">Ronda por ejecutivo</h3>${rc2Table(['Ejecutivo','Activas','Con gestión','Sin gestión','Avances observados','Nuevas','Compromisos 7d','Vencidas'],rows)}<h3 class="font-bold my-3">Ranking por margen ponderado</h3>${rc2RankTable(os.filter(isActiveOpp).sort((a,b)=>rc2RankValue(b)-rc2RankValue(a)).slice(0,8))}<h3 class="font-bold my-3">Compromisos prioritarios</h3>${rc2Table(['Ejecutivo','Oportunidad','Fecha','Acción'],ds.active.filter(o=>!o.nextDate||daysBetween(today,o.nextDate)<=7).map(o=>[esc(o.executive),esc(o.title),esc(o.nextDate||'Sin fecha'),esc(o.nextAction||'Definir próxima acción')]))}<button id="rc2-report-copy" class="${btn} mt-3">Copiar resumen para reunión</button>`);$crm('rc2-r-period').onchange=e=>{rc2ReportPeriod=e.target.value;rc2RenderReport();};$crm('rc2-report-copy').onclick=()=>navigator.clipboard.writeText(el.innerText).then(()=>showToast('Resumen copiado.','success')).catch(()=>showToast('No se pudo copiar.','error'));rc2Wire(el);}
+function rc2RenderGoals(){const quality=$crm('quality');if(!quality)return;let el=$crm('rc2-goals');if(!el){el=document.createElement('div');el.id='rc2-goals';quality.before(el);}const goals=Object.values(crm.goals||{});el.innerHTML=rc2Box('Metas comerciales',`<p class="rc2muted">Metas mensuales por ejecutivo o equipo completo, por monto neto o margen. Si existe una meta explícita del equipo, el Forecast global utiliza esa meta; si no, suma las individuales. Nunca suma ambas. Acceso compartido; permisos definitivos pendientes.</p><form id="rc2-goal-form" class="rc2grid my-3"><label class="text-xs">Mes<input id="rc2-g-month" type="month" required class="${fld}" value="${todaySantiago().slice(0,7)}"></label><label class="text-xs">Alcance<select id="rc2-g-exec" class="${fld}">${opt('ALL','Equipo completo')}${EXECUTIVES.map(e=>opt(e,e,rc2Name())).join('')}</select></label><label class="text-xs">Indicador<select id="rc2-g-metric" class="${fld}">${opt('margin','Margen comercial')}${opt('amount','Monto neto')}</select></label><label class="text-xs">Moneda<select id="rc2-g-currency" class="${fld}">${opt('CLP')}${opt('USD')}</select></label><label class="text-xs">Meta<input id="rc2-g-amount" type="number" min="0" step="0.01" required class="${fld}"></label><button class="${primary}">Guardar / actualizar</button></form>${rc2Table(['Mes','Ejecutivo','Indicador','Meta'],goals.sort((a,b)=>a.month.localeCompare(b.month)).map(g=>[esc(g.month),esc(g.exec==='ALL'?'Equipo completo':g.exec),g.metric==='margin'?'Margen':'Monto neto',esc(formatMoney(g.amount,g.currency))]))}`);$crm('rc2-goal-form').onsubmit=e=>{e.preventDefault();if(!canEditCrm())return;const g={month:val('rc2-g-month'),exec:val('rc2-g-exec'),metric:val('rc2-g-metric'),currency:val('rc2-g-currency'),amount:Number(val('rc2-g-amount'))};if(!g.month||!['ALL',...EXECUTIVES].includes(g.exec)||!Number.isFinite(g.amount)||g.amount<0)return;const key=[g.month,g.exec,g.metric].join('|');crm.goals={...(crm.goals||{}),[key]:g};saveState();renderAll();};}
+function rc2RenderHome(){const el=$crm('rc2-home');if(!el)return;const os=crm.opportunities,d=rc2FunnelData(os),m=rc2ForecastData({...rc2Forecast,start:todaySantiago().slice(0,7),exec:'ALL',metric:'margin',currency:'CLP',scenario:'expected',line:'ALL'}).rows[0];el.innerHTML=rc2Box('Panel comercial EMAT',`<p class="rc2muted">PILOTO COMERCIAL · visión compartida de los cuatro ejecutivos. No es una vista con permisos individuales.</p>${rc2Kpis([['Cotizaciones',quotes.length],['Pedidos',orders.length],['Oportunidades activas',d.active.length],['Acciones vencidas',d.overdue.length],['Margen de pedidos del mes',formatMoney(m.b[0],'CLP')],['Forecast de margen',formatMoney(m.b.reduce((a,b)=>a+b,0),'CLP')]])}<div class="flex flex-wrap gap-2 my-4"><button class="${primary}" onclick="openQuoteModal()">+ Cotización</button><button class="${btn}" onclick="openOrderModal()">+ Pedido</button><button class="${btn}" onclick="switchTab('pipeline');newOpportunity()">+ Oportunidad</button></div>`)+rc2Box('Oportunidades prioritarias',rc2RankTable(os.filter(isActiveOpp).sort((a,b)=>rc2RankValue(b)-rc2RankValue(a)).slice(0,5)));rc2Wire(el);}
+function rc2Render(){rc2RenderPipe();rc2RenderForecast();rc2RenderFunnel();rc2RenderReport();rc2RenderGoals();rc2RenderHome();const nav=$crm('rc2-product-nav');if(nav){nav.innerHTML=`<button class="${rc2Demand?'active':''}" id="rc2-prod-toggle">${rc2Demand?'Ocultar':'Mostrar'} demanda de productos y maestro SAP</button>`;$crm('rc2-demand').hidden=!rc2Demand;$crm('rc2-prod-toggle').onclick=()=>{rc2Demand=!rc2Demand;$crm('rc2-demand').open=rc2Demand;rc2Render();};}}
+
+</script>
 </body>
 </html>
